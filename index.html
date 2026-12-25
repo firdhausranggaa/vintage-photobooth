@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -42,7 +43,7 @@
             background-position: 0 0, 12px 12px;
             color: var(--ink);
             min-height: 100vh;
-            padding-bottom: 48px;
+            padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
         }
 
         /* Header */
@@ -56,7 +57,7 @@
 
         header h1 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
             letter-spacing: 0.04em;
             font-weight: 800;
         }
@@ -64,16 +65,60 @@
         header p {
             font-family: 'Courier Prime', monospace;
             color: #d9c3a3;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             margin-top: 4px;
             letter-spacing: 0.07em;
             text-transform: uppercase;
         }
 
+        /* Mobile Sticky Tab Switcher (hidden on desktop) */
+        .mobile-tabs {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(243, 234, 216, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 10px 12px;
+            border-bottom: 1.5px solid var(--border);
+            gap: 8px;
+        }
+
+        .mobile-tab-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--ink);
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .mobile-tab-btn.active {
+            background: var(--wood-dark);
+            color: var(--brass);
+            border-color: var(--wood-dark);
+        }
+
+        .tab-count {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.72rem;
+            background: rgba(200, 155, 60, 0.2);
+            color: inherit;
+            padding: 2px 7px;
+            border-radius: 99px;
+        }
+
         /* Toast Notification */
         .toast-notice {
             position: fixed;
-            bottom: 22px;
+            bottom: calc(22px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%) translateY(20px);
             background: var(--wood-dark);
@@ -96,6 +141,79 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* Save Fallback Modal (For iPhone / WA / IG In-App Browsers) */
+        .save-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 14, 10, 0.82);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .save-modal.open {
+            display: flex;
+        }
+
+        .save-modal-card {
+            background: var(--bg-card);
+            border: 2px solid var(--brass);
+            border-radius: 14px;
+            padding: 16px;
+            max-width: 440px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+        }
+
+        .save-modal-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .save-modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+        }
+
+        .save-modal-img-wrap {
+            width: 100%;
+            max-height: 62vh;
+            overflow: auto;
+            background: #e7d9be;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .save-modal-img-wrap img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 3px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+            -webkit-touch-callout: default;
+            user-select: auto;
+        }
+
+        .save-modal-tip {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            text-align: center;
+            line-height: 1.45;
+        }
+
         /* Main Grid */
         .app-container {
             max-width: 1260px;
@@ -105,12 +223,6 @@
             grid-template-columns: 1.18fr 1.02fr;
             gap: 26px;
             align-items: start;
-        }
-
-        @media (max-width: 960px) {
-            .app-container {
-                grid-template-columns: 1fr;
-            }
         }
 
         .panel {
@@ -188,12 +300,12 @@
         .camera-placeholder {
             text-align: center;
             color: #d6c5ae;
-            padding: 24px;
+            padding: 20px;
             max-width: 360px;
         }
 
         .camera-placeholder p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1.5;
             margin-top: 8px;
             color: #b5a38d;
@@ -313,7 +425,7 @@
             display: block;
         }
 
-        /* Live Pose Prompt HUD (Visual Only — No Song) */
+        /* Live Pose Prompt HUD (No Overlap with .shot-status) */
         .pose-hud {
             position: absolute;
             inset: 0;
@@ -322,7 +434,7 @@
             display: none;
             flex-direction: column;
             justify-content: space-between;
-            padding: 10px 14px;
+            padding: 10px 12px;
             font-family: 'Courier Prime', monospace;
             color: #fffaf0;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
@@ -336,25 +448,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             font-size: 0.72rem;
             letter-spacing: 0.08em;
-            background: rgba(20, 14, 10, 0.5);
-            padding: 4px 10px;
+            background: rgba(20, 14, 10, 0.62);
+            padding: 5px 10px;
             border-radius: 6px;
+            border: 1px solid rgba(200, 155, 60, 0.4);
+        }
+
+        .pose-status-inline {
+            color: #f6e7cb;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .pose-prompt-center {
             text-align: center;
             margin: auto;
-            padding: 8px 18px;
+            padding: 8px 16px;
             border: 1px solid rgba(255, 255, 255, 0.45);
-            background: rgba(15, 10, 8, 0.3);
+            background: rgba(15, 10, 8, 0.34);
             border-radius: 6px;
             max-width: 90%;
         }
 
         .pose-prompt-sub {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             letter-spacing: 0.14em;
             text-transform: lowercase;
             opacity: 0.92;
@@ -362,7 +484,7 @@
 
         .pose-prompt-word {
             font-family: 'Courier Prime', serif;
-            font-size: clamp(1.25rem, 3.2vw, 2.05rem);
+            font-size: clamp(1.15rem, 3.2vw, 2.05rem);
             font-weight: 700;
             letter-spacing: 0.06em;
             margin-top: 2px;
@@ -371,7 +493,7 @@
         .pose-bottom-bar {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .pose-progress-track {
@@ -392,7 +514,7 @@
         .pose-footer-labels {
             display: flex;
             justify-content: space-between;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             opacity: 0.95;
         }
 
@@ -406,11 +528,25 @@
             font-family: 'Share Tech Mono', 'Courier Prime', monospace;
             color: rgba(255, 255, 255, 0.88);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         .digicam-hud.active {
             display: block;
+        }
+
+        /* Prevent collision when both Pose Guide and Digicam HUD are enabled */
+        .booth-viewport.pose-active .digicam-hud {
+            top: 42px;
+            bottom: 42px;
+        }
+
+        .booth-viewport.pose-active .shot-status {
+            display: none;
+        }
+
+        .booth-viewport.pose-active .live-led-date {
+            bottom: 42px;
         }
 
         .hud-top-right {
@@ -516,7 +652,7 @@
             justify-content: center;
             background: rgba(20, 14, 10, 0.25);
             font-family: 'Playfair Display', serif;
-            font-size: 5.5rem;
+            font-size: clamp(4rem, 14vw, 5.5rem);
             font-weight: 800;
             color: #fff8ea;
             text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
@@ -548,12 +684,12 @@
 
         .shot-status {
             position: absolute;
-            top: 12px;
-            left: 12px;
+            top: 10px;
+            left: 10px;
             background: rgba(20, 14, 10, 0.78);
             color: #f6e7cb;
             font-family: 'Courier Prime', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             padding: 4px 10px;
             border-radius: 6px;
             border: 1px solid rgba(200, 155, 60, 0.5);
@@ -564,7 +700,7 @@
         .action-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
+            gap: 8px;
             margin-top: 14px;
         }
 
@@ -628,8 +764,8 @@
         }
 
         .btn-small {
-            padding: 4px 9px;
-            font-size: 0.76rem;
+            padding: 5px 10px;
+            font-size: 0.78rem;
         }
 
         .file-btn input {
@@ -659,8 +795,8 @@
         }
 
         .pill {
-            padding: 6px 11px;
-            font-size: 0.79rem;
+            padding: 7px 12px;
+            font-size: 0.8rem;
             background: #f0e4ce;
             border: 1.5px solid var(--border);
             border-radius: 99px;
@@ -710,7 +846,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 9px 14px;
+            gap: 10px 14px;
             margin-top: 9px;
             padding: 10px 13px;
             background: #f3e8d3;
@@ -738,38 +874,39 @@
             border-color: #e4c5d5;
             flex-direction: column;
             align-items: stretch;
-            gap: 9px;
+            gap: 10px;
         }
 
         .toggle-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.82rem;
+            gap: 7px;
+            font-size: 0.83rem;
             cursor: pointer;
             user-select: none;
         }
 
         .toggle-item input[type="checkbox"] {
             accent-color: var(--burgundy);
-            width: 15px;
-            height: 15px;
+            width: 17px;
+            height: 17px;
             cursor: pointer;
         }
 
         .inline-select {
-            padding: 4px 7px;
+            padding: 5px 8px;
             border-radius: 6px;
             border: 1.5px solid var(--border);
             background: var(--bg-card);
             color: var(--ink);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
         }
 
         input[type="range"] {
             accent-color: var(--burgundy);
             cursor: pointer;
+            height: 24px;
         }
 
         .vignette-controls {
@@ -813,15 +950,26 @@
             position: absolute;
             top: 3px;
             right: 3px;
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             padding: 0;
             border-radius: 50%;
-            background: rgba(20, 14, 10, 0.78);
+            background: rgba(20, 14, 10, 0.82);
             color: #fff;
             border: none;
-            font-size: 0.72rem;
+            font-size: 0.85rem;
             line-height: 1;
+        }
+
+        /* Quick Jump CTA shown only on mobile */
+        .mobile-jump-bar {
+            display: none;
+            margin-top: 14px;
+        }
+
+        .mobile-jump-bar button {
+            width: 100%;
+            padding: 11px 14px;
         }
 
         /* Right Panel: Preview & Customization */
@@ -834,7 +982,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 360px;
+            min-height: 320px;
             position: relative;
         }
 
@@ -855,7 +1003,7 @@
         }
 
         .doodle-hint {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: #7c3857;
             margin-top: 8px;
             text-align: center;
@@ -870,12 +1018,12 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
         }
 
         .crayon-swatch {
-            width: 24px;
-            height: 24px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             border: 2px solid #fff;
             box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.25);
@@ -883,19 +1031,19 @@
         }
 
         .crayon-swatch.active {
-            transform: scale(1.18);
+            transform: scale(1.16);
             box-shadow: 0 0 0 2.5px #241914;
         }
 
         .color-swatches {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
+            gap: 10px;
         }
 
         .swatch {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             border: 2px solid var(--border);
             padding: 0;
@@ -930,7 +1078,7 @@
             background: #fffdf8;
             color: var(--ink);
             font-family: 'Courier Prime', monospace;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
         }
 
         .text-input:focus {
@@ -945,15 +1093,10 @@
             margin-top: 8px;
         }
 
-        @media (max-width: 540px) {
-            .input-pair {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .download-row {
             display: flex;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 9px;
             margin-top: 16px;
         }
 
@@ -963,6 +1106,145 @@
             margin-top: 10px;
             line-height: 1.45;
         }
+
+        /* --- Tablet & Mobile Tabbed Layout (<= 960px) --- */
+        @media (max-width: 960px) {
+            .mobile-tabs {
+                display: flex;
+            }
+
+            .mobile-jump-bar {
+                display: block;
+            }
+
+            .app-container {
+                grid-template-columns: 1fr;
+                margin-top: 14px;
+                padding: 0 12px;
+                gap: 16px;
+            }
+
+            .app-container[data-active-tab="camera"] #previewPanel {
+                display: none;
+            }
+
+            .app-container[data-active-tab="preview"] #cameraPanel {
+                display: none;
+            }
+        }
+
+        /* --- Compact Phone Optimizations (<= 600px) --- */
+        @media (max-width: 600px) {
+            header {
+                padding: 14px 12px;
+            }
+
+            header p {
+                font-size: 0.7rem;
+                line-height: 1.35;
+            }
+
+            .app-container {
+                padding: 0 10px;
+                margin-top: 10px;
+            }
+
+            .panel {
+                padding: 14px 12px;
+                border-radius: 12px;
+            }
+
+            .panel-title {
+                font-size: 1.08rem;
+                margin-bottom: 10px;
+                padding-bottom: 8px;
+            }
+
+            .booth-viewport {
+                border-width: 4px;
+            }
+
+            /* Balanced 2-column action bar with full-width primary capture CTA */
+            .action-bar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .action-bar #startSessionBtn {
+                grid-column: 1 / -1;
+                padding: 12px 14px;
+                font-size: 0.94rem;
+                min-width: 0;
+            }
+
+            .action-bar button,
+            .action-bar .file-btn {
+                width: 100%;
+                padding: 10px 8px;
+                font-size: 0.82rem;
+            }
+
+            /* Larger thumb-friendly controls */
+            .pill {
+                padding: 8px 13px;
+                font-size: 0.82rem;
+                min-height: 36px;
+            }
+
+            .toggle-item {
+                font-size: 0.85rem;
+            }
+
+            .toggle-item input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+            }
+
+            .swatch {
+                width: 38px;
+                height: 38px;
+            }
+
+            .crayon-swatch {
+                width: 32px;
+                height: 32px;
+            }
+
+            .thumb-remove {
+                width: 28px;
+                height: 28px;
+                font-size: 1rem;
+            }
+
+            /* Prevent iOS Safari auto-zoom on focus (requires >= 16px) */
+            .text-input,
+            .inline-select {
+                font-size: 16px;
+            }
+
+            .input-pair {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-stage {
+                padding: 12px;
+                min-height: 260px;
+            }
+
+            canvas#stripCanvas {
+                max-height: 62vh;
+            }
+
+            .download-row {
+                flex-direction: column;
+            }
+
+            .download-row button {
+                width: 100%;
+                padding: 12px 14px;
+            }
+        }
     </style>
 </head>
 
@@ -970,20 +1252,47 @@
 
     <header>
         <h1>KABIN FOTO KLASIK</h1>
-        <p>Analog • Digicam • Split + 3-Strip • Polkadot Retro • CD Polaroid • Crayon Doodle</p>
+        <p>Analog • Digicam • Split + 3-Strip • Polkadot • CD Polaroid • Crayon Doodle</p>
     </header>
+
+    <!-- Mobile Sticky Tab Navigation -->
+    <nav class="mobile-tabs" aria-label="Navigasi tampilan mobile">
+        <button type="button" class="mobile-tab-btn active" id="tabCameraBtn" data-tab="camera">
+            📷 Kamera &amp; Efek
+        </button>
+        <button type="button" class="mobile-tab-btn" id="tabPreviewBtn" data-tab="preview">
+            🖼️ Hasil &amp; Cetak <span class="tab-count" id="tabPhotoCount">0/4</span>
+        </button>
+    </nav>
 
     <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
-    <main class="app-container">
+    <!-- Save Image Modal for iOS / WA / IG In-App Browsers -->
+    <div class="save-modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+        <div class="save-modal-card">
+            <div class="save-modal-header">
+                <h2 id="saveModalTitle">Simpan Foto ke Galeri</h2>
+                <button type="button" class="btn-outline btn-small" id="closeSaveModalBtn">Tutup ✕</button>
+            </div>
+            <div class="save-modal-img-wrap">
+                <img id="saveModalImg" alt="Hasil photobooth siap simpan" />
+            </div>
+            <p class="save-modal-tip">
+                <b>Tekan lama gambar di atas</b> lalu pilih <b>Simpan ke Foto / Download Gambar</b>. Sangat berguna jika
+                link dibuka dari WhatsApp, Instagram, atau Safari iPhone.
+            </p>
+        </div>
+    </div>
+
+    <main class="app-container" id="appContainer" data-active-tab="camera">
         <!-- Left Column: Camera, Pose Prompt & Effects -->
-        <section class="panel">
+        <section class="panel" id="cameraPanel">
             <div class="panel-title">
                 <span>1. Ruang Pengambilan Foto</span>
                 <span class="badge" id="slotBadge">0 / 4 FOTO</span>
             </div>
 
-            <div class="booth-viewport">
+            <div class="booth-viewport" id="boothViewport">
                 <video id="camera" class="mirrored" autoplay playsinline muted></video>
                 <div class="camera-placeholder" id="cameraPlaceholder">
                     <strong>Kamera Belum Aktif</strong>
@@ -1001,10 +1310,11 @@
                 <div class="lace-overlay" id="laceOverlay"></div>
                 <canvas id="liveBinaryCanvas"></canvas>
 
-                <!-- Pose Prompt HUD (Visual Only) -->
+                <!-- Pose Prompt HUD (Visual Only — Integrates Status to Prevent Overlap) -->
                 <div class="pose-hud" id="poseHud">
                     <div class="pose-ruler">
                         <span>● REC</span>
+                        <span class="pose-status-inline" id="poseStatusInline">SIAP</span>
                         <span id="poseShotsLeft">0 / 4</span>
                     </div>
                     <div class="pose-prompt-center">
@@ -1040,11 +1350,12 @@
             </div>
 
             <div class="action-bar">
-                <button class="btn-secondary" id="toggleCamBtn">Nyalakan Kamera</button>
-                <button class="btn-primary" id="startSessionBtn" disabled>Ambil Sesi Foto</button>
-                <button class="btn-outline" id="singleShotBtn" disabled>+1 Jepret</button>
+                <button type="button" class="btn-primary" id="startSessionBtn" disabled>Ambil Sesi Foto</button>
+                <button type="button" class="btn-secondary" id="toggleCamBtn">Nyalakan Kamera</button>
+                <button type="button" class="btn-outline" id="switchCamBtn" disabled>🔄 Balik Kamera</button>
+                <button type="button" class="btn-outline" id="singleShotBtn" disabled>+1 Jepret</button>
                 <label class="file-btn btn-outline" id="uploadLabel">
-                    Unggah Foto
+                    📁 Unggah Foto
                     <input type="file" id="uploadInput" accept="image/*" multiple />
                 </label>
             </div>
@@ -1102,7 +1413,7 @@
                         Intensitas:
                         <input type="range" id="vignetteStrength" min="0" max="100" value="55" style="flex:1;" />
                         <span id="vignetteVal"
-                            style="font-family:'Courier Prime',monospace; font-size:0.77rem; min-width:34px;">55%</span>
+                            style="font-family:'Courier Prime',monospace; font-size:0.78rem; min-width:36px;">55%</span>
                     </label>
                 </div>
             </div>
@@ -1111,17 +1422,17 @@
             <div class="control-group">
                 <span class="control-label">Filter Warna (Analog, Digicam &amp; Aesthetic)</span>
                 <div class="pill-grid" id="filterPills">
-                    <button class="pill active" data-filter="warm70s">Kodak 70s</button>
-                    <button class="pill" data-filter="sepia">Sepia Klasik</button>
-                    <button class="pill" data-filter="noir">B&amp;W Noir</button>
-                    <button class="pill" data-filter="polaroid">Faded Polaroid</button>
-                    <button class="pill trend-pill" data-filter="softlightBlue">Softlight Blue</button>
-                    <button class="pill trend-pill" data-filter="posetopiaBW">Posetopia B&amp;W</button>
-                    <button class="pill trend-pill" data-filter="warmMono">Warm Grain Mono</button>
-                    <button class="pill digicam-pill" data-filter="ccd2004">CCD 2004</button>
-                    <button class="pill digicam-pill" data-filter="y2kflash">Y2K Flash</button>
-                    <button class="pill digicam-pill" data-filter="minidv">MiniDV</button>
-                    <button class="pill" data-filter="original">Original</button>
+                    <button type="button" class="pill active" data-filter="warm70s">Kodak 70s</button>
+                    <button type="button" class="pill" data-filter="sepia">Sepia Klasik</button>
+                    <button type="button" class="pill" data-filter="noir">B&amp;W Noir</button>
+                    <button type="button" class="pill" data-filter="polaroid">Faded Polaroid</button>
+                    <button type="button" class="pill trend-pill" data-filter="softlightBlue">Softlight Blue</button>
+                    <button type="button" class="pill trend-pill" data-filter="posetopiaBW">Posetopia B&amp;W</button>
+                    <button type="button" class="pill trend-pill" data-filter="warmMono">Warm Grain Mono</button>
+                    <button type="button" class="pill digicam-pill" data-filter="ccd2004">CCD 2004</button>
+                    <button type="button" class="pill digicam-pill" data-filter="y2kflash">Y2K Flash</button>
+                    <button type="button" class="pill digicam-pill" data-filter="minidv">MiniDV</button>
+                    <button type="button" class="pill" data-filter="original">Original</button>
                 </div>
             </div>
 
@@ -1178,14 +1489,18 @@
             <div class="control-group">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                     <span class="control-label" style="margin:0;">Slot Foto Terambil</span>
-                    <button class="btn-outline btn-small" id="clearPhotosBtn">Hapus Semua</button>
+                    <button type="button" class="btn-outline btn-small" id="clearPhotosBtn">Hapus Semua</button>
                 </div>
                 <div class="captured-thumbs" id="capturedThumbs"></div>
+            </div>
+
+            <div class="mobile-jump-bar">
+                <button type="button" class="btn-secondary" id="goToPreviewBtn">Lanjut Edit &amp; Cetak Hasil →</button>
             </div>
         </section>
 
         <!-- Right Column: Photostrip Customizer, Layouts & Crayon Doodle -->
-        <section class="panel">
+        <section class="panel" id="previewPanel">
             <div class="panel-title">
                 <span>2. Cetak, Layout &amp; Kustomisasi</span>
                 <span class="badge">HD PNG</span>
@@ -1194,23 +1509,25 @@
             <div class="preview-stage">
                 <canvas id="stripCanvas"></canvas>
                 <p class="doodle-hint" id="doodleHint">Mode Crayon Aktif: Geser di atas foto untuk menggambar bebas,
-                    atau klik di foto untuk menempel stempel ikan/sparkle/swirl!</p>
+                    atau ketuk foto untuk menempel stempel ikan/sparkle/swirl!</p>
             </div>
 
             <!-- Layouts -->
             <div class="control-group">
                 <span class="control-label">Tata Letak (Layout Studio &amp; Strip)</span>
                 <div class="pill-grid" id="layoutPills">
-                    <button class="pill active" data-layout="strip4">4-Strip Klasik</button>
-                    <button class="pill" data-layout="strip3">3-Strip Retro</button>
-                    <button class="pill" data-layout="grid2x2">Grid 2×2</button>
-                    <button class="pill" data-layout="polaroid">Polaroid Tunggal</button>
-                    <button class="pill new-layout-pill" data-layout="splitStrip4">Split + 3-Strip (4 Foto)</button>
-                    <button class="pill new-layout-pill" data-layout="duoStudio">2-Foto Studio</button>
-                    <button class="pill new-layout-pill" data-layout="cdPolaroid">CD + Polaroid</button>
-                    <button class="pill new-layout-pill" data-layout="grid3x2">Grid 3×2 (6 Foto)</button>
-                    <button class="pill new-layout-pill" data-layout="grid3x3">Grid 3×3 (9 Foto)</button>
-                    <button class="pill new-layout-pill" data-layout="dualStrip8">Dual Strip (8 Pose)</button>
+                    <button type="button" class="pill active" data-layout="strip4">4-Strip Klasik</button>
+                    <button type="button" class="pill" data-layout="strip3">3-Strip Retro</button>
+                    <button type="button" class="pill" data-layout="grid2x2">Grid 2×2</button>
+                    <button type="button" class="pill" data-layout="polaroid">Polaroid Tunggal</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="splitStrip4">Split + 3-Strip (4
+                        Foto)</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="duoStudio">2-Foto Studio</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="cdPolaroid">CD + Polaroid</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="grid3x2">Grid 3×2 (6 Foto)</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="grid3x3">Grid 3×3 (9 Foto)</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="dualStrip8">Dual Strip (8
+                        Pose)</button>
                 </div>
             </div>
 
@@ -1218,24 +1535,27 @@
             <div class="control-group">
                 <span class="control-label">Warna &amp; Motif Bingkai</span>
                 <div class="color-swatches" id="frameSwatches">
-                    <button class="swatch active" data-frame="cream" title="Krem Klasik"
+                    <button type="button" class="swatch active" data-frame="cream" title="Krem Klasik"
                         style="background:#f6eedc;"></button>
-                    <button class="swatch" data-frame="white" title="Putih Bersih" style="background:#ffffff;"></button>
-                    <button class="swatch swatch-butter-swirl" data-frame="butterSwirl"
+                    <button type="button" class="swatch" data-frame="white" title="Putih Bersih"
+                        style="background:#ffffff;"></button>
+                    <button type="button" class="swatch swatch-butter-swirl" data-frame="butterSwirl"
                         title="Kuning Mentega &amp; Swirl Biru"></button>
-                    <button class="swatch" data-frame="espresso" title="Cokelat Espresso"
+                    <button type="button" class="swatch" data-frame="espresso" title="Cokelat Espresso"
                         style="background:#4b2315;"></button>
-                    <button class="swatch swatch-polkadot" data-frame="polkadot"
+                    <button type="button" class="swatch swatch-polkadot" data-frame="polkadot"
                         title="Polkadot Cokelat–Pink Retro"></button>
-                    <button class="swatch" data-frame="silver" title="Silver Y2K Digicam"
+                    <button type="button" class="swatch" data-frame="silver" title="Silver Y2K Digicam"
                         style="background:linear-gradient(135deg,#e4e8ec,#aeb8c2,#dde2e7);"></button>
-                    <button class="swatch" data-frame="black" title="Hitam Film" style="background:#141414;"></button>
-                    <button class="swatch" data-frame="burgundy" title="Maroon Studio"
+                    <button type="button" class="swatch" data-frame="black" title="Hitam Film"
+                        style="background:#141414;"></button>
+                    <button type="button" class="swatch" data-frame="burgundy" title="Maroon Studio"
                         style="background:#5c1113;"></button>
-                    <button class="swatch" data-frame="curtain" title="Tirai Merah Velvet"
+                    <button type="button" class="swatch" data-frame="curtain" title="Tirai Merah Velvet"
                         style="background:repeating-linear-gradient(90deg,#6e0c0f 0 5px,#96171b 5px 10px);"></button>
-                    <button class="swatch" data-frame="sage" title="Hijau Sage" style="background:#566654;"></button>
-                    <button class="swatch" data-frame="sprocket" title="Roll Film 35mm"
+                    <button type="button" class="swatch" data-frame="sage" title="Hijau Sage"
+                        style="background:#566654;"></button>
+                    <button type="button" class="swatch" data-frame="sprocket" title="Roll Film 35mm"
                         style="background:repeating-linear-gradient(90deg,#1a1817 0 6px,#e6dec8 6px 9px,#1a1817 9px 15px);"></button>
                 </div>
             </div>
@@ -1272,40 +1592,47 @@
                             Coret / Stempel di Canvas
                         </label>
                         <div style="display:flex; gap:6px;">
-                            <button class="btn-outline btn-small" id="undoDoodleBtn">Undo</button>
-                            <button class="btn-outline btn-small" id="clearDoodleBtn">Hapus</button>
+                            <button type="button" class="btn-outline btn-small" id="undoDoodleBtn">Undo</button>
+                            <button type="button" class="btn-outline btn-small" id="clearDoodleBtn">Hapus</button>
                         </div>
                     </div>
                     <div class="doodle-row" id="doodleToolPills">
-                        <button class="pill active" data-tool="brush">✏️ Kuas</button>
-                        <button class="pill" data-tool="fishYellow">🐠 Ikan Kuning</button>
-                        <button class="pill" data-tool="fishBlue">🐟 Ikan Biru</button>
-                        <button class="pill" data-tool="fishPastel">🎀 Ikan Koi</button>
-                        <button class="pill" data-tool="sparkles">🫧 Sparkle</button>
-                        <button class="pill" data-tool="swirlBlue">🌀 Swirl Biru</button>
+                        <button type="button" class="pill active" data-tool="brush">✏️ Kuas</button>
+                        <button type="button" class="pill" data-tool="fishYellow">🐠 Ikan Kuning</button>
+                        <button type="button" class="pill" data-tool="fishBlue">🐟 Ikan Biru</button>
+                        <button type="button" class="pill" data-tool="fishPastel">🎀 Ikan Koi</button>
+                        <button type="button" class="pill" data-tool="sparkles">🫧 Sparkle</button>
+                        <button type="button" class="pill" data-tool="swirlBlue">🌀 Swirl Biru</button>
                     </div>
                     <div class="doodle-row">
-                        <button class="crayon-swatch active" data-color="#ffb82e" style="background:#ffb82e;"></button>
-                        <button class="crayon-swatch" data-color="#8bbef0" title="Biru Swirl Pastel"
+                        <button type="button" class="crayon-swatch active" data-color="#ffb82e"
+                            style="background:#ffb82e;"></button>
+                        <button type="button" class="crayon-swatch" data-color="#8bbef0" title="Biru Swirl Pastel"
                             style="background:#8bbef0;"></button>
-                        <button class="crayon-swatch" data-color="#4ea3ff" style="background:#4ea3ff;"></button>
-                        <button class="crayon-swatch" data-color="#ff99c8" style="background:#ff99c8;"></button>
-                        <button class="crayon-swatch" data-color="#8de4c7" style="background:#8de4c7;"></button>
-                        <button class="crayon-swatch" data-color="#fff6d6" style="background:#fff6d6;"></button>
-                        <label class="toggle-item" style="margin-left:auto; font-size:0.78rem;">
+                        <button type="button" class="crayon-swatch" data-color="#4ea3ff"
+                            style="background:#4ea3ff;"></button>
+                        <button type="button" class="crayon-swatch" data-color="#ff99c8"
+                            style="background:#ff99c8;"></button>
+                        <button type="button" class="crayon-swatch" data-color="#8de4c7"
+                            style="background:#8de4c7;"></button>
+                        <button type="button" class="crayon-swatch" data-color="#fff6d6"
+                            style="background:#fff6d6;"></button>
+                        <label class="toggle-item" style="margin-left:auto; font-size:0.8rem;">
                             Ukuran:
-                            <input type="range" id="doodleSizeRange" min="1" max="5" value="2" style="width:70px;" />
+                            <input type="range" id="doodleSizeRange" min="1" max="5" value="2" style="width:76px;" />
                         </label>
                     </div>
                 </div>
             </div>
 
             <div class="download-row">
-                <button class="btn-primary" id="downloadBtn">Unduh Hasil (PNG)</button>
+                <button type="button" class="btn-primary" id="downloadBtn">⬇️ Unduh PNG</button>
+                <button type="button" class="btn-secondary" id="shareBtn">📤 Bagikan / Simpan</button>
+                <button type="button" class="btn-outline" id="openSaveModalBtn">🖼️ Simpan Manual (WA/IG)</button>
             </div>
             <p class="note">
-                Semua pemrosesan foto berjalan langsung di browser Anda (100% privat, kompatibel penuh di Safari/iPhone,
-                dan siap di-deploy sebagai satu file statis).
+                Semua pemrosesan foto berjalan 100% privat di browser Anda. Jika tombol unduh tidak bereaksi di browser
+                WhatsApp/Instagram, gunakan <b>Bagikan / Simpan</b> atau <b>Simpan Manual</b>.
             </p>
         </section>
     </main>
@@ -1315,6 +1642,7 @@
         let nextPhotoId = 1;
         const state = {
             stream: null,
+            facingMode: 'user', // 'user' (depan) | 'environment' (belakang)
             photos: [],
             filter: 'warm70s',
             layout: 'strip4',
@@ -1408,10 +1736,22 @@
         };
 
         // --- DOM Elements ---
+        const appContainer = document.getElementById('appContainer');
+        const tabCameraBtn = document.getElementById('tabCameraBtn');
+        const tabPreviewBtn = document.getElementById('tabPreviewBtn');
+        const tabPhotoCount = document.getElementById('tabPhotoCount');
+        const goToPreviewBtn = document.getElementById('goToPreviewBtn');
+
+        const saveModal = document.getElementById('saveModal');
+        const saveModalImg = document.getElementById('saveModalImg');
+        const closeSaveModalBtn = document.getElementById('closeSaveModalBtn');
+
         const toastNotice = document.getElementById('toastNotice');
+        const boothViewport = document.getElementById('boothViewport');
         const video = document.getElementById('camera');
         const placeholder = document.getElementById('cameraPlaceholder');
         const toggleCamBtn = document.getElementById('toggleCamBtn');
+        const switchCamBtn = document.getElementById('switchCamBtn');
         const startSessionBtn = document.getElementById('startSessionBtn');
         const singleShotBtn = document.getElementById('singleShotBtn');
         const uploadInput = document.getElementById('uploadInput');
@@ -1425,6 +1765,7 @@
         const poseModeToggle = document.getElementById('poseModeToggle');
         const laceFrameToggle = document.getElementById('laceFrameToggle');
         const poseHud = document.getElementById('poseHud');
+        const poseStatusInline = document.getElementById('poseStatusInline');
         const poseShotsLeft = document.getElementById('poseShotsLeft');
         const posePromptSub = document.getElementById('posePromptSub');
         const posePromptWord = document.getElementById('posePromptWord');
@@ -1478,6 +1819,30 @@
         const captionFontSelect = document.getElementById('captionFontSelect');
         const dateToggle = document.getElementById('dateToggle');
         const downloadBtn = document.getElementById('downloadBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const openSaveModalBtn = document.getElementById('openSaveModalBtn');
+
+        // --- Mobile Tab Switching ---
+        function setMobileTab(tab) {
+            appContainer.setAttribute('data-active-tab', tab);
+            tabCameraBtn.classList.toggle('active', tab === 'camera');
+            tabPreviewBtn.classList.toggle('active', tab === 'preview');
+            if (window.innerWidth <= 960) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (tab === 'preview') {
+                renderStripCanvas();
+            }
+        }
+
+        tabCameraBtn.addEventListener('click', () => setMobileTab('camera'));
+        tabPreviewBtn.addEventListener('click', () => setMobileTab('preview'));
+        goToPreviewBtn.addEventListener('click', () => setMobileTab('preview'));
+
+        function setShotStatusText(text) {
+            shotStatus.textContent = text;
+            poseStatusInline.textContent = text;
+        }
 
         // --- Toast Helper ---
         let toastTimer = null;
@@ -1525,7 +1890,6 @@
 
         // --- Pixel-Level CSS Filter Fallback for Safari / iOS ---
         function multiplyColorMatrices(next, curr) {
-            // Matrices are 3x4 (RGB rows x [R, G, B, offset])
             const out = new Float32Array(12);
             for (let r = 0; r < 3; r++) {
                 const nr = r * 4;
@@ -1549,7 +1913,6 @@
             const tctx = tmp.getContext('2d');
             tctx.imageSmoothingEnabled = true;
             tctx.imageSmoothingQuality = 'high';
-            // Two-pass downscale/upscale for smooth soft-focus blur
             tctx.drawImage(canvas, 0, 0, w, h, 0, 0, sw, sh);
             context.save();
             context.imageSmoothingEnabled = true;
@@ -1672,7 +2035,6 @@
                 targetCtx.restore();
                 return;
             }
-            // Safari/iOS fallback: draw to isolated canvas at exact target region size, then apply pixel filter
             if (dx === 0 && dy === 0 && dw === targetCanvas.width && dh === targetCanvas.height) {
                 targetCtx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
                 applyPixelFilterString(targetCanvas, targetCtx, dw, dh, filterStr);
@@ -1688,11 +2050,8 @@
         }
 
         // --- Two-Tier Performance Caches ---
-        // Tier 1: Cache per-slot processed photo BEFORE vignette (makes vignette slider fast even on Grid 3x3)
         const slotEffectCache = new Map();
         const MAX_SLOT_CACHE = 24;
-
-        // Tier 2: Cache full rendered strip WITHOUT doodles (makes drawing doodles 60fps with zero photo reprocessing)
         const baseStripCache = document.createElement('canvas');
         const baseStripCtx = baseStripCache.getContext('2d');
 
@@ -1733,7 +2092,7 @@
             renderDoodles(ctx, stripCanvas.width, stripCanvas.height);
         }
 
-        // --- Single Shared AudioContext Instance (Fix #5) ---
+        // --- Single Shared AudioContext Instance ---
         let sharedAudioCtx = null;
 
         function getAudioContext() {
@@ -1845,14 +2204,17 @@
             }, 120);
         }
 
-        // --- Lock All Session-Sensitive Controls During Capture (Fix #2) ---
+        // --- Lock Controls During Capture ---
         function setCaptureLock(locked) {
             startSessionBtn.disabled = locked || !state.stream;
             singleShotBtn.disabled = locked || !state.stream;
+            switchCamBtn.disabled = locked || !state.stream;
             toggleCamBtn.disabled = locked;
             clearPhotosBtn.disabled = locked;
             timerSelect.disabled = locked;
             downloadBtn.disabled = locked;
+            shareBtn.disabled = locked;
+            openSaveModalBtn.disabled = locked;
             uploadInput.disabled = locked;
             uploadLabel.classList.toggle('disabled', locked);
 
@@ -1864,7 +2226,38 @@
             });
         }
 
-        // --- Camera Control ---
+        // --- Camera Control (Supports Front & Back Camera Switching) ---
+        async function openCameraStream(targetFacing) {
+            if (state.stream) {
+                state.stream.getTracks().forEach(t => t.stop());
+                state.stream = null;
+            }
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    width: { ideal: 1280 },
+                    height: { ideal: 960 },
+                    facingMode: { ideal: targetFacing }
+                },
+                audio: false
+            });
+            state.stream = stream;
+            state.facingMode = targetFacing;
+            // Automatically mirror front camera and un-mirror back camera
+            state.mirror = targetFacing === 'user';
+            mirrorToggle.checked = state.mirror;
+
+            video.srcObject = stream;
+            video.style.display = 'block';
+            placeholder.style.display = 'none';
+            toggleCamBtn.textContent = 'Matikan Kamera';
+            switchCamBtn.disabled = false;
+            startSessionBtn.disabled = false;
+            singleShotBtn.disabled = false;
+            setShotStatusText(targetFacing === 'environment' ? 'KAMERA BELAKANG' : 'KAMERA DEPAN');
+            applyLivePreviewStyles();
+            updateLiveBinaryLoop();
+        }
+
         async function toggleCamera() {
             if (state.isCapturing) return;
 
@@ -1875,29 +2268,40 @@
                 video.style.display = 'none';
                 placeholder.style.display = 'block';
                 toggleCamBtn.textContent = 'Nyalakan Kamera';
+                switchCamBtn.disabled = true;
                 startSessionBtn.disabled = true;
                 singleShotBtn.disabled = true;
-                shotStatus.textContent = 'KAMERA MATI';
+                setShotStatusText('KAMERA MATI');
                 updateLiveBinaryLoop();
                 return;
             }
 
             try {
-                state.stream = await navigator.mediaDevices.getUserMedia({
-                    video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
-                    audio: false
-                });
-                video.srcObject = state.stream;
-                video.style.display = 'block';
-                placeholder.style.display = 'none';
-                toggleCamBtn.textContent = 'Matikan Kamera';
-                startSessionBtn.disabled = false;
-                singleShotBtn.disabled = false;
-                shotStatus.textContent = 'KAMERA AKTIF';
-                applyLivePreviewStyles();
-                updateLiveBinaryLoop();
+                await openCameraStream(state.facingMode);
             } catch (err) {
                 showToast('Tidak dapat mengakses kamera. Pastikan izin aktif dan dibuka via HTTPS/localhost.');
+            }
+        }
+
+        async function switchCamera() {
+            if (!state.stream || state.isCapturing) return;
+            const prevFacing = state.facingMode;
+            const nextFacing = prevFacing === 'user' ? 'environment' : 'user';
+            switchCamBtn.disabled = true;
+            setShotStatusText('MENGGANTI KAMERA...');
+            try {
+                await openCameraStream(nextFacing);
+            } catch (err) {
+                showToast('Kamera kedua tidak tersedia di perangkat ini.');
+                try {
+                    await openCameraStream(prevFacing);
+                } catch (_) {
+                    toggleCamBtn.textContent = 'Nyalakan Kamera';
+                    startSessionBtn.disabled = true;
+                    singleShotBtn.disabled = true;
+                    switchCamBtn.disabled = true;
+                    setShotStatusText('KAMERA MATI');
+                }
             }
         }
 
@@ -1929,6 +2333,7 @@
             scratchesOverlay.classList.toggle('active', state.scratches);
             laceOverlay.classList.toggle('active', state.laceFrame);
             poseHud.classList.toggle('active', state.poseMode);
+            boothViewport.classList.toggle('pose-active', state.poseMode);
             digicamHud.classList.toggle('active', state.showHud);
 
             const maxSlots = LAYOUTS[state.layout].count;
@@ -1943,7 +2348,7 @@
             updateLiveBinaryLoop();
         }
 
-        // --- Capture Helpers (Fix #6: Accurate 1000ms per second countdown) ---
+        // --- Capture Helpers ---
         const sleep = ms => new Promise(res => setTimeout(res, ms));
 
         async function runCountdown(seconds, shotIndex = 0, totalShots = 1) {
@@ -2005,7 +2410,7 @@
 
             try {
                 const delay = parseInt(timerSelect.value, 10);
-                shotStatus.textContent = 'BERSIAP...';
+                setShotStatusText('BERSIAP...');
                 await runCountdown(delay, state.photos.length, maxSlots);
                 triggerFlash();
                 playShutterSound();
@@ -2013,9 +2418,12 @@
 
                 if (state.photos.length >= maxSlots) state.photos.shift();
                 state.photos.push(img);
-                shotStatus.textContent = 'TERSIMPAN!';
+                setShotStatusText('TERSIMPAN!');
+                if (window.innerWidth <= 960 && state.photos.length >= maxSlots) {
+                    showToast('Semua slot penuh! Ketuk tab "Hasil & Cetak" untuk melihat strip.');
+                }
             } catch (err) {
-                shotStatus.textContent = 'GAGAL JEPRET';
+                setShotStatusText('GAGAL JEPRET');
                 showToast('Kamera terputus saat mengambil foto.');
             } finally {
                 state.isCapturing = false;
@@ -2035,12 +2443,13 @@
             updateUI();
             setCaptureLock(true);
 
+            let completedAll = false;
             try {
                 for (let i = 0; i < maxSlots; i++) {
                     if (!state.stream || video.readyState < 2) {
                         throw new Error('Kamera terputus');
                     }
-                    shotStatus.textContent = `FOTO ${i + 1} / ${maxSlots}`;
+                    setShotStatusText(`FOTO ${i + 1} / ${maxSlots}`);
                     poseProgressFill.style.width = '0%';
                     await runCountdown(delay, i, maxSlots);
                     triggerFlash();
@@ -2051,59 +2460,48 @@
                     setCaptureLock(true);
                     if (i < maxSlots - 1) await sleep(600);
                 }
-                shotStatus.textContent = 'SESI SELESAI';
+                setShotStatusText('SESI SELESAI');
+                completedAll = true;
             } catch (err) {
-                shotStatus.textContent = 'SESI TERHENTI';
+                setShotStatusText('SESI TERHENTI');
                 showToast('Sesi foto terhenti karena kamera tidak aktif.');
             } finally {
                 state.isCapturing = false;
                 setCaptureLock(false);
+                if (completedAll && window.innerWidth <= 960) {
+                    setMobileTab('preview');
+                    showToast('Sesi selesai! Silakan atur bingkai, doodle, lalu simpan hasilnya.');
+                }
             }
         }
 
-        // --- Ordered & Downscaled Multi-File Upload (Fix #3 + Performance) ---
+        // --- Ordered & Downscaled Multi-File Upload ---
         function loadAndResizeImageFile(file, maxDim = 1280) {
             return new Promise((resolve, reject) => {
                 const objectUrl = URL.createObjectURL(file);
                 const rawImg = new Image();
                 rawImg.onload = () => {
                     try {
-                        let w = rawImg.naturalWidth || rawImg.width;
-                        let h = rawImg.naturalHeight || rawImg.height;
+                        const w = rawImg.naturalWidth || rawImg.width;
+                        const h = rawImg.naturalHeight || rawImg.height;
                         const scale = Math.min(1, maxDim / Math.max(w, h));
                         const targetW = Math.max(1, Math.round(w * scale));
                         const targetH = Math.max(1, Math.round(h * scale));
 
-                        // Downscale large images to save RAM and make rendering fast on mobile
-                        if (scale < 1) {
-                            const resizeCanvas = document.createElement('canvas');
-                            resizeCanvas.width = targetW;
-                            resizeCanvas.height = targetH;
-                            const rctx = resizeCanvas.getContext('2d');
-                            rctx.imageSmoothingEnabled = true;
-                            rctx.imageSmoothingQuality = 'high';
-                            rctx.drawImage(rawImg, 0, 0, targetW, targetH);
-                            URL.revokeObjectURL(objectUrl);
+                        const c = document.createElement('canvas');
+                        c.width = targetW;
+                        c.height = targetH;
+                        const rctx = c.getContext('2d');
+                        rctx.imageSmoothingEnabled = true;
+                        rctx.imageSmoothingQuality = 'high';
+                        rctx.drawImage(rawImg, 0, 0, targetW, targetH);
+                        URL.revokeObjectURL(objectUrl);
 
-                            const resizedImg = new Image();
-                            resizedImg._photoId = nextPhotoId++;
-                            resizedImg.onload = () => resolve(resizedImg);
-                            resizedImg.onerror = () => reject(new Error('Gagal memproses gambar'));
-                            resizedImg.src = resizeCanvas.toDataURL('image/jpeg', 0.92);
-                        } else {
-                            // Convert to dataURL so objectUrl can be safely revoked
-                            const copyCanvas = document.createElement('canvas');
-                            copyCanvas.width = targetW;
-                            copyCanvas.height = targetH;
-                            copyCanvas.getContext('2d').drawImage(rawImg, 0, 0, targetW, targetH);
-                            URL.revokeObjectURL(objectUrl);
-
-                            const finalImg = new Image();
-                            finalImg._photoId = nextPhotoId++;
-                            finalImg.onload = () => resolve(finalImg);
-                            finalImg.onerror = () => reject(new Error('Gagal memuat gambar'));
-                            finalImg.src = copyCanvas.toDataURL('image/jpeg', 0.94);
-                        }
+                        const finalImg = new Image();
+                        finalImg._photoId = nextPhotoId++;
+                        finalImg.onload = () => resolve(finalImg);
+                        finalImg.onerror = () => reject(new Error('Gagal memproses gambar'));
+                        finalImg.src = c.toDataURL('image/jpeg', scale < 1 ? 0.92 : 0.94);
                     } catch (err) {
                         URL.revokeObjectURL(objectUrl);
                         reject(err);
@@ -2130,9 +2528,8 @@
             const overflowCount = Math.max(0, allFiles.length - maxSlots);
             const selectedFiles = allFiles.slice(0, maxSlots);
 
-            shotStatus.textContent = 'MEMUAT FOTO...';
+            setShotStatusText('MEMUAT FOTO...');
             try {
-                // Promise.all preserves exact file selection order!
                 const results = await Promise.allSettled(
                     selectedFiles.map(file => loadAndResizeImageFile(file, 1280))
                 );
@@ -2154,19 +2551,24 @@
                         showToast(`${loadedImages.length} foto dimuat (${replacedCount} foto lama diganti agar pas ${maxSlots} slot).`);
                     } else if (failedCount > 0) {
                         showToast(`${loadedImages.length} foto dimuat, ${failedCount} file gagal dibaca.`);
+                    } else if (window.innerWidth <= 960 && state.photos.length >= maxSlots) {
+                        showToast('Foto siap! Ketuk "Hasil & Cetak" untuk kustomisasi.');
                     }
                 } else if (failedCount > 0) {
                     showToast('Gagal membaca file gambar yang dipilih.');
                 }
             } finally {
-                shotStatus.textContent = state.stream ? 'KAMERA AKTIF' : 'SIAP';
+                setShotStatusText(state.stream ? (state.facingMode === 'environment' ? 'KAMERA BELAKANG' : 'KAMERA DEPAN') : 'SIAP');
             }
         });
 
         // --- Render Thumbnails ---
         function renderThumbnails() {
             const maxSlots = LAYOUTS[state.layout].count;
-            slotBadge.textContent = `${Math.min(state.photos.length, maxSlots)} / ${maxSlots} FOTO`;
+            const currentCount = Math.min(state.photos.length, maxSlots);
+            slotBadge.textContent = `${currentCount} / ${maxSlots} FOTO`;
+            tabPhotoCount.textContent = `${currentCount}/${maxSlots}`;
+
             const cols = maxSlots === 1 ? 1 : (maxSlots === 2 ? 2 : (maxSlots === 3 || maxSlots === 6 || maxSlots === 9 ? 3 : 4));
             capturedThumbs.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
             capturedThumbs.innerHTML = '';
@@ -2181,8 +2583,10 @@
                     slot.appendChild(img);
 
                     const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
                     removeBtn.className = 'thumb-remove';
                     removeBtn.textContent = '×';
+                    removeBtn.setAttribute('aria-label', `Hapus foto ${i + 1}`);
                     removeBtn.disabled = state.isCapturing;
                     removeBtn.onclick = () => {
                         if (state.isCapturing) return;
@@ -2382,7 +2786,6 @@
             c.restore();
         }
 
-        // --- Playful Sky-Blue Swirl / Spiral Ornament Drawer ---
         function drawSpiralCurl(c, cx, cy, maxR, turns, startAngle, dir = 1, lineWidth = 6, color = '#9fc7f0') {
             c.save();
             c.strokeStyle = color;
@@ -2445,7 +2848,6 @@
             c.restore();
         }
 
-        // Build and cache heavy per-photo effects (everything prior to vignette/grain/LED/lace)
         function getProcessedSlotBase(img, w, h) {
             const key = getSlotCacheKey(img, w, h);
             if (slotEffectCache.has(key)) {
@@ -2615,7 +3017,6 @@
             const cachedBase = getProcessedSlotBase(img, w, h);
             context.drawImage(cachedBase, x, y);
 
-            // Fast lightweight overlays applied per-slot without invalidating heavy pixel cache
             context.save();
             context.translate(x, y);
             context.beginPath();
@@ -2919,14 +3320,13 @@
             });
         }
 
-        // --- Main Photostrip & Studio Layout Renderer (Renders into baseStripCache, then blits + doodles) ---
+        // --- Main Photostrip & Studio Layout Renderer ---
         function renderStripCanvas() {
             const theme = FRAMES[state.frame];
             const caption = (state.caption || '').trim();
             const lyric = (state.lyric || '').trim();
             const bctx = baseStripCtx;
 
-            // Special Layout 0: Split Portrait + 3-Strip Collage
             if (state.layout === 'splitStrip4') {
                 const W = 1120, H = 1080;
                 const halfW = W / 2;
@@ -3016,7 +3416,6 @@
                 return;
             }
 
-            // Special Layout 1: CD + Polaroid
             if (state.layout === 'cdPolaroid') {
                 const W = 1080, H = 820;
                 baseStripCache.width = W; baseStripCache.height = H;
@@ -3071,7 +3470,6 @@
                 return;
             }
 
-            // Special Layout 2: Dual 4-Strip (8 Poses / 2 Strips)
             if (state.layout === 'dualStrip8') {
                 const W = 900, H = 1220;
                 baseStripCache.width = W; baseStripCache.height = H;
@@ -3135,7 +3533,6 @@
                 return;
             }
 
-            // Standard & Studio Grid Layouts
             const padSide = theme.sprocket ? 50 : 38;
             const padTop = 38;
             const gap = state.layout === 'grid3x3' ? 8 : (state.layout === 'grid3x2' ? 14 : 24);
@@ -3205,7 +3602,6 @@
                 else drawPlaceholderSlot(bctx, box.x, box.y, box.w, box.h, idx, theme);
             });
 
-            // Footer Caption & Date (Fix #7: maxWidth prevents text overflow/clipping)
             const footerTop = boxes[boxes.length - 1].y + boxes[boxes.length - 1].h;
             const footerCenterY = footerTop + (H - footerTop) / 2;
 
@@ -3246,7 +3642,6 @@
             compositeDoodlesOnly();
         }
 
-        // rAF scheduler for smooth slider updates (Vignette / Caption)
         let pendingRenderRaf = null;
         function scheduleStripRender() {
             if (pendingRenderRaf !== null) return;
@@ -3262,7 +3657,7 @@
             renderStripCanvas();
         }
 
-        // --- Interactive Crayon Doodle on stripCanvas (Uses Fast Tier-2 Cache!) ---
+        // --- Interactive Crayon Doodle on stripCanvas ---
         function getNormalizedCoords(e) {
             const rect = stripCanvas.getBoundingClientRect();
             return {
@@ -3315,8 +3710,92 @@
         stripCanvas.addEventListener('pointerup', finishStroke);
         stripCanvas.addEventListener('pointercancel', finishStroke);
 
+        // --- Export / Share / Save Fallback Helpers ---
+        function getCanvasBlob() {
+            return new Promise((resolve) => {
+                if (typeof stripCanvas.toBlob === 'function') {
+                    stripCanvas.toBlob(blob => resolve(blob), 'image/png', 1.0);
+                } else {
+                    resolve(null);
+                }
+            });
+        }
+
+        function openManualSaveModal() {
+            renderStripCanvas();
+            saveModalImg.src = stripCanvas.toDataURL('image/png', 1.0);
+            saveModal.classList.add('open');
+        }
+
+        function closeManualSaveModal() {
+            saveModal.classList.remove('open');
+        }
+
+        closeSaveModalBtn.addEventListener('click', closeManualSaveModal);
+        saveModal.addEventListener('click', (e) => {
+            if (e.target === saveModal) closeManualSaveModal();
+        });
+
+        async function handleDownloadPng() {
+            if (state.isCapturing) return;
+            renderStripCanvas();
+            const filename = `kabin-foto-${state.layout}-${Date.now()}.png`;
+            const ua = navigator.userAgent || '';
+            const isInAppBrowser = /Instagram|FBAN|FBAV|Line\/|TikTok|WhatsApp/i.test(ua);
+
+            if (isInAppBrowser) {
+                openManualSaveModal();
+                showToast('Browser dalam aplikasi terdeteksi — tekan lama gambar untuk menyimpan.');
+                return;
+            }
+
+            const blob = await getCanvasBlob();
+            if (blob) {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = url;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+            } else {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = stripCanvas.toDataURL('image/png', 1.0);
+                link.click();
+            }
+        }
+
+        async function handleSharePng() {
+            if (state.isCapturing) return;
+            renderStripCanvas();
+            const filename = `kabin-foto-${state.layout}-${Date.now()}.png`;
+            const blob = await getCanvasBlob();
+
+            if (blob && typeof navigator.share === 'function') {
+                const file = new File([blob], filename, { type: 'image/png' });
+                const canShareFiles = typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] });
+                if (canShareFiles) {
+                    try {
+                        await navigator.share({
+                            title: 'Kabin Foto Klasik',
+                            text: 'Hasil photobooth saya',
+                            files: [file]
+                        });
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+            }
+            // Fallback to long-press modal when Web Share files isn't supported
+            openManualSaveModal();
+        }
+
         // --- Event Listeners ---
         toggleCamBtn.addEventListener('click', toggleCamera);
+        switchCamBtn.addEventListener('click', switchCamera);
         startSessionBtn.addEventListener('click', startPhotoSession);
         singleShotBtn.addEventListener('click', captureSinglePhoto);
         clearPhotosBtn.addEventListener('click', () => {
@@ -3339,11 +3818,9 @@
             }
         });
 
-        // Pose Guide & Lace listeners
         poseModeToggle.addEventListener('change', e => { state.poseMode = e.target.checked; applyLivePreviewStyles(); });
         laceFrameToggle.addEventListener('change', e => { state.laceFrame = e.target.checked; applyLivePreviewStyles(); scheduleStripRender(); });
 
-        // Vignette & Aesthetic listeners (Slider uses fast Tier-1 photo cache + rAF!)
         vignetteStyleSelect.addEventListener('change', e => {
             state.vignetteStyle = e.target.value;
             applyLivePreviewStyles();
@@ -3359,7 +3836,6 @@
         insetStyleSelect.addEventListener('change', e => { state.insetStyle = e.target.value; updateUI(); });
         scratchesToggle.addEventListener('change', e => { state.scratches = e.target.checked; updateUI(); });
 
-        // Digicam listeners
         bloomToggle.addEventListener('change', e => { state.bloom = e.target.checked; updateUI(); });
         rgbShiftToggle.addEventListener('change', e => { state.rgbShift = e.target.checked; updateUI(); });
         lowResToggle.addEventListener('change', e => { state.lowRes = e.target.checked; updateUI(); });
@@ -3368,7 +3844,6 @@
         ledDateToggle.addEventListener('change', e => { state.ledDate = e.target.checked; applyLivePreviewStyles(); scheduleStripRender(); });
         ledYearSelect.addEventListener('change', e => { state.ledYear = e.target.value; applyLivePreviewStyles(); scheduleStripRender(); });
 
-        // Doodle listeners (Uses fast Tier-2 cache!)
         doodleModeToggle.addEventListener('change', e => {
             state.doodleActive = e.target.checked;
             stripCanvas.classList.toggle('doodle-active', state.doodleActive);
@@ -3401,7 +3876,6 @@
         undoDoodleBtn.addEventListener('click', () => { state.doodles.pop(); compositeDoodlesOnly(); });
         clearDoodleBtn.addEventListener('click', () => { state.doodles = []; compositeDoodlesOnly(); });
 
-        // Filter, Layout & Frame listeners
         document.getElementById('filterPills').addEventListener('click', e => {
             const btn = e.target.closest('.pill');
             if (!btn) return;
@@ -3430,15 +3904,11 @@
             scheduleStripRender();
         });
 
-        downloadBtn.addEventListener('click', () => {
-            if (state.isCapturing) return;
-            const link = document.createElement('a');
-            link.download = `kabin-foto-${state.layout}-${Date.now()}.png`;
-            link.href = stripCanvas.toDataURL('image/png', 1.0);
-            link.click();
-        });
+        downloadBtn.addEventListener('click', handleDownloadPng);
+        shareBtn.addEventListener('click', handleSharePng);
+        openSaveModalBtn.addEventListener('click', openManualSaveModal);
 
-        // --- Re-render canvas once web fonts finish loading (Fix #4) ---
+        // --- Re-render canvas once web fonts finish loading ---
         if (document.fonts) {
             document.fonts.ready.then(() => {
                 renderStripCanvas();
