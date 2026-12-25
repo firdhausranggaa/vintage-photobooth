@@ -723,6 +723,7 @@
 
         button:disabled,
         select:disabled,
+        input:disabled,
         .file-btn.disabled {
             opacity: 0.5;
             cursor: not-allowed;
@@ -1679,7 +1680,8 @@
             doodles: [],
             isDrawing: false,
             currentStroke: null,
-            isCapturing: false
+            isCapturing: false,
+            isCameraBusy: false
         };
 
         const LAYOUTS = {
@@ -1824,6 +1826,7 @@
 
         // --- Mobile Tab Switching ---
         function setMobileTab(tab) {
+            if (state.isCapturing) return;
             appContainer.setAttribute('data-active-tab', tab);
             tabCameraBtn.classList.toggle('active', tab === 'camera');
             tabPreviewBtn.classList.toggle('active', tab === 'preview');
@@ -2208,10 +2211,14 @@
         function setCaptureLock(locked) {
             startSessionBtn.disabled = locked || !state.stream;
             singleShotBtn.disabled = locked || !state.stream;
-            switchCamBtn.disabled = locked || !state.stream;
-            toggleCamBtn.disabled = locked;
+            switchCamBtn.disabled = locked || !state.stream || state.isCameraBusy;
+            toggleCamBtn.disabled = locked || state.isCameraBusy;
             clearPhotosBtn.disabled = locked;
             timerSelect.disabled = locked;
+            mirrorToggle.disabled = locked;
+            tabCameraBtn.disabled = locked;
+            tabPreviewBtn.disabled = locked;
+            goToPreviewBtn.disabled = locked;
             downloadBtn.disabled = locked;
             shareBtn.disabled = locked;
             openSaveModalBtn.disabled = locked;
@@ -2259,7 +2266,7 @@
         }
 
         async function toggleCamera() {
-            if (state.isCapturing) return;
+            if (state.isCapturing || state.isCameraBusy || toggleCamBtn.disabled) return;
 
             if (state.stream) {
                 state.stream.getTracks().forEach(t => t.stop());
@@ -2276,17 +2283,30 @@
                 return;
             }
 
+            state.isCameraBusy = true;
+            toggleCamBtn.disabled = true;
+            switchCamBtn.disabled = true;
+            setShotStatusText('MEMBUKA KAMERA...');
             try {
                 await openCameraStream(state.facingMode);
             } catch (err) {
+                setShotStatusText('KAMERA GAGAL');
                 showToast('Tidak dapat mengakses kamera. Pastikan izin aktif dan dibuka via HTTPS/localhost.');
+            } finally {
+                state.isCameraBusy = false;
+                if (!state.isCapturing) {
+                    toggleCamBtn.disabled = false;
+                    switchCamBtn.disabled = !state.stream;
+                }
             }
         }
 
         async function switchCamera() {
-            if (!state.stream || state.isCapturing) return;
+            if (!state.stream || state.isCapturing || state.isCameraBusy || switchCamBtn.disabled) return;
             const prevFacing = state.facingMode;
             const nextFacing = prevFacing === 'user' ? 'environment' : 'user';
+            state.isCameraBusy = true;
+            toggleCamBtn.disabled = true;
             switchCamBtn.disabled = true;
             setShotStatusText('MENGGANTI KAMERA...');
             try {
@@ -2299,8 +2319,13 @@
                     toggleCamBtn.textContent = 'Nyalakan Kamera';
                     startSessionBtn.disabled = true;
                     singleShotBtn.disabled = true;
-                    switchCamBtn.disabled = true;
                     setShotStatusText('KAMERA MATI');
+                }
+            } finally {
+                state.isCameraBusy = false;
+                if (!state.isCapturing) {
+                    toggleCamBtn.disabled = false;
+                    switchCamBtn.disabled = !state.stream;
                 }
             }
         }
@@ -3805,7 +3830,14 @@
             updateUI();
         });
 
-        mirrorToggle.addEventListener('change', e => { state.mirror = e.target.checked; applyLivePreviewStyles(); });
+        mirrorToggle.addEventListener('change', e => {
+            if (state.isCapturing) {
+                mirrorToggle.checked = state.mirror;
+                return;
+            }
+            state.mirror = e.target.checked;
+            applyLivePreviewStyles();
+        });
         grainToggle.addEventListener('change', e => { state.grain = e.target.checked; applyLivePreviewStyles(); scheduleStripRender(); });
         dateToggle.addEventListener('change', e => { state.showDate = e.target.checked; scheduleStripRender(); });
         captionInput.addEventListener('input', e => { state.caption = e.target.value; scheduleStripRender(); });
@@ -3917,6 +3949,14 @@
                 renderStripCanvas();
             });
         }
+
+        // Clean up active camera stream when leaving page
+        window.addEventListener('pagehide', () => {
+            if (state.stream) {
+                state.stream.getTracks().forEach(t => t.stop());
+                state.stream = null;
+            }
+        });
 
         // Initial Render
         updateUI();
