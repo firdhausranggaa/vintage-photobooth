@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -287,8 +287,8 @@
             display: block;
         }
 
-        /* Live Beat & Pose Prompt HUD */
-        .beat-hud {
+        /* Live Pose Prompt HUD (Visual Only — No Song) */
+        .pose-hud {
             position: absolute;
             inset: 0;
             pointer-events: none;
@@ -302,11 +302,11 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
-        .beat-hud.active {
+        .pose-hud.active {
             display: flex;
         }
 
-        .beat-ruler {
+        .pose-ruler {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -315,25 +315,6 @@
             background: rgba(20, 14, 10, 0.5);
             padding: 4px 10px;
             border-radius: 6px;
-        }
-
-        .beat-ticks {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .beat-ticks span {
-            width: 2px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.45);
-            transition: all 0.12s ease;
-        }
-
-        .beat-ticks span.lit {
-            height: 13px;
-            background: #ffda79;
-            box-shadow: 0 0 6px #ffda79;
         }
 
         .pose-prompt-center {
@@ -361,13 +342,13 @@
             margin-top: 2px;
         }
 
-        .beat-bottom-bar {
+        .pose-bottom-bar {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
 
-        .beat-progress-track {
+        .pose-progress-track {
             width: 100%;
             height: 5px;
             background: rgba(255, 255, 255, 0.25);
@@ -375,14 +356,14 @@
             overflow: hidden;
         }
 
-        .beat-progress-fill {
+        .pose-progress-fill {
             height: 100%;
             width: 0%;
             background: #fff9e8;
             transition: width 0.2s linear;
         }
 
-        .beat-footer-labels {
+        .pose-footer-labels {
             display: flex;
             justify-content: space-between;
             font-size: 0.74rem;
@@ -715,7 +696,7 @@
             border-color: #c5cfe0;
         }
 
-        .toggles-row.beat-box {
+        .toggles-row.pose-box {
             background: #f7eceb;
             border-color: #dfbebc;
         }
@@ -902,6 +883,13 @@
             background-position: 0 0, 5px 5px;
         }
 
+        .swatch-butter-swirl {
+            background:
+                radial-gradient(circle at 30% 30%, transparent 4px, #9dc5ef 4.5px, #9dc5ef 6.5px, transparent 7px),
+                radial-gradient(circle at 72% 72%, transparent 3.5px, #9dc5ef 4px, #9dc5ef 6px, transparent 6.5px),
+                #fdf8cf;
+        }
+
         .text-input {
             width: 100%;
             padding: 9px 11px;
@@ -950,11 +938,11 @@
 
     <header>
         <h1>KABIN FOTO KLASIK</h1>
-        <p>Analog • Digicam • Polkadot Retro • CD Polaroid • Dual 8-Strip • Last Christmas Booth</p>
+        <p>Analog • Digicam • Split + 3-Strip • Polkadot Retro • CD Polaroid • Crayon Doodle</p>
     </header>
 
     <main class="app-container">
-        <!-- Left Column: Camera, Beat Mode & Effects -->
+        <!-- Left Column: Camera, Pose Prompt & Effects -->
         <section class="panel">
             <div class="panel-title">
                 <span>1. Ruang Pengambilan Foto</span>
@@ -979,26 +967,23 @@
                 <div class="lace-overlay" id="laceOverlay"></div>
                 <canvas id="liveBinaryCanvas"></canvas>
 
-                <!-- Beat & Pose Prompt HUD -->
-                <div class="beat-hud" id="beatHud">
-                    <div class="beat-ruler">
+                <!-- Pose Prompt HUD (Visual Only) -->
+                <div class="pose-hud" id="poseHud">
+                    <div class="pose-ruler">
                         <span>● REC</span>
-                        <div class="beat-ticks" id="beatTicks">
-                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                        <span id="beatShotsLeft">0 / 4</span>
+                        <span id="poseShotsLeft">0 / 4</span>
                     </div>
                     <div class="pose-prompt-center">
-                        <div class="pose-prompt-sub" id="posePromptSub">pose 1 • wham!</div>
-                        <div class="pose-prompt-word" id="posePromptWord">"LAST CHRISTMAS"</div>
+                        <div class="pose-prompt-sub" id="posePromptSub">first pose</div>
+                        <div class="pose-prompt-word" id="posePromptWord">"BITTEN"</div>
                     </div>
-                    <div class="beat-bottom-bar">
-                        <div class="beat-progress-track">
-                            <div class="beat-progress-fill" id="beatProgressFill"></div>
+                    <div class="pose-bottom-bar">
+                        <div class="pose-progress-track">
+                            <div class="pose-progress-fill" id="poseProgressFill"></div>
                         </div>
-                        <div class="beat-footer-labels">
-                            <span>beat: 108 bpm</span>
-                            <span id="songLabelHud">♪ Wham! — Last Christmas</span>
+                        <div class="pose-footer-labels">
+                            <span>pose guide: on</span>
+                            <span>pose on the flash</span>
                         </div>
                     </div>
                 </div>
@@ -1030,34 +1015,18 @@
                 </label>
             </div>
 
-            <!-- Beat & Last Christmas Music Controls -->
+            <!-- Pose Guide & Lace Frame Controls -->
             <div class="control-group">
-                <span class="control-label">Lagu &amp; Pose Prompt — Wham! - Last Christmas</span>
-                <div class="toggles-row beat-box" style="margin-top:0;">
+                <span class="control-label">Panduan Pose &amp; Bingkai Renda</span>
+                <div class="toggles-row pose-box" style="margin-top:0;">
                     <label class="toggle-item" style="font-weight:700; color:#6b1717;">
-                        <input type="checkbox" id="beatModeToggle" checked />
-                        Aktifkan Lagu &amp; Pose Prompt
-                    </label>
-                    <label class="toggle-item">
-                        Mode Pose:
-                        <select id="poseThemeSelect" class="inline-select">
-                            <option value="lastChristmas" selected>Lirik Last Christmas</option>
-                            <option value="classic">Pose Seru ("BITTEN")</option>
-                        </select>
+                        <input type="checkbox" id="poseModeToggle" />
+                        Aktifkan Panduan Pose ("BITTEN", "WINK", dll.)
                     </label>
                     <label class="toggle-item">
                         <input type="checkbox" id="laceFrameToggle" />
-                        Bingkai Renda
+                        Bingkai Renda (Lace)
                     </label>
-                    <div style="display:flex; gap:6px; width:100%; align-items:center; flex-wrap:wrap; margin-top:2px;">
-                        <button class="btn-outline btn-small" id="previewSongBtn">▶ Tes Lagu</button>
-                        <label class="file-btn btn-outline btn-small">
-                            🎵 Ganti MP3 Asli
-                            <input type="file" id="audioUploadInput" accept="audio/*" />
-                        </label>
-                        <span id="audioFileName" style="font-size:0.75rem; color:var(--ink-muted);">Aktif: Wham! — Last
-                            Christmas (Synth 108 BPM)</span>
-                    </div>
                 </div>
             </div>
 
@@ -1082,7 +1051,7 @@
                 </label>
                 <label class="toggle-item">
                     <input type="checkbox" id="soundToggle" checked />
-                    Suara
+                    Suara Shutter
                 </label>
 
                 <div class="vignette-controls">
@@ -1191,7 +1160,7 @@
             <div class="preview-stage">
                 <canvas id="stripCanvas"></canvas>
                 <p class="doodle-hint" id="doodleHint">Mode Crayon Aktif: Geser di atas foto untuk menggambar bebas,
-                    atau klik tepat di mata untuk menempel stempel ikan/sparkle!</p>
+                    atau klik di foto untuk menempel stempel ikan/sparkle/swirl!</p>
             </div>
 
             <!-- Layouts -->
@@ -1202,6 +1171,7 @@
                     <button class="pill" data-layout="strip3">3-Strip Retro</button>
                     <button class="pill" data-layout="grid2x2">Grid 2×2</button>
                     <button class="pill" data-layout="polaroid">Polaroid Tunggal</button>
+                    <button class="pill new-layout-pill" data-layout="splitStrip4">Split + 3-Strip (4 Foto)</button>
                     <button class="pill new-layout-pill" data-layout="duoStudio">2-Foto Studio</button>
                     <button class="pill new-layout-pill" data-layout="cdPolaroid">CD + Polaroid</button>
                     <button class="pill new-layout-pill" data-layout="grid3x2">Grid 3×2 (6 Foto)</button>
@@ -1217,6 +1187,10 @@
                     <button class="swatch active" data-frame="cream" title="Krem Klasik"
                         style="background:#f6eedc;"></button>
                     <button class="swatch" data-frame="white" title="Putih Bersih" style="background:#ffffff;"></button>
+                    <button class="swatch swatch-butter-swirl" data-frame="butterSwirl"
+                        title="Kuning Mentega &amp; Swirl Biru"></button>
+                    <button class="swatch" data-frame="espresso" title="Cokelat Espresso"
+                        style="background:#4b2315;"></button>
                     <button class="swatch swatch-polkadot" data-frame="polkadot"
                         title="Polkadot Cokelat–Pink Retro"></button>
                     <button class="swatch" data-frame="silver" title="Silver Y2K Digicam"
@@ -1232,16 +1206,17 @@
                 </div>
             </div>
 
-            <!-- Captions & Subtitle / Lyric Text -->
+            <!-- Captions & Subtitle Text -->
             <div class="control-group">
-                <span class="control-label">Teks Studio / Lirik / Poster</span>
-                <input type="text" id="captionInput" class="text-input" value="LAST CHRISTMAS" maxlength="42"
+                <span class="control-label">Teks Studio / Subtitle / Poster</span>
+                <input type="text" id="captionInput" class="text-input" value="Kabin Studio" maxlength="42"
                     placeholder="Tulis judul studio atau caption..." />
                 <div class="input-pair">
-                    <input type="text" id="lyricInput" class="text-input" value="Wham! - Last Christmas" maxlength="46"
-                        placeholder="Lirik / subtitle (CD, Grid 6, Inset)..." />
+                    <input type="text" id="lyricInput" class="text-input" value="captured on film" maxlength="46"
+                        placeholder="Subtitle (CD, Grid 6, Inset)..." />
                     <select id="captionFontSelect" class="inline-select" style="padding:8px;">
                         <option value="editorial" selected>Font Editorial Klasik</option>
+                        <option value="script">Font Script Elegan</option>
                         <option value="clean">Font Studio Minimalis</option>
                         <option value="hand">Font Tulisan Tangan</option>
                         <option value="poster">Font Poster Tebal</option>
@@ -1255,7 +1230,7 @@
 
             <!-- Crayon Doodle Tool -->
             <div class="control-group">
-                <span class="control-label">Crayon Doodle (Trend Ikan Mata &amp; Sparkle)</span>
+                <span class="control-label">Crayon Doodle (Ikan Mata, Sparkle &amp; Swirl)</span>
                 <div class="toggles-row doodle-box" style="margin-top:0;">
                     <div class="doodle-row" style="justify-content:space-between;">
                         <label class="toggle-item" style="font-weight:700; color:#7a284e;">
@@ -1273,9 +1248,12 @@
                         <button class="pill" data-tool="fishBlue">🐟 Ikan Biru</button>
                         <button class="pill" data-tool="fishPastel">🎀 Ikan Koi</button>
                         <button class="pill" data-tool="sparkles">🫧 Sparkle</button>
+                        <button class="pill" data-tool="swirlBlue">🌀 Swirl Biru</button>
                     </div>
                     <div class="doodle-row">
                         <button class="crayon-swatch active" data-color="#ffb82e" style="background:#ffb82e;"></button>
+                        <button class="crayon-swatch" data-color="#8bbef0" title="Biru Swirl Pastel"
+                            style="background:#8bbef0;"></button>
                         <button class="crayon-swatch" data-color="#4ea3ff" style="background:#4ea3ff;"></button>
                         <button class="crayon-swatch" data-color="#ff99c8" style="background:#ff99c8;"></button>
                         <button class="crayon-swatch" data-color="#8de4c7" style="background:#8de4c7;"></button>
@@ -1292,9 +1270,8 @@
                 <button class="btn-primary" id="downloadBtn">Unduh Hasil (PNG)</button>
             </div>
             <p class="note">
-                Tips: Jika Anda ingin memakai audio vokal asli <b>Wham! - Last Christmas</b> secara permanen saat
-                deploy, cukup letakkan file <code>last-christmas.mp3</code> di folder yang sama dengan
-                <code>index.html</code> (atau pilih lewat tombol <b>Ganti MP3 Asli</b>).
+                Semua pemrosesan foto berjalan langsung di browser Anda (100% privat, tanpa lagu latar, dan siap
+                di-deploy sebagai satu file statis).
             </p>
         </section>
     </main>
@@ -1310,8 +1287,8 @@
             grain: true,
             mirror: true,
             showDate: true,
-            caption: 'LAST CHRISTMAS',
-            lyric: 'Wham! - Last Christmas',
+            caption: 'Kabin Studio',
+            lyric: 'captured on film',
             captionFont: 'editorial',
             // Vignette
             vignetteStyle: 'dark',
@@ -1321,13 +1298,8 @@
             insetStyle: 'off',
             scratches: false,
             laceFrame: false,
-            // Beat & Last Christmas Music Mode
-            beatMode: true,
-            poseTheme: 'lastChristmas',
-            audioPlayer: null,
-            audioName: 'Wham! — Last Christmas',
-            hasCustomAudio: false,
-            isPreviewPlaying: false,
+            // Pose Guide Mode (Visual Only)
+            poseMode: false,
             // Digicam Effects
             bloom: false,
             rgbShift: false,
@@ -1352,6 +1324,7 @@
             strip3: { count: 3 },
             grid2x2: { count: 4 },
             polaroid: { count: 1 },
+            splitStrip4: { count: 4 },
             duoStudio: { count: 2 },
             cdPolaroid: { count: 1 },
             grid3x2: { count: 6 },
@@ -1359,30 +1332,17 @@
             dualStrip8: { count: 8 }
         };
 
-        const POSE_THEMES = {
-            lastChristmas: [
-                { sub: 'pose 1 • wham!', word: '"LAST CHRISTMAS"' },
-                { sub: 'pose 2 • wham!', word: '"I GAVE YOU MY HEART"' },
-                { sub: 'pose 3 • wham!', word: '"THE VERY NEXT DAY"' },
-                { sub: 'pose 4 • wham!', word: '"YOU GAVE IT AWAY"' },
-                { sub: 'pose 5 • wham!', word: '"THIS YEAR"' },
-                { sub: 'pose 6 • wham!', word: '"SAVE ME FROM TEARS"' },
-                { sub: 'pose 7 • wham!', word: '"GIVE IT TO SOMEONE"' },
-                { sub: 'pose 8 • wham!', word: '"SPECIAL ★"' },
-                { sub: 'bonus pose', word: '"MERRY XMAS!"' }
-            ],
-            classic: [
-                { sub: 'first pose', word: '"BITTEN"' },
-                { sub: 'second pose', word: '"WINK"' },
-                { sub: 'third pose', word: '"SHY HANDS"' },
-                { sub: 'fourth pose', word: '"CHEEKY"' },
-                { sub: 'fifth pose', word: '"PEACE"' },
-                { sub: 'sixth pose', word: '"HEART"' },
-                { sub: 'seventh pose', word: '"SURPRISED"' },
-                { sub: 'last pose', word: '"SMILE!"' },
-                { sub: 'bonus pose', word: '"FREEZE"' }
-            ]
-        };
+        const POSE_PROMPTS = [
+            { sub: 'first pose', word: '"BITTEN"' },
+            { sub: 'second pose', word: '"WINK"' },
+            { sub: 'third pose', word: '"SHY HANDS"' },
+            { sub: 'fourth pose', word: '"CHEEKY"' },
+            { sub: 'fifth pose', word: '"PEACE"' },
+            { sub: 'sixth pose', word: '"HEART"' },
+            { sub: 'seventh pose', word: '"SURPRISED"' },
+            { sub: 'last pose', word: '"SMILE!"' },
+            { sub: 'bonus pose', word: '"FREEZE"' }
+        ];
 
         const FILTERS = {
             warm70s: 'contrast(1.08) saturate(0.88) sepia(0.28) brightness(1.03)',
@@ -1401,6 +1361,8 @@
         const FRAMES = {
             cream: { bg: '#f6eedc', text: '#3a2a20', sub: '#7a6554' },
             white: { bg: '#ffffff', text: '#1d1d1d', sub: '#666666' },
+            butterSwirl: { bg: '#fdf8d2', text: '#4a2315', sub: '#7b634b', butterSwirl: true },
+            espresso: { bg: '#4b2315', text: '#f6e7d4', sub: '#d8be9e' },
             polkadot: { bg: '#38221d', dot: '#f5c7d5', text: '#fde5ed', sub: '#ebb8c8', polkadot: true },
             silver: { bg: '#cfd6dc', text: '#1f2b36', sub: '#4f5e6b', metallic: true },
             black: { bg: '#121212', text: '#f5f2ec', sub: '#a69e92' },
@@ -1422,20 +1384,14 @@
         const grainToggle = document.getElementById('grainToggle');
         const soundToggle = document.getElementById('soundToggle');
 
-        // Beat, Last Christmas Music & Lace
-        const beatModeToggle = document.getElementById('beatModeToggle');
-        const poseThemeSelect = document.getElementById('poseThemeSelect');
+        // Pose Guide & Lace
+        const poseModeToggle = document.getElementById('poseModeToggle');
         const laceFrameToggle = document.getElementById('laceFrameToggle');
-        const previewSongBtn = document.getElementById('previewSongBtn');
-        const audioUploadInput = document.getElementById('audioUploadInput');
-        const audioFileName = document.getElementById('audioFileName');
-        const beatHud = document.getElementById('beatHud');
-        const beatTicks = document.getElementById('beatTicks');
-        const beatShotsLeft = document.getElementById('beatShotsLeft');
+        const poseHud = document.getElementById('poseHud');
+        const poseShotsLeft = document.getElementById('poseShotsLeft');
         const posePromptSub = document.getElementById('posePromptSub');
         const posePromptWord = document.getElementById('posePromptWord');
-        const beatProgressFill = document.getElementById('beatProgressFill');
-        const songLabelHud = document.getElementById('songLabelHud');
+        const poseProgressFill = document.getElementById('poseProgressFill');
         const laceOverlay = document.getElementById('laceOverlay');
         const scratchesOverlay = document.getElementById('scratchesOverlay');
 
@@ -1486,139 +1442,7 @@
         const dateToggle = document.getElementById('dateToggle');
         const downloadBtn = document.getElementById('downloadBtn');
 
-        // --- Built-in "Last Christmas" 80s Synth Engine (108 BPM, D Major: D - Bm - Em - A) ---
-        const lastChristmasSynth = (() => {
-            let ac = null;
-            let timer = null;
-            let step = 0;
-
-            const chords = [
-                [293.66, 369.99, 440.00], // D
-                [246.94, 293.66, 369.99], // Bm
-                [329.63, 392.00, 493.88], // Em
-                [220.00, 277.18, 329.63]  // A
-            ];
-
-            const melody = [
-                659.25, 0, 659.25, 587.33, 0, 440.00, 0, 0,
-                587.33, 659.25, 659.25, 739.99, 587.33, 0, 0, 0,
-                493.88, 587.33, 659.25, 659.25, 739.99, 587.33, 0, 493.88,
-                554.37, 587.33, 554.37, 493.88, 440.00, 0, 0, 0
-            ];
-
-            function playNote(freq, duration, type, vol) {
-                if (!ac || freq <= 0) return;
-                const now = ac.currentTime;
-                const osc = ac.createOscillator();
-                const gain = ac.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, now);
-                gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(vol, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-                osc.connect(gain);
-                gain.connect(ac.destination);
-                osc.start(now);
-                osc.stop(now + duration + 0.02);
-            }
-
-            function playSleighPulse(accent) {
-                if (!ac) return;
-                const now = ac.currentTime;
-                const bufSize = Math.floor(ac.sampleRate * 0.045);
-                const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
-                const d = buf.getChannelData(0);
-                for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.3));
-                const src = ac.createBufferSource();
-                src.buffer = buf;
-                const hp = ac.createBiquadFilter();
-                hp.type = 'highpass';
-                hp.frequency.value = accent ? 5800 : 7200;
-                const g = ac.createGain();
-                g.gain.setValueAtTime(accent ? 0.075 : 0.035, now);
-                g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-                src.connect(hp);
-                hp.connect(g);
-                g.connect(ac.destination);
-                src.start(now);
-            }
-
-            function tick() {
-                const bar = Math.floor((step % 32) / 8);
-                const beatInBar = step % 8;
-
-                if (beatInBar === 0) {
-                    chords[bar].forEach(f => playNote(f, 1.95, 'triangle', 0.045));
-                    playNote(chords[bar][0] / 2, 1.8, 'sine', 0.08);
-                }
-
-                const note = melody[step % 32];
-                if (note > 0) {
-                    playNote(note, 0.34, 'triangle', 0.07);
-                    playNote(note * 2, 0.14, 'sine', 0.018);
-                }
-
-                playSleighPulse(beatInBar % 2 === 0);
-
-                const ticks = beatTicks.querySelectorAll('span');
-                ticks.forEach((t, idx) => t.classList.toggle('lit', idx === beatInBar));
-
-                step++;
-            }
-
-            return {
-                start() {
-                    if (timer) return;
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!ac) ac = new AudioCtx();
-                    if (ac.state === 'suspended') ac.resume();
-                    step = 0;
-                    tick();
-                    timer = setInterval(tick, 278);
-                },
-                stop() {
-                    if (timer) { clearInterval(timer); timer = null; }
-                    beatTicks.querySelectorAll('span').forEach(t => t.classList.remove('lit'));
-                }
-            };
-        })();
-
-        // Auto-detect optional local "last-christmas.mp3" if placed next to index.html
-        (function tryDetectLocalMp3() {
-            const probe = new Audio('last-christmas.mp3');
-            probe.addEventListener('canplaythrough', () => {
-                if (!state.hasCustomAudio) {
-                    state.audioPlayer = probe;
-                    state.audioPlayer.loop = true;
-                    state.hasCustomAudio = true;
-                    state.audioName = 'Wham! — Last Christmas (MP3)';
-                    audioFileName.textContent = 'Aktif: last-christmas.mp3 (Audio Asli)';
-                    applyLivePreviewStyles();
-                }
-            }, { once: true });
-        })();
-
-        async function startBackgroundMusic() {
-            if (!soundToggle.checked || !state.beatMode) return;
-            if (state.audioPlayer && state.hasCustomAudio) {
-                try {
-                    state.audioPlayer.currentTime = 0;
-                    await state.audioPlayer.play();
-                    return;
-                } catch (_) { }
-            }
-            lastChristmasSynth.start();
-        }
-
-        function stopBackgroundMusic() {
-            lastChristmasSynth.stop();
-            if (state.audioPlayer) {
-                try { state.audioPlayer.pause(); } catch (_) { }
-            }
-            state.isPreviewPlaying = false;
-            previewSongBtn.textContent = '▶ Tes Lagu';
-        }
-
+        // --- Shutter Sound ---
         function playShutterSound() {
             if (!soundToggle.checked) return;
             try {
@@ -1778,17 +1602,14 @@
             bloomOverlay.classList.toggle('active', state.bloom || state.filter === 'softlightBlue');
             scratchesOverlay.classList.toggle('active', state.scratches);
             laceOverlay.classList.toggle('active', state.laceFrame);
-            beatHud.classList.toggle('active', state.beatMode);
+            poseHud.classList.toggle('active', state.poseMode);
             digicamHud.classList.toggle('active', state.showHud);
 
             const maxSlots = LAYOUTS[state.layout].count;
-            beatShotsLeft.textContent = `${Math.min(state.photos.length, maxSlots)} / ${maxSlots}`;
-            songLabelHud.textContent = `♪ ${state.audioName.slice(0, 28)}`;
-
-            const prompts = POSE_THEMES[state.poseTheme] || POSE_THEMES.lastChristmas;
+            poseShotsLeft.textContent = `${Math.min(state.photos.length, maxSlots)} / ${maxSlots}`;
             if (!state.isCapturing) {
-                posePromptSub.textContent = prompts[0].sub;
-                posePromptWord.textContent = prompts[0].word;
+                posePromptSub.textContent = POSE_PROMPTS[0].sub;
+                posePromptWord.textContent = POSE_PROMPTS[0].word;
             }
 
             liveLedDate.textContent = formatLedDate();
@@ -1800,28 +1621,25 @@
         const sleep = ms => new Promise(res => setTimeout(res, ms));
 
         async function runCountdown(seconds, shotIndex = 0, totalShots = 1) {
-            if (state.beatMode) {
-                const prompts = POSE_THEMES[state.poseTheme] || POSE_THEMES.lastChristmas;
-                const prompt = prompts[shotIndex % prompts.length];
+            if (state.poseMode) {
+                const prompt = POSE_PROMPTS[shotIndex % POSE_PROMPTS.length];
                 posePromptSub.textContent = prompt.sub;
                 posePromptWord.textContent = prompt.word;
-                beatShotsLeft.textContent = `${shotIndex + 1} / ${totalShots}`;
+                poseShotsLeft.textContent = `${shotIndex + 1} / ${totalShots}`;
             }
             if (seconds <= 0) return;
 
             countdownOverlay.style.display = 'flex';
-            const stepMs = state.beatMode ? 680 : 820;
-
             for (let i = seconds; i >= 1; i--) {
                 countdownOverlay.textContent = i;
-                if (state.beatMode) {
+                if (state.poseMode) {
                     const pct = Math.round(((seconds - i + 1) / seconds) * 100);
-                    beatProgressFill.style.width = `${pct}%`;
+                    poseProgressFill.style.width = `${pct}%`;
                 }
-                await sleep(stepMs);
+                await sleep(820);
             }
             countdownOverlay.style.display = 'none';
-            if (state.beatMode) beatProgressFill.style.width = '100%';
+            if (state.poseMode) poseProgressFill.style.width = '100%';
         }
 
         function triggerFlash() {
@@ -1879,22 +1697,17 @@
             updateUI();
             setCaptureButtonsDisabled(true);
 
-            stopBackgroundMusic();
-            await startBackgroundMusic();
-
             for (let i = 0; i < maxSlots; i++) {
                 shotStatus.textContent = `FOTO ${i + 1} / ${maxSlots}`;
-                beatProgressFill.style.width = '0%';
+                poseProgressFill.style.width = '0%';
                 await runCountdown(delay, i, maxSlots);
                 triggerFlash();
                 playShutterSound();
                 const img = await captureFrameFromVideo();
                 state.photos.push(img);
                 updateUI();
-                if (i < maxSlots - 1) await sleep(560);
+                if (i < maxSlots - 1) await sleep(600);
             }
-
-            setTimeout(() => { if (!state.isPreviewPlaying) stopBackgroundMusic(); }, 1200);
 
             shotStatus.textContent = 'SESI SELESAI';
             state.isCapturing = false;
@@ -1906,7 +1719,7 @@
             singleShotBtn.disabled = disabled || !state.stream;
         }
 
-        // --- File & Audio Uploads ---
+        // --- File Upload ---
         uploadInput.addEventListener('change', (e) => {
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
@@ -1926,39 +1739,6 @@
                 reader.readAsDataURL(file);
             });
             uploadInput.value = '';
-        });
-
-        audioUploadInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            stopBackgroundMusic();
-            if (state.audioPlayer && state.audioPlayer.src.startsWith('blob:')) {
-                URL.revokeObjectURL(state.audioPlayer.src);
-            }
-            state.audioPlayer = new Audio(URL.createObjectURL(file));
-            state.audioPlayer.loop = true;
-            state.hasCustomAudio = true;
-            state.audioName = file.name.replace(/\.[^/.]+$/, '');
-            audioFileName.textContent = `Aktif (MP3): ${state.audioName}`;
-            if (!state.beatMode) {
-                state.beatMode = true;
-                beatModeToggle.checked = true;
-            }
-            applyLivePreviewStyles();
-        });
-
-        previewSongBtn.addEventListener('click', async () => {
-            if (state.isPreviewPlaying) {
-                stopBackgroundMusic();
-            } else {
-                state.isPreviewPlaying = true;
-                previewSongBtn.textContent = '⏹ Stop Lagu';
-                if (state.audioPlayer && state.hasCustomAudio) {
-                    try { state.audioPlayer.currentTime = 0; await state.audioPlayer.play(); } catch (_) { }
-                } else {
-                    lastChristmasSynth.start();
-                }
-            }
         });
 
         // --- Render Thumbnails ---
@@ -1987,7 +1767,7 @@
                     };
                     slot.appendChild(removeBtn);
                 } else {
-                    slot.textContent = `#${i + 1}`;
+                    slot.textContent = state.layout === 'splitStrip4' && i === 0 ? '#1 KIRI' : `#${i + 1}`;
                 }
                 capturedThumbs.appendChild(slot);
             }
@@ -2167,6 +1947,71 @@
                 c.beginPath(); c.arc(x + border * 0.5, py, border * 0.14, 0, Math.PI * 2); c.fill();
                 c.beginPath(); c.arc(x + w - border * 0.5, py, border * 0.14, 0, Math.PI * 2); c.fill();
             }
+            c.restore();
+        }
+
+        // --- Playful Sky-Blue Swirl / Spiral Ornament Drawer ---
+        function drawSpiralCurl(c, cx, cy, maxR, turns, startAngle, dir = 1, lineWidth = 6, color = '#9fc7f0') {
+            c.save();
+            c.strokeStyle = color;
+            c.lineWidth = lineWidth;
+            c.lineCap = 'round';
+            c.lineJoin = 'round';
+            c.beginPath();
+            const steps = 64;
+            for (let i = 0; i <= steps; i++) {
+                const t = i / steps;
+                const angle = startAngle + dir * t * turns * Math.PI * 2;
+                const r = t * maxR;
+                const px = cx + Math.cos(angle) * r;
+                const py = cy + Math.sin(angle) * r;
+                if (i === 0) c.moveTo(px, py);
+                else c.lineTo(px, py);
+            }
+            c.stroke();
+            c.restore();
+        }
+
+        function drawButterSwirlBackdrop(c, x, y, w, h) {
+            c.save();
+            c.beginPath();
+            c.rect(x, y, w, h);
+            c.clip();
+
+            const grad = c.createLinearGradient(x, y, x + w, y + h);
+            grad.addColorStop(0, '#fef9d2');
+            grad.addColorStop(0.55, '#fdf7ca');
+            grad.addColorStop(1, '#faf3c2');
+            c.fillStyle = grad;
+            c.fillRect(x, y, w, h);
+
+            const lw = Math.max(4.5, Math.round(Math.min(w, h) * 0.011));
+            const swirlColor = '#9cc6f0';
+
+            // Top-right cluster of playful hand-drawn blue curls
+            drawSpiralCurl(c, x + w * 0.62, y + h * 0.095, Math.min(w, h) * 0.088, 1.55, 0.2, 1, lw, swirlColor);
+            drawSpiralCurl(c, x + w * 0.78, y + h * 0.135, Math.min(w, h) * 0.072, 1.45, 2.2, -1, lw, swirlColor);
+            drawSpiralCurl(c, x + w * 0.76, y + h * 0.275, Math.min(w, h) * 0.078, 1.5, -0.5, 1, lw, swirlColor);
+            drawSpiralCurl(c, x + w * 0.77, y + h * 0.37, Math.min(w, h) * 0.062, 1.35, 1.6, -1, lw, swirlColor);
+
+            c.strokeStyle = swirlColor;
+            c.lineWidth = lw;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(x + w * 0.69, y + h * 0.14);
+            c.bezierCurveTo(x + w * 0.72, y + h * 0.2, x + w * 0.82, y + h * 0.2, x + w * 0.76, y + h * 0.24);
+            c.stroke();
+
+            // Bottom-left cluster of playful hand-drawn blue curls
+            drawSpiralCurl(c, x + w * 0.21, y + h * 0.67, Math.min(w, h) * 0.082, 1.55, 1.1, -1, lw, swirlColor);
+            drawSpiralCurl(c, x + w * 0.21, y + h * 0.875, Math.min(w, h) * 0.07, 1.45, -0.8, 1, lw, swirlColor);
+            drawSpiralCurl(c, x + w * 0.34, y + h * 0.91, Math.min(w, h) * 0.085, 1.55, 2.4, -1, lw, swirlColor);
+
+            c.beginPath();
+            c.moveTo(x + w * 0.23, y + h * 0.74);
+            c.bezierCurveTo(x + w * 0.26, y + h * 0.79, x + w * 0.15, y + h * 0.82, x + w * 0.2, y + h * 0.85);
+            c.stroke();
+
             c.restore();
         }
 
@@ -2364,11 +2209,11 @@
             context.drawImage(off, x, y);
         }
 
-        function drawPlaceholderSlot(context, x, y, w, h, index, theme) {
-            const darkBg = theme.bg === '#121212' || theme.bg === '#1a1817' || theme.bg === '#5c1113' || theme.curtain || theme.polkadot;
+        function drawPlaceholderSlot(context, x, y, w, h, index, theme, customLabel = null) {
+            const darkBg = ['#121212', '#1a1817', '#5c1113', '#4b2315'].includes(theme.bg) || theme.curtain || theme.polkadot;
             context.fillStyle = darkBg ? '#291f1d' : (theme.metallic ? '#b8c1c9' : '#e6d8be');
             context.fillRect(x, y, w, h);
-            context.strokeStyle = 'rgba(245,199,213,0.35)';
+            context.strokeStyle = 'rgba(180,155,135,0.35)';
             context.lineWidth = 2;
             context.strokeRect(x + 1, y + 1, w - 2, h - 2);
 
@@ -2376,13 +2221,15 @@
             context.font = `700 ${Math.max(15, Math.round(w * 0.065))}px "Courier Prime", monospace`;
             context.textAlign = 'center';
             context.textBaseline = 'middle';
-            context.fillText(`#${index + 1}`, x + w / 2, y + h / 2);
+            context.fillText(customLabel || `#${index + 1}`, x + w / 2, y + h / 2);
 
             if (state.laceFrame) drawLaceBorder(context, x, y, w, h);
         }
 
         function fillFrameBackground(c, W, H, theme) {
-            if (theme.polkadot) {
+            if (theme.butterSwirl) {
+                drawButterSwirlBackdrop(c, 0, 0, W, H);
+            } else if (theme.polkadot) {
                 c.fillStyle = theme.bg;
                 c.fillRect(0, 0, W, H);
 
@@ -2494,21 +2341,22 @@
             c.fillStyle = 'rgba(85, 80, 72, 0.72)';
             c.font = '700 24px "Courier Prime", monospace';
             c.textAlign = 'center';
-            c.fillText((labelText || 'LAST XMAS').slice(0, 14).toUpperCase(), 0, -10);
+            c.fillText((labelText || 'KABIN FOTO').slice(0, 14).toUpperCase(), 0, -10);
             c.font = '400 16px "Courier Prime", monospace';
-            c.fillText('• wham! •', 0, 14);
+            c.fillText('• photobooth •', 0, 14);
             c.restore();
             c.restore();
         }
 
         function getCaptionFontCSS(sizePx) {
+            if (state.captionFont === 'script') return `400 ${Math.round(sizePx * 1.38)}px "Great Vibes", cursive`;
             if (state.captionFont === 'clean') return `600 ${sizePx}px "Plus Jakarta Sans", sans-serif`;
             if (state.captionFont === 'hand') return `400 ${Math.round(sizePx * 1.15)}px "Patrick Hand", cursive`;
             if (state.captionFont === 'poster') return `400 ${Math.round(sizePx * 1.15)}px "Anton", Impact, sans-serif`;
             return `700 ${sizePx}px "Playfair Display", Georgia, serif`;
         }
 
-        // --- Crayon Doodle & Fish Stamps ---
+        // --- Crayon Doodle & Stamps ---
         function seededRand(seed) {
             const x = Math.sin(seed * 12.9898) * 43758.5453;
             return x - Math.floor(x);
@@ -2612,8 +2460,13 @@
                     context.restore();
                 } else if (item.type === 'stamp') {
                     const scale = (0.45 + item.size * 0.22) * (W / 600);
-                    if (item.tool === 'sparkles') drawSparkleClusterStamp(context, item.x * W, item.y * H, scale);
-                    else drawFishStamp(context, item.x * W, item.y * H, scale, item.tool);
+                    if (item.tool === 'sparkles') {
+                        drawSparkleClusterStamp(context, item.x * W, item.y * H, scale);
+                    } else if (item.tool === 'swirlBlue') {
+                        drawSpiralCurl(context, item.x * W, item.y * H, 42 * scale, 1.55, 0.4, 1, Math.max(3, 5 * scale), '#96c2ef');
+                    } else {
+                        drawFishStamp(context, item.x * W, item.y * H, scale, item.tool);
+                    }
                 }
             });
         }
@@ -2623,6 +2476,99 @@
             const theme = FRAMES[state.frame];
             const caption = (state.caption || '').trim();
             const lyric = (state.lyric || '').trim();
+
+            // Special Layout 0: Split Portrait + 3-Strip Collage
+            if (state.layout === 'splitStrip4') {
+                const W = 1120, H = 1080;
+                const halfW = W / 2;
+                stripCanvas.width = W;
+                stripCanvas.height = H;
+
+                // Left half: Full-bleed Hero Portrait (Photo #1)
+                if (state.photos[0]) {
+                    drawImageCover(ctx, state.photos[0], 0, 0, halfW, H);
+                } else {
+                    const sky = ctx.createLinearGradient(0, 0, halfW, H);
+                    sky.addColorStop(0, '#c7e6f9');
+                    sky.addColorStop(0.55, '#eaf5fc');
+                    sky.addColorStop(1, '#cde6f7');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, halfW, H);
+                    ctx.fillStyle = '#5c7c94';
+                    ctx.font = '700 28px "Courier Prime", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('FOTO UTAMA #1', halfW / 2, H / 2);
+                }
+
+                // Right half: Pastel Butter-Yellow + Sky-Blue Hand-Drawn Swirls
+                drawButterSwirlBackdrop(ctx, halfW, 0, halfW, H);
+
+                // Centered Vertical 3-Photo Strip inside Right Half
+                const stripW = 286;
+                const stripPad = 14;
+                const stripGap = 12;
+                const cellW = stripW - stripPad * 2;
+                const cellH = 242;
+                const stripFooter = 66;
+                const stripH = stripPad + cellH * 3 + stripGap * 2 + stripFooter;
+                const stripX = Math.round(halfW + (halfW - stripW) / 2);
+                const stripY = Math.round((H - stripH) / 2);
+
+                const useCustomStripTheme = !['cream', 'white', 'butterSwirl'].includes(state.frame);
+                const stripTheme = useCustomStripTheme ? theme : FRAMES.espresso;
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(58, 32, 18, 0.24)';
+                ctx.shadowBlur = 22;
+                ctx.shadowOffsetY = 8;
+                ctx.fillStyle = stripTheme.bg;
+                ctx.fillRect(stripX, stripY, stripW, stripH);
+                ctx.shadowColor = 'transparent';
+
+                if (stripTheme.polkadot || stripTheme.curtain || stripTheme.metallic) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(stripX, stripY, stripW, stripH);
+                    ctx.clip();
+                    ctx.translate(stripX, stripY);
+                    fillFrameBackground(ctx, stripW, stripH, stripTheme);
+                    ctx.restore();
+                }
+                ctx.restore();
+
+                for (let i = 0; i < 3; i++) {
+                    const photoIdx = i + 1;
+                    const bx = stripX + stripPad;
+                    const by = stripY + stripPad + i * (cellH + stripGap);
+                    if (state.photos[photoIdx]) {
+                        drawImageCover(ctx, state.photos[photoIdx], bx, by, cellW, cellH);
+                    } else {
+                        drawPlaceholderSlot(ctx, bx, by, cellW, cellH, photoIdx, stripTheme, `STRIP #${photoIdx + 1}`);
+                    }
+                }
+
+                ctx.save();
+                ctx.fillStyle = stripTheme.text;
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                const sigText = caption || 'Kabin Studio';
+                ctx.font = state.captionFont === 'editorial' || state.captionFont === 'script'
+                    ? '400 32px "Great Vibes", cursive'
+                    : getCaptionFontCSS(20);
+                const sigY = stripY + stripH - stripFooter / 2 + (state.showDate ? -6 : 2);
+                ctx.fillText(sigText, stripX + stripW - stripPad - 4, sigY);
+
+                if (state.showDate) {
+                    ctx.fillStyle = stripTheme.sub;
+                    ctx.font = '400 11px "Courier Prime", monospace';
+                    ctx.fillText(formatVintageDate(), stripX + stripW - stripPad - 4, stripY + stripH - 14);
+                }
+                ctx.restore();
+
+                renderDoodles(ctx, W, H);
+                return;
+            }
 
             // Special Layout 1: CD + Polaroid
             if (state.layout === 'cdPolaroid') {
@@ -2652,7 +2598,7 @@
                 ctx.fillStyle = '#8b8378';
                 ctx.font = '700 15px "Courier Prime", monospace';
                 ctx.textAlign = 'left';
-                ctx.fillText((caption || 'last christmas').toLowerCase(), px + 4, cardY + cardH - 28);
+                ctx.fillText((caption || 'kabin studio').toLowerCase(), px + 4, cardY + cardH - 28);
                 if (state.showDate) {
                     ctx.textAlign = 'right';
                     ctx.fillText(formatVintageDate(), px + pw - 4, cardY + cardH - 28);
@@ -2666,7 +2612,7 @@
                     ctx.font = '700 22px "Courier Prime", monospace';
                     ctx.textAlign = 'center';
                     ctx.fillText(lyric, W * 0.48, H - 72);
-                    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                    ctx.strokeStyle = 'rgba(120,110,100,0.35)';
                     ctx.lineWidth = 3;
                     ctx.beginPath(); ctx.moveTo(W * 0.25, H - 46); ctx.lineTo(W * 0.71, H - 46); ctx.stroke();
                     ctx.strokeStyle = theme.text;
@@ -2731,8 +2677,8 @@
                 ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
                 ctx.textAlign = 'center';
                 const footerLine = state.showDate
-                    ? `${(lyric || 'wham! - last christmas').toLowerCase()} · ${formatLongDate()}`
-                    : (lyric || 'wham! - last christmas').toLowerCase();
+                    ? `${(lyric || 'kabin foto klasik').toLowerCase()} · ${formatLongDate()}`
+                    : (lyric || 'kabin foto klasik').toLowerCase();
                 ctx.fillText(footerLine, W / 2, H - 58);
                 ctx.restore();
 
@@ -2911,13 +2857,8 @@
         lyricInput.addEventListener('input', e => { state.lyric = e.target.value; renderStripCanvas(); });
         captionFontSelect.addEventListener('change', e => { state.captionFont = e.target.value; renderStripCanvas(); });
 
-        // Beat, Pose Theme & Lace listeners
-        beatModeToggle.addEventListener('change', e => {
-            state.beatMode = e.target.checked;
-            if (!state.beatMode) stopBackgroundMusic();
-            applyLivePreviewStyles();
-        });
-        poseThemeSelect.addEventListener('change', e => { state.poseTheme = e.target.value; applyLivePreviewStyles(); });
+        // Pose Guide & Lace listeners
+        poseModeToggle.addEventListener('change', e => { state.poseMode = e.target.checked; applyLivePreviewStyles(); });
         laceFrameToggle.addEventListener('change', e => { state.laceFrame = e.target.checked; updateUI(); });
 
         // Vignette & Aesthetic listeners
