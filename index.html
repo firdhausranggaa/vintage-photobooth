@@ -214,94 +214,6 @@
             line-height: 1.45;
         }
 
-        /* Session Timer Picker Modal */
-        .timer-modal-info {
-            width: 100%;
-            background: #f3e8d3;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 12px;
-            text-align: center;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.82rem;
-            color: var(--ink);
-        }
-
-        .timer-modal-warn {
-            width: 100%;
-            background: #f8ecec;
-            border: 1px solid #dfbebc;
-            color: #6b1717;
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 0.78rem;
-            text-align: center;
-            display: none;
-        }
-
-        .timer-modal-warn.show {
-            display: block;
-        }
-
-        .timer-options-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        .timer-opt-btn {
-            flex-direction: column;
-            gap: 2px;
-            padding: 12px 10px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border);
-            background: #f3e8d3;
-            color: var(--ink);
-            text-align: center;
-        }
-
-        .timer-opt-btn:hover:not(:disabled) {
-            background: #ead9bc;
-        }
-
-        .timer-opt-btn.active {
-            background: var(--wood-dark);
-            color: var(--brass);
-            border-color: var(--wood-dark);
-        }
-
-        .timer-opt-btn.full-row {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            gap: 8px;
-            padding: 10px 12px;
-        }
-
-        .timer-opt-sec {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.12rem;
-            font-weight: 800;
-        }
-
-        .timer-opt-desc {
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.72rem;
-            opacity: 0.82;
-        }
-
-        .timer-modal-actions {
-            width: 100%;
-            display: flex;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .timer-modal-actions button {
-            flex: 1;
-            padding: 11px 14px;
-        }
-
         /* Main Grid */
         .app-container {
             max-width: 1260px;
@@ -1027,12 +939,42 @@
             color: var(--ink-muted);
             position: relative;
             overflow: hidden;
+            transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+        }
+
+        .thumb-slot.is-empty {
+            cursor: pointer;
+        }
+
+        .thumb-slot.is-empty:hover {
+            border-color: var(--wood-mid);
+            background: #f5ebd8;
+        }
+
+        .thumb-slot.is-target {
+            border: 2px solid var(--burgundy);
+            background: #f8ecec;
+            color: var(--burgundy);
+            font-weight: 700;
         }
 
         .thumb-slot img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        .thumb-index {
+            position: absolute;
+            left: 4px;
+            bottom: 4px;
+            background: rgba(20, 14, 10, 0.72);
+            color: #fff6e6;
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            pointer-events: none;
         }
 
         .thumb-remove {
@@ -1267,6 +1209,10 @@
                 min-width: 0;
             }
 
+            .action-bar #uploadLabel {
+                grid-column: 1 / -1;
+            }
+
             .action-bar button,
             .action-bar .file-btn {
                 width: 100%;
@@ -1373,45 +1319,6 @@
         </div>
     </div>
 
-    <!-- Timer Picker Modal (Shown when clicking "Ambil Sesi Foto") -->
-    <div class="save-modal" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
-        <div class="save-modal-card">
-            <div class="save-modal-header">
-                <h2 id="timerModalTitle">Atur Timer Sesi Foto</h2>
-                <button type="button" class="btn-outline btn-small" id="closeTimerModalBtn">Tutup ✕</button>
-            </div>
-            <div class="timer-modal-info" id="timerModalInfo">Layout: 4-Strip Klasik • 4 Foto</div>
-            <div class="timer-modal-warn" id="timerModalWarn">Sesi baru akan mengganti foto yang sudah ada di slot.
-            </div>
-            <div class="timer-options-grid" id="timerOptionsGrid">
-                <button type="button" class="timer-opt-btn active" data-seconds="3">
-                    <span class="timer-opt-sec">3 Detik</span>
-                    <span class="timer-opt-desc">Standar</span>
-                </button>
-                <button type="button" class="timer-opt-btn" data-seconds="2">
-                    <span class="timer-opt-sec">2 Detik</span>
-                    <span class="timer-opt-desc">Cepat</span>
-                </button>
-                <button type="button" class="timer-opt-btn" data-seconds="5">
-                    <span class="timer-opt-sec">5 Detik</span>
-                    <span class="timer-opt-desc">Santai</span>
-                </button>
-                <button type="button" class="timer-opt-btn" data-seconds="10">
-                    <span class="timer-opt-sec">10 Detik</span>
-                    <span class="timer-opt-desc">Grup / Jauh</span>
-                </button>
-                <button type="button" class="timer-opt-btn full-row" data-seconds="0">
-                    <span class="timer-opt-sec">Tanpa Timer</span>
-                    <span class="timer-opt-desc">(Langsung Jepret)</span>
-                </button>
-            </div>
-            <div class="timer-modal-actions">
-                <button type="button" class="btn-outline" id="cancelTimerModalBtn">Batal</button>
-                <button type="button" class="btn-primary" id="confirmStartSessionBtn">Mulai Sesi Foto</button>
-            </div>
-        </div>
-    </div>
-
     <main class="app-container" id="appContainer" data-active-tab="camera">
         <!-- Left Column: Camera, Pose Prompt & Effects -->
         <section class="panel" id="cameraPanel">
@@ -1478,10 +1385,9 @@
             </div>
 
             <div class="action-bar">
-                <button type="button" class="btn-primary" id="startSessionBtn" disabled>Ambil Sesi Foto</button>
+                <button type="button" class="btn-primary" id="startSessionBtn" disabled>Ambil Foto 1 / 4</button>
                 <button type="button" class="btn-secondary" id="toggleCamBtn">Nyalakan Kamera</button>
                 <button type="button" class="btn-outline" id="switchCamBtn" disabled>🔄 Balik Kamera</button>
-                <button type="button" class="btn-outline" id="singleShotBtn" disabled>+1 Jepret</button>
                 <label class="file-btn btn-outline" id="uploadLabel">
                     📁 Unggah Foto
                     <input type="file" id="uploadInput" accept="image/*" multiple />
@@ -1505,6 +1411,22 @@
 
             <!-- General & Vignette Controls -->
             <div class="toggles-row">
+                <label class="toggle-item">
+                    Timer:
+                    <select id="timerSelect" class="inline-select">
+                        <option value="3" selected>3 Detik</option>
+                        <option value="2">2 Detik (Cepat)</option>
+                        <option value="5">5 Detik</option>
+                        <option value="0">Langsung</option>
+                    </select>
+                </label>
+                <label class="toggle-item">
+                    Mode Sesi:
+                    <select id="sessionModeSelect" class="inline-select">
+                        <option value="manual" selected>Per Foto (Klik)</option>
+                        <option value="auto">Otomatis Beruntun</option>
+                    </select>
+                </label>
                 <label class="toggle-item">
                     <input type="checkbox" id="mirrorToggle" checked />
                     Cermin
@@ -1607,7 +1529,7 @@
 
             <div class="control-group">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <span class="control-label" style="margin:0;">Slot Foto Terambil</span>
+                    <span class="control-label" style="margin:0;">Slot Foto Terambil (Klik × untuk ganti foto)</span>
                     <button type="button" class="btn-outline btn-small" id="clearPhotosBtn">Hapus Semua</button>
                 </div>
                 <div class="captured-thumbs" id="capturedThumbs"></div>
@@ -1768,7 +1690,6 @@
             frame: 'cream',
             grain: true,
             mirror: true,
-            timerSeconds: 3,
             showDate: true,
             caption: 'Kabin Studio',
             lyric: 'captured on film',
@@ -1799,6 +1720,8 @@
             doodles: [],
             isDrawing: false,
             currentStroke: null,
+            sessionMode: 'manual', // 'manual' (per foto klik) | 'auto' (otomatis beruntun)
+            activeSlot: null, // index slot kosong yang ditargetkan berikutnya
             isCapturing: false,
             isCameraBusy: false
         };
@@ -1874,16 +1797,10 @@
         const toggleCamBtn = document.getElementById('toggleCamBtn');
         const switchCamBtn = document.getElementById('switchCamBtn');
         const startSessionBtn = document.getElementById('startSessionBtn');
-        const singleShotBtn = document.getElementById('singleShotBtn');
         const uploadInput = document.getElementById('uploadInput');
         const uploadLabel = document.getElementById('uploadLabel');
-        const timerModal = document.getElementById('timerModal');
-        const timerModalInfo = document.getElementById('timerModalInfo');
-        const timerModalWarn = document.getElementById('timerModalWarn');
-        const timerOptionsGrid = document.getElementById('timerOptionsGrid');
-        const closeTimerModalBtn = document.getElementById('closeTimerModalBtn');
-        const cancelTimerModalBtn = document.getElementById('cancelTimerModalBtn');
-        const confirmStartSessionBtn = document.getElementById('confirmStartSessionBtn');
+        const timerSelect = document.getElementById('timerSelect');
+        const sessionModeSelect = document.getElementById('sessionModeSelect');
         const mirrorToggle = document.getElementById('mirrorToggle');
         const grainToggle = document.getElementById('grainToggle');
         const soundToggle = document.getElementById('soundToggle');
@@ -2335,11 +2252,11 @@
         // --- Lock Controls During Capture ---
         function setCaptureLock(locked) {
             startSessionBtn.disabled = locked || !state.stream;
-            singleShotBtn.disabled = locked || !state.stream;
             switchCamBtn.disabled = locked || !state.stream || state.isCameraBusy;
             toggleCamBtn.disabled = locked || state.isCameraBusy;
             clearPhotosBtn.disabled = locked;
-            if (locked) closeTimerModal();
+            timerSelect.disabled = locked;
+            sessionModeSelect.disabled = locked;
             mirrorToggle.disabled = locked;
             tabCameraBtn.disabled = locked;
             tabPreviewBtn.disabled = locked;
@@ -2384,7 +2301,6 @@
             toggleCamBtn.textContent = 'Matikan Kamera';
             switchCamBtn.disabled = false;
             startSessionBtn.disabled = false;
-            singleShotBtn.disabled = false;
             setShotStatusText(targetFacing === 'environment' ? 'KAMERA BELAKANG' : 'KAMERA DEPAN');
             applyLivePreviewStyles();
             updateLiveBinaryLoop();
@@ -2402,7 +2318,6 @@
                 toggleCamBtn.textContent = 'Nyalakan Kamera';
                 switchCamBtn.disabled = true;
                 startSessionBtn.disabled = true;
-                singleShotBtn.disabled = true;
                 setShotStatusText('KAMERA MATI');
                 updateLiveBinaryLoop();
                 return;
@@ -2443,7 +2358,6 @@
                 } catch (_) {
                     toggleCamBtn.textContent = 'Nyalakan Kamera';
                     startSessionBtn.disabled = true;
-                    singleShotBtn.disabled = true;
                     setShotStatusText('KAMERA MATI');
                 }
             } finally {
@@ -2487,10 +2401,15 @@
             digicamHud.classList.toggle('active', state.showHud);
 
             const maxSlots = LAYOUTS[state.layout].count;
-            poseShotsLeft.textContent = `${Math.min(state.photos.length, maxSlots)} / ${maxSlots}`;
+            const filledCount = getFilledPhotoCount(maxSlots);
+            poseShotsLeft.textContent = `${filledCount} / ${maxSlots}`;
             if (!state.isCapturing) {
-                posePromptSub.textContent = POSE_PROMPTS[0].sub;
-                posePromptWord.textContent = POSE_PROMPTS[0].word;
+                const targetSlot = getNextTargetSlot(maxSlots);
+                const nextIdx = targetSlot === -1 ? 0 : targetSlot;
+                const nextPrompt = POSE_PROMPTS[nextIdx % POSE_PROMPTS.length];
+                posePromptSub.textContent = nextPrompt.sub;
+                posePromptWord.textContent = nextPrompt.word;
+                poseProgressFill.style.width = '0%';
             }
 
             liveLedDate.textContent = formatLedDate();
@@ -2552,88 +2471,170 @@
             });
         }
 
-        async function captureSinglePhoto() {
-            if (!state.stream || state.isCapturing) return;
+        // --- Fixed-Slot Photo Helpers ---
+        function getFilledPhotoCount(maxSlots = LAYOUTS[state.layout].count) {
+            let count = 0;
+            for (let i = 0; i < maxSlots; i++) {
+                if (state.photos[i]) count++;
+            }
+            return count;
+        }
+
+        function getEmptySlotIndices(maxSlots = LAYOUTS[state.layout].count) {
+            const empty = [];
+            for (let i = 0; i < maxSlots; i++) {
+                if (!state.photos[i]) empty.push(i);
+            }
+            return empty;
+        }
+
+        function getNextTargetSlot(maxSlots = LAYOUTS[state.layout].count) {
+            if (
+                state.activeSlot !== null &&
+                state.activeSlot >= 0 &&
+                state.activeSlot < maxSlots &&
+                !state.photos[state.activeSlot]
+            ) {
+                return state.activeSlot;
+            }
+            for (let i = 0; i < maxSlots; i++) {
+                if (!state.photos[i]) return i;
+            }
+            return -1;
+        }
+
+        function hasFilledSlotAfter(slotIdx, maxSlots = LAYOUTS[state.layout].count) {
+            for (let i = slotIdx + 1; i < maxSlots; i++) {
+                if (state.photos[i]) return true;
+            }
+            return false;
+        }
+
+        function updateSessionButtonLabel() {
             const maxSlots = LAYOUTS[state.layout].count;
-            state.isCapturing = true;
-            setCaptureLock(true);
+            const filled = getFilledPhotoCount(maxSlots);
+            const targetSlot = getNextTargetSlot(maxSlots);
 
-            try {
-                const delay = state.timerSeconds;
-                setShotStatusText('BERSIAP...');
-                await runCountdown(delay, state.photos.length, maxSlots);
-                triggerFlash();
-                playShutterSound();
-                const img = await captureFrameFromVideo();
-
-                if (state.photos.length >= maxSlots) state.photos.shift();
-                state.photos.push(img);
-                setShotStatusText('TERSIMPAN!');
-                if (window.innerWidth <= 960 && state.photos.length >= maxSlots) {
-                    showToast('Semua slot penuh! Ketuk tab "Hasil & Cetak" untuk melihat strip.');
+            if (state.sessionMode === 'auto') {
+                if (filled === 0) {
+                    startSessionBtn.textContent = 'Ambil Sesi Foto (Otomatis)';
+                } else if (filled < maxSlots) {
+                    startSessionBtn.textContent = `Isi ${maxSlots - filled} Slot Kosong (Otomatis)`;
+                } else {
+                    startSessionBtn.textContent = 'Ulang Sesi Otomatis';
                 }
-            } catch (err) {
-                setShotStatusText('GAGAL JEPRET');
-                showToast('Kamera terputus saat mengambil foto.');
-            } finally {
-                state.isCapturing = false;
-                setCaptureLock(false);
-                updateUI();
+                return;
+            }
+
+            if (targetSlot === -1) {
+                startSessionBtn.textContent = maxSlots === 1
+                    ? 'Ulang Foto (1 / 1)'
+                    : `Ulang Sesi Foto (1 / ${maxSlots})`;
+            } else if (filled > 0 && hasFilledSlotAfter(targetSlot, maxSlots)) {
+                startSessionBtn.textContent = `Ganti Foto #${targetSlot + 1} / ${maxSlots}`;
+            } else {
+                startSessionBtn.textContent = `Ambil Foto ${targetSlot + 1} / ${maxSlots}`;
             }
         }
 
-        function syncTimerOptionUI() {
-            timerOptionsGrid.querySelectorAll('.timer-opt-btn').forEach(btn => {
-                const sec = parseInt(btn.dataset.seconds, 10);
-                btn.classList.toggle('active', sec === state.timerSeconds);
-            });
-            confirmStartSessionBtn.textContent = state.timerSeconds > 0
-                ? `Mulai Sesi (${state.timerSeconds}d)`
-                : 'Mulai Sesi (Langsung)';
-        }
-
-        function openTimerModal() {
+        async function startPhotoSession() {
             if (!state.stream || state.isCapturing) return;
             const maxSlots = LAYOUTS[state.layout].count;
-            const activeLayoutPill = document.querySelector('#layoutPills .pill.active');
-            const layoutLabel = activeLayoutPill ? activeLayoutPill.textContent.trim() : state.layout;
-            timerModalInfo.textContent = `Layout: ${layoutLabel} • ${maxSlots} Foto`;
-            timerModalWarn.classList.toggle('show', state.photos.length > 0);
-            syncTimerOptionUI();
-            timerModal.classList.add('open');
-        }
+            const delay = parseInt(timerSelect.value, 10);
 
-        function closeTimerModal() {
-            timerModal.classList.remove('open');
-        }
+            // Mode Per Foto (Klik): tekan tombol -> timer mundur -> 1 foto masuk ke slot target -> tunggu klik lagi
+            if (state.sessionMode === 'manual') {
+                let targetSlot = getNextTargetSlot(maxSlots);
+                if (targetSlot === -1) {
+                    state.photos = [];
+                    state.activeSlot = null;
+                    clearSlotEffectCache();
+                    targetSlot = 0;
+                    updateUI();
+                }
 
-        async function startPhotoSession(selectedDelay = state.timerSeconds) {
-            if (!state.stream || state.isCapturing) return;
-            const maxSlots = LAYOUTS[state.layout].count;
-            const delay = typeof selectedDelay === 'number' ? selectedDelay : state.timerSeconds;
+                state.isCapturing = true;
+                setCaptureLock(true);
+
+                let completedAll = false;
+                try {
+                    if (!state.stream || video.readyState < 2) {
+                        throw new Error('Kamera terputus');
+                    }
+                    setShotStatusText(`FOTO ${targetSlot + 1} / ${maxSlots}`);
+                    poseProgressFill.style.width = '0%';
+                    await runCountdown(delay, targetSlot, maxSlots);
+
+                    if (!state.stream || video.readyState < 2) {
+                        throw new Error('Kamera terputus');
+                    }
+                    triggerFlash();
+                    playShutterSound();
+                    const img = await captureFrameFromVideo();
+
+                    state.photos[targetSlot] = img;
+                    state.activeSlot = null;
+
+                    if (getFilledPhotoCount(maxSlots) >= maxSlots) {
+                        setShotStatusText('SESI SELESAI');
+                        completedAll = true;
+                    } else {
+                        const nextSlot = getNextTargetSlot(maxSlots);
+                        setShotStatusText(`SIAP FOTO #${nextSlot + 1} / ${maxSlots}`);
+                    }
+                } catch (err) {
+                    setShotStatusText('GAGAL JEPRET');
+                    showToast('Pengambilan foto terhenti karena kamera tidak aktif.');
+                } finally {
+                    state.isCapturing = false;
+                    updateUI();
+                    setCaptureLock(false);
+                    if (completedAll && window.innerWidth <= 960) {
+                        setMobileTab('preview');
+                        showToast('Sesi selesai! Silakan atur bingkai, doodle, lalu simpan hasilnya.');
+                    }
+                }
+                return;
+            }
+
+            // Mode Otomatis Beruntun: jika ada slot kosong (misal foto tengah dihapus), isi slot kosong saja; jika sudah penuh, mulai ulang
+            let slotsToShoot = getEmptySlotIndices(maxSlots);
+            if (slotsToShoot.length === 0) {
+                state.photos = [];
+                state.activeSlot = null;
+                clearSlotEffectCache();
+                slotsToShoot = Array.from({ length: maxSlots }, (_, idx) => idx);
+            } else if (state.activeSlot !== null && slotsToShoot.includes(state.activeSlot)) {
+                slotsToShoot = [state.activeSlot, ...slotsToShoot.filter(i => i !== state.activeSlot)];
+            }
 
             state.isCapturing = true;
-            state.photos = [];
-            clearSlotEffectCache();
             updateUI();
             setCaptureLock(true);
 
             let completedAll = false;
             try {
-                for (let i = 0; i < maxSlots; i++) {
+                for (let step = 0; step < slotsToShoot.length; step++) {
+                    const slotIdx = slotsToShoot[step];
                     if (!state.stream || video.readyState < 2) {
                         throw new Error('Kamera terputus');
                     }
-                    setShotStatusText(`FOTO ${i + 1} / ${maxSlots}`);
+                    state.activeSlot = slotIdx;
+                    setShotStatusText(`FOTO ${slotIdx + 1} / ${maxSlots}`);
                     poseProgressFill.style.width = '0%';
-                    await runCountdown(delay, i, maxSlots);
+                    await runCountdown(delay, slotIdx, maxSlots);
+
+                    if (!state.stream || video.readyState < 2) {
+                        throw new Error('Kamera terputus');
+                    }
                     triggerFlash();
                     playShutterSound();
                     const img = await captureFrameFromVideo();
-                    state.photos.push(img);
+                    state.photos[slotIdx] = img;
+                    state.activeSlot = null;
                     updateUI();
                     setCaptureLock(true);
-                    if (i < maxSlots - 1) await sleep(600);
+                    if (step < slotsToShoot.length - 1) await sleep(600);
                 }
                 setShotStatusText('SESI SELESAI');
                 completedAll = true;
@@ -2642,6 +2643,7 @@
                 showToast('Sesi foto terhenti karena kamera tidak aktif.');
             } finally {
                 state.isCapturing = false;
+                updateUI();
                 setCaptureLock(false);
                 if (completedAll && window.innerWidth <= 960) {
                     setMobileTab('preview');
@@ -2714,19 +2716,38 @@
                 const failedCount = results.length - loadedImages.length;
 
                 if (loadedImages.length > 0) {
-                    const combined = [...state.photos, ...loadedImages];
-                    const replacedCount = Math.max(0, combined.length - maxSlots);
-                    state.photos = combined.slice(-maxSlots);
+                    const emptySlots = getEmptySlotIndices(maxSlots);
+                    const orderedTargets = state.activeSlot !== null && emptySlots.includes(state.activeSlot)
+                        ? [state.activeSlot, ...emptySlots.filter(idx => idx !== state.activeSlot)]
+                        : [...emptySlots];
+
+                    let replacedCount = 0;
+                    let overwriteCursor = 0;
+                    for (const img of loadedImages) {
+                        if (orderedTargets.length > 0) {
+                            const slotIdx = orderedTargets.shift();
+                            state.photos[slotIdx] = img;
+                        } else {
+                            while (overwriteCursor < maxSlots && overwriteCursor < loadedImages.length && !state.photos[overwriteCursor]) {
+                                overwriteCursor++;
+                            }
+                            const slotIdx = overwriteCursor % maxSlots;
+                            state.photos[slotIdx] = img;
+                            overwriteCursor++;
+                            replacedCount++;
+                        }
+                    }
+                    state.activeSlot = null;
                     clearSlotEffectCache();
                     updateUI();
 
                     if (overflowCount > 0) {
                         showToast(`Layout ini menampung maks. ${maxSlots} foto — ${overflowCount} foto berlebih dilewati.`);
                     } else if (replacedCount > 0) {
-                        showToast(`${loadedImages.length} foto dimuat (${replacedCount} foto lama diganti agar pas ${maxSlots} slot).`);
+                        showToast(`${loadedImages.length} foto dimuat (${replacedCount} slot lama diganti).`);
                     } else if (failedCount > 0) {
                         showToast(`${loadedImages.length} foto dimuat, ${failedCount} file gagal dibaca.`);
-                    } else if (window.innerWidth <= 960 && state.photos.length >= maxSlots) {
+                    } else if (window.innerWidth <= 960 && getFilledPhotoCount(maxSlots) >= maxSlots) {
                         showToast('Foto siap! Ketuk "Hasil & Cetak" untuk kustomisasi.');
                     }
                 } else if (failedCount > 0) {
@@ -2740,7 +2761,8 @@
         // --- Render Thumbnails ---
         function renderThumbnails() {
             const maxSlots = LAYOUTS[state.layout].count;
-            const currentCount = Math.min(state.photos.length, maxSlots);
+            const currentCount = getFilledPhotoCount(maxSlots);
+            const targetSlot = getNextTargetSlot(maxSlots);
             slotBadge.textContent = `${currentCount} / ${maxSlots} FOTO`;
             tabPhotoCount.textContent = `${currentCount}/${maxSlots}`;
 
@@ -2757,21 +2779,41 @@
                     img.style.filter = FILTERS[state.filter];
                     slot.appendChild(img);
 
+                    const idxBadge = document.createElement('span');
+                    idxBadge.className = 'thumb-index';
+                    idxBadge.textContent = `#${i + 1}`;
+                    slot.appendChild(idxBadge);
+
                     const removeBtn = document.createElement('button');
                     removeBtn.type = 'button';
                     removeBtn.className = 'thumb-remove';
                     removeBtn.textContent = '×';
+                    removeBtn.title = `Hapus & ganti foto #${i + 1}`;
                     removeBtn.setAttribute('aria-label', `Hapus foto ${i + 1}`);
                     removeBtn.disabled = state.isCapturing;
                     removeBtn.onclick = () => {
                         if (state.isCapturing) return;
-                        state.photos.splice(i, 1);
+                        state.photos[i] = null;
+                        state.activeSlot = i;
                         clearSlotEffectCache();
+                        if (state.stream) {
+                            setShotStatusText(`SIAP GANTI #${i + 1}`);
+                        }
                         updateUI();
                     };
                     slot.appendChild(removeBtn);
                 } else {
-                    slot.textContent = state.layout === 'splitStrip4' && i === 0 ? '#1 KIRI' : `#${i + 1}`;
+                    slot.classList.add('is-empty');
+                    const isTarget = i === targetSlot;
+                    if (isTarget) slot.classList.add('is-target');
+                    const baseLabel = state.layout === 'splitStrip4' && i === 0 ? '#1 KIRI' : `#${i + 1}`;
+                    slot.textContent = isTarget ? `🎯 ${baseLabel}` : baseLabel;
+                    slot.title = `Klik untuk isi slot ${baseLabel} berikutnya`;
+                    slot.onclick = () => {
+                        if (state.isCapturing) return;
+                        state.activeSlot = i;
+                        updateUI();
+                    };
                 }
                 capturedThumbs.appendChild(slot);
             }
@@ -3829,6 +3871,7 @@
         function updateUI() {
             applyLivePreviewStyles();
             renderThumbnails();
+            updateSessionButtonLabel();
             renderStripCanvas();
         }
 
@@ -3971,36 +4014,23 @@
         // --- Event Listeners ---
         toggleCamBtn.addEventListener('click', toggleCamera);
         switchCamBtn.addEventListener('click', switchCamera);
-        startSessionBtn.addEventListener('click', openTimerModal);
-
-        timerOptionsGrid.addEventListener('click', (e) => {
-            const btn = e.target.closest('.timer-opt-btn');
-            if (!btn) return;
-            state.timerSeconds = parseInt(btn.dataset.seconds, 10);
-            syncTimerOptionUI();
-        });
-
-        closeTimerModalBtn.addEventListener('click', closeTimerModal);
-        cancelTimerModalBtn.addEventListener('click', closeTimerModal);
-        timerModal.addEventListener('click', (e) => {
-            if (e.target === timerModal) closeTimerModal();
-        });
-        confirmStartSessionBtn.addEventListener('click', () => {
-            closeTimerModal();
-            startPhotoSession(state.timerSeconds);
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (timerModal.classList.contains('open')) closeTimerModal();
-                if (saveModal.classList.contains('open')) closeManualSaveModal();
+        startSessionBtn.addEventListener('click', startPhotoSession);
+        sessionModeSelect.addEventListener('change', e => {
+            if (state.isCapturing) {
+                sessionModeSelect.value = state.sessionMode;
+                return;
             }
+            state.sessionMode = e.target.value;
+            updateSessionButtonLabel();
         });
-        singleShotBtn.addEventListener('click', captureSinglePhoto);
         clearPhotosBtn.addEventListener('click', () => {
             if (state.isCapturing) return;
             state.photos = [];
+            state.activeSlot = null;
             clearSlotEffectCache();
+            if (state.stream) {
+                setShotStatusText(state.facingMode === 'environment' ? 'KAMERA BELAKANG' : 'KAMERA DEPAN');
+            }
             updateUI();
         });
 
@@ -4098,6 +4128,7 @@
             document.querySelectorAll('#layoutPills .pill').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             state.layout = btn.dataset.layout;
+            state.activeSlot = null;
             updateUI();
         });
 
