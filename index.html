@@ -214,6 +214,94 @@
             line-height: 1.45;
         }
 
+        /* Session Timer Picker Modal */
+        .timer-modal-info {
+            width: 100%;
+            background: #f3e8d3;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: center;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.82rem;
+            color: var(--ink);
+        }
+
+        .timer-modal-warn {
+            width: 100%;
+            background: #f8ecec;
+            border: 1px solid #dfbebc;
+            color: #6b1717;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            text-align: center;
+            display: none;
+        }
+
+        .timer-modal-warn.show {
+            display: block;
+        }
+
+        .timer-options-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .timer-opt-btn {
+            flex-direction: column;
+            gap: 2px;
+            padding: 12px 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: #f3e8d3;
+            color: var(--ink);
+            text-align: center;
+        }
+
+        .timer-opt-btn:hover:not(:disabled) {
+            background: #ead9bc;
+        }
+
+        .timer-opt-btn.active {
+            background: var(--wood-dark);
+            color: var(--brass);
+            border-color: var(--wood-dark);
+        }
+
+        .timer-opt-btn.full-row {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            gap: 8px;
+            padding: 10px 12px;
+        }
+
+        .timer-opt-sec {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .timer-opt-desc {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.72rem;
+            opacity: 0.82;
+        }
+
+        .timer-modal-actions {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .timer-modal-actions button {
+            flex: 1;
+            padding: 11px 14px;
+        }
+
         /* Main Grid */
         .app-container {
             max-width: 1260px;
@@ -1285,6 +1373,45 @@
         </div>
     </div>
 
+    <!-- Timer Picker Modal (Shown when clicking "Ambil Sesi Foto") -->
+    <div class="save-modal" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+        <div class="save-modal-card">
+            <div class="save-modal-header">
+                <h2 id="timerModalTitle">Atur Timer Sesi Foto</h2>
+                <button type="button" class="btn-outline btn-small" id="closeTimerModalBtn">Tutup ✕</button>
+            </div>
+            <div class="timer-modal-info" id="timerModalInfo">Layout: 4-Strip Klasik • 4 Foto</div>
+            <div class="timer-modal-warn" id="timerModalWarn">Sesi baru akan mengganti foto yang sudah ada di slot.
+            </div>
+            <div class="timer-options-grid" id="timerOptionsGrid">
+                <button type="button" class="timer-opt-btn active" data-seconds="3">
+                    <span class="timer-opt-sec">3 Detik</span>
+                    <span class="timer-opt-desc">Standar</span>
+                </button>
+                <button type="button" class="timer-opt-btn" data-seconds="2">
+                    <span class="timer-opt-sec">2 Detik</span>
+                    <span class="timer-opt-desc">Cepat</span>
+                </button>
+                <button type="button" class="timer-opt-btn" data-seconds="5">
+                    <span class="timer-opt-sec">5 Detik</span>
+                    <span class="timer-opt-desc">Santai</span>
+                </button>
+                <button type="button" class="timer-opt-btn" data-seconds="10">
+                    <span class="timer-opt-sec">10 Detik</span>
+                    <span class="timer-opt-desc">Grup / Jauh</span>
+                </button>
+                <button type="button" class="timer-opt-btn full-row" data-seconds="0">
+                    <span class="timer-opt-sec">Tanpa Timer</span>
+                    <span class="timer-opt-desc">(Langsung Jepret)</span>
+                </button>
+            </div>
+            <div class="timer-modal-actions">
+                <button type="button" class="btn-outline" id="cancelTimerModalBtn">Batal</button>
+                <button type="button" class="btn-primary" id="confirmStartSessionBtn">Mulai Sesi Foto</button>
+            </div>
+        </div>
+    </div>
+
     <main class="app-container" id="appContainer" data-active-tab="camera">
         <!-- Left Column: Camera, Pose Prompt & Effects -->
         <section class="panel" id="cameraPanel">
@@ -1378,15 +1505,6 @@
 
             <!-- General & Vignette Controls -->
             <div class="toggles-row">
-                <label class="toggle-item">
-                    Timer:
-                    <select id="timerSelect" class="inline-select">
-                        <option value="3" selected>3 Detik</option>
-                        <option value="2">2 Detik (Cepat)</option>
-                        <option value="5">5 Detik</option>
-                        <option value="0">Langsung</option>
-                    </select>
-                </label>
                 <label class="toggle-item">
                     <input type="checkbox" id="mirrorToggle" checked />
                     Cermin
@@ -1650,6 +1768,7 @@
             frame: 'cream',
             grain: true,
             mirror: true,
+            timerSeconds: 3,
             showDate: true,
             caption: 'Kabin Studio',
             lyric: 'captured on film',
@@ -1758,7 +1877,13 @@
         const singleShotBtn = document.getElementById('singleShotBtn');
         const uploadInput = document.getElementById('uploadInput');
         const uploadLabel = document.getElementById('uploadLabel');
-        const timerSelect = document.getElementById('timerSelect');
+        const timerModal = document.getElementById('timerModal');
+        const timerModalInfo = document.getElementById('timerModalInfo');
+        const timerModalWarn = document.getElementById('timerModalWarn');
+        const timerOptionsGrid = document.getElementById('timerOptionsGrid');
+        const closeTimerModalBtn = document.getElementById('closeTimerModalBtn');
+        const cancelTimerModalBtn = document.getElementById('cancelTimerModalBtn');
+        const confirmStartSessionBtn = document.getElementById('confirmStartSessionBtn');
         const mirrorToggle = document.getElementById('mirrorToggle');
         const grainToggle = document.getElementById('grainToggle');
         const soundToggle = document.getElementById('soundToggle');
@@ -2214,7 +2339,7 @@
             switchCamBtn.disabled = locked || !state.stream || state.isCameraBusy;
             toggleCamBtn.disabled = locked || state.isCameraBusy;
             clearPhotosBtn.disabled = locked;
-            timerSelect.disabled = locked;
+            if (locked) closeTimerModal();
             mirrorToggle.disabled = locked;
             tabCameraBtn.disabled = locked;
             tabPreviewBtn.disabled = locked;
@@ -2434,7 +2559,7 @@
             setCaptureLock(true);
 
             try {
-                const delay = parseInt(timerSelect.value, 10);
+                const delay = state.timerSeconds;
                 setShotStatusText('BERSIAP...');
                 await runCountdown(delay, state.photos.length, maxSlots);
                 triggerFlash();
@@ -2457,10 +2582,35 @@
             }
         }
 
-        async function startPhotoSession() {
+        function syncTimerOptionUI() {
+            timerOptionsGrid.querySelectorAll('.timer-opt-btn').forEach(btn => {
+                const sec = parseInt(btn.dataset.seconds, 10);
+                btn.classList.toggle('active', sec === state.timerSeconds);
+            });
+            confirmStartSessionBtn.textContent = state.timerSeconds > 0
+                ? `Mulai Sesi (${state.timerSeconds}d)`
+                : 'Mulai Sesi (Langsung)';
+        }
+
+        function openTimerModal() {
             if (!state.stream || state.isCapturing) return;
             const maxSlots = LAYOUTS[state.layout].count;
-            const delay = parseInt(timerSelect.value, 10);
+            const activeLayoutPill = document.querySelector('#layoutPills .pill.active');
+            const layoutLabel = activeLayoutPill ? activeLayoutPill.textContent.trim() : state.layout;
+            timerModalInfo.textContent = `Layout: ${layoutLabel} • ${maxSlots} Foto`;
+            timerModalWarn.classList.toggle('show', state.photos.length > 0);
+            syncTimerOptionUI();
+            timerModal.classList.add('open');
+        }
+
+        function closeTimerModal() {
+            timerModal.classList.remove('open');
+        }
+
+        async function startPhotoSession(selectedDelay = state.timerSeconds) {
+            if (!state.stream || state.isCapturing) return;
+            const maxSlots = LAYOUTS[state.layout].count;
+            const delay = typeof selectedDelay === 'number' ? selectedDelay : state.timerSeconds;
 
             state.isCapturing = true;
             state.photos = [];
@@ -3821,7 +3971,31 @@
         // --- Event Listeners ---
         toggleCamBtn.addEventListener('click', toggleCamera);
         switchCamBtn.addEventListener('click', switchCamera);
-        startSessionBtn.addEventListener('click', startPhotoSession);
+        startSessionBtn.addEventListener('click', openTimerModal);
+
+        timerOptionsGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('.timer-opt-btn');
+            if (!btn) return;
+            state.timerSeconds = parseInt(btn.dataset.seconds, 10);
+            syncTimerOptionUI();
+        });
+
+        closeTimerModalBtn.addEventListener('click', closeTimerModal);
+        cancelTimerModalBtn.addEventListener('click', closeTimerModal);
+        timerModal.addEventListener('click', (e) => {
+            if (e.target === timerModal) closeTimerModal();
+        });
+        confirmStartSessionBtn.addEventListener('click', () => {
+            closeTimerModal();
+            startPhotoSession(state.timerSeconds);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (timerModal.classList.contains('open')) closeTimerModal();
+                if (saveModal.classList.contains('open')) closeManualSaveModal();
+            }
+        });
         singleShotBtn.addEventListener('click', captureSinglePhoto);
         clearPhotosBtn.addEventListener('click', () => {
             if (state.isCapturing) return;
