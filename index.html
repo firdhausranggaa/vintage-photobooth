@@ -42,6 +42,13 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background-color: var(--bg-paper);
@@ -57,10 +64,11 @@
 
         /* Header */
         header {
+            width: 100%;
             background: var(--wood-dark);
             color: var(--bg-paper);
             border-bottom: 4px solid var(--brass);
-            padding: 18px 24px;
+            padding: calc(18px + env(safe-area-inset-top, 0px)) 24px 18px;
             text-align: center;
         }
 
@@ -83,6 +91,7 @@
         /* Mobile Sticky Tab Switcher (hidden on desktop) */
         .mobile-tabs {
             display: none;
+            width: 100%;
             position: sticky;
             top: 0;
             z-index: 50;
@@ -225,16 +234,19 @@
 
         /* Main Grid */
         .app-container {
+            width: 100%;
             max-width: 1260px;
             margin: 24px auto 0;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: 1.18fr 1.02fr;
+            grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.02fr);
             gap: 26px;
             align-items: start;
         }
 
         .panel {
+            min-width: 0;
+            max-width: 100%;
             background: var(--bg-card);
             border: 2px solid var(--border);
             border-radius: 14px;
@@ -862,6 +874,8 @@
         /* Control Sections */
         .control-group {
             margin-top: 16px;
+            min-width: 0;
+            max-width: 100%;
         }
 
         .control-label {
@@ -980,6 +994,8 @@
             color: var(--ink);
             font-family: inherit;
             font-size: 0.82rem;
+            max-width: 100%;
+            min-width: 0;
         }
 
         input[type="range"] {
@@ -1247,6 +1263,9 @@
         .preset-strip {
             display: flex;
             gap: 7px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
             overflow-x: auto;
             padding-bottom: 4px;
             scrollbar-width: none;
@@ -1396,7 +1415,7 @@
             }
 
             .app-container {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 margin-top: 14px;
                 padding: 0 12px;
                 gap: 16px;
@@ -1414,12 +1433,24 @@
         /* --- Compact Phone Optimizations (<= 600px) --- */
         @media (max-width: 600px) {
             header {
-                padding: 14px 12px;
+                padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 14px;
             }
 
             header p {
                 font-size: 0.7rem;
                 line-height: 1.35;
+            }
+
+            .mobile-tabs {
+                padding: 8px 10px;
+                gap: 6px;
+            }
+
+            .mobile-tab-btn {
+                padding: 9px 8px;
+                font-size: 0.8rem;
+                white-space: nowrap;
+                gap: 5px;
             }
 
             .app-container {
@@ -1430,6 +1461,16 @@
             .panel {
                 padding: 14px 12px;
                 border-radius: 12px;
+            }
+
+            .toggles-row {
+                padding: 9px 10px;
+                gap: 8px 10px;
+            }
+
+            .toggle-item {
+                max-width: 100%;
+                flex-wrap: wrap;
             }
 
             .panel-title {
@@ -1707,7 +1748,7 @@
                     Cermin
                 </label>
                 <div class="vignette-controls">
-                    <label class="toggle-item" style="flex:1; min-width:170px;">
+                    <label class="toggle-item" style="flex:1; min-width:0; width:100%; flex-wrap:nowrap;">
                         ☀️ Cahaya:
                         <input type="range" id="brightnessRange" min="-25" max="35" value="0" style="flex:1;" />
                         <span id="brightnessVal"
@@ -1722,7 +1763,8 @@
                     style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
                     <span class="control-label" style="margin:0;">Slot Foto (Ketuk foto untuk atur
                         zoom/geser/tukar)</span>
-                    <button type="button" class="btn-outline btn-small" id="clearPhotosBtn">Hapus Semua</button>
+                    <button type="button" class="btn-outline btn-small" id="clearPhotosBtn"
+                        style="flex-shrink:0; white-space:nowrap;">Hapus Semua</button>
                 </div>
                 <div class="captured-thumbs" id="capturedThumbs"></div>
                 <div class="slot-editor" id="slotEditor">
