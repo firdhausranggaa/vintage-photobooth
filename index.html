@@ -1494,7 +1494,6 @@
                         <select id="insetStyleSelect" class="inline-select">
                             <option value="off" selected>Mati</option>
                             <option value="center">Tengah Editorial</option>
-                            <option value="topLyric">Atas + Teks Lirik</option>
                             <option value="glossyCard">Kertas Cetak Glossy</option>
                         </select>
                     </label>
@@ -2105,7 +2104,7 @@
         }
 
         function getSlotCacheKey(img, w, h) {
-            const insetExtra = state.insetStyle === 'topLyric' || (state.insetStyle === 'center' && state.captionFont === 'poster')
+            const insetExtra = (state.insetStyle === 'center' && state.captionFont === 'poster')
                 ? `${state.lyric}|${state.captionFont}`
                 : '';
             return [
@@ -3097,9 +3096,7 @@
                 drawFilteredToCanvas(off, octx, img, sx, sy, sw, sh, 0, 0, w, h, bgFilter);
 
                 let ix, iy, iw, ih;
-                if (state.insetStyle === 'topLyric') {
-                    ix = 0; iy = 0; iw = Math.round(w * 0.78); ih = Math.round(h * 0.58);
-                } else if (state.insetStyle === 'glossyCard') {
+                if (state.insetStyle === 'glossyCard') {
                     ix = Math.round(w * 0.11); iy = Math.round(h * 0.08); iw = Math.round(w * 0.78); ih = Math.round(h * 0.68);
                 } else {
                     ix = Math.round(w * 0.13); iy = Math.round(h * 0.08); iw = w - ix * 2; ih = Math.round(h * 0.78);
@@ -3137,19 +3134,9 @@
                     octx.fillRect(ix, iy, iw, ih);
                 }
 
-                if (state.insetStyle !== 'topLyric') {
-                    octx.strokeStyle = '#121212';
-                    octx.lineWidth = Math.max(3, Math.round(w * 0.008));
-                    octx.strokeRect(ix, iy, iw, ih);
-                } else if (state.lyric.trim()) {
-                    octx.fillStyle = '#ffffff';
-                    octx.shadowColor = 'rgba(0,0,0,0.5)';
-                    octx.shadowBlur = 6;
-                    octx.font = `700 ${Math.round(w * 0.062)}px "Patrick Hand", cursive`;
-                    octx.textAlign = 'right';
-                    octx.textBaseline = 'middle';
-                    octx.fillText(state.lyric.trim(), ix + iw - w * 0.05, iy + ih * 0.34, iw * 0.88);
-                }
+                octx.strokeStyle = '#121212';
+                octx.lineWidth = Math.max(3, Math.round(w * 0.008));
+                octx.strokeRect(ix, iy, iw, ih);
                 octx.restore();
 
                 if (state.insetStyle === 'center' && state.captionFont === 'poster' && state.lyric.trim()) {
