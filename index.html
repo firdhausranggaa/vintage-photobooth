@@ -1933,9 +1933,6 @@
                     <button type="button" class="pill" data-layout="grid2x2">Grid 2×2</button>
                     <button type="button" class="pill new-layout-pill" data-layout="grid2x2Portrait">Grid 2×2 Potret (4
                         Foto)</button>
-                    <button type="button" class="pill new-layout-pill" data-layout="portrait4x5">Foto 4:5 (1
-                        Foto)</button>
-                    <button type="button" class="pill" data-layout="polaroid">Polaroid Tunggal</button>
                     <button type="button" class="pill new-layout-pill" data-layout="splitSpotlight2">Split Spotlight (2
                         Foto)</button>
                     <button type="button" class="pill new-layout-pill" data-layout="splitDenim3">Split + 2-Strip Denim
@@ -2093,8 +2090,6 @@
             strip3: { count: 3 },
             grid2x2: { count: 4 },
             grid2x2Portrait: { count: 4 },
-            portrait4x5: { count: 1 },
-            polaroid: { count: 1 },
             row4Strip: { count: 4 },
             splitSpotlight2: { count: 2 },
             splitDenim3: { count: 3 },
@@ -4466,60 +4461,6 @@
                 return hasCustomDims;
             }
 
-            // --- LAYOUT: Foto 4:5 / Potret Tunggal (1 Foto — Native 1080x1350, atau ikut 3:4 / 9:16) ---
-            if (state.layout === 'portrait4x5') {
-                const W = targetDims ? targetDims.w : 1080;
-                const H = targetDims ? targetDims.h : 1350;
-                targetCanvas.width = W;
-                targetCanvas.height = H;
-
-                const isPlainFrame = ['cream', 'white'].includes(state.frame);
-                const pad = noText ? (isPlainFrame ? 0 : (theme.sprocket ? 50 : 28)) : (theme.sprocket ? 50 : 38);
-                const padTop = noText ? (isPlainFrame ? 0 : 28) : 38;
-                const footerH = noText ? padTop : 140;
-                const photoW = W - pad * 2;
-                const photoH = H - padTop - footerH;
-
-                fillFrameBackground(bctx, W, H, theme);
-                if (theme.sprocket && pad > 0) drawSprocketHoles(bctx, W, H);
-
-                if (state.photos[0]) {
-                    drawImageCover(bctx, state.photos[0], pad, padTop, photoW, photoH);
-                } else {
-                    drawPlaceholderSlot(bctx, pad, padTop, photoW, photoH, 0, theme, `FOTO ${state.outputRatio !== 'auto' ? state.outputRatio : '4:5'} #1`);
-                }
-
-                if (!noText && (caption || showDate)) {
-                    const footerCenterY = padTop + photoH + footerH / 2;
-                    bctx.save();
-                    let captionMaxW = W - pad * 2;
-                    if (theme.polkadot) {
-                        const pillW = Math.min(W - 80, 480);
-                        const pillH = showDate && caption ? 74 : 48;
-                        bctx.fillStyle = 'rgba(42, 24, 20, 0.82)';
-                        bctx.beginPath();
-                        addRoundRectPath(bctx, (W - pillW) / 2, footerCenterY - pillH / 2, pillW, pillH, 99);
-                        bctx.fill();
-                        bctx.strokeStyle = 'rgba(245, 199, 213, 0.45)';
-                        bctx.lineWidth = 1.5;
-                        bctx.stroke();
-                        captionMaxW = pillW - 44;
-                    }
-                    bctx.textAlign = 'center';
-                    bctx.textBaseline = 'middle';
-                    bctx.fillStyle = theme.text;
-                    bctx.font = theme.metallic ? '700 32px "Share Tech Mono", monospace' : getCaptionFontCSS(32);
-                    if (caption) bctx.fillText(caption, W / 2, showDate ? footerCenterY - 14 : footerCenterY, captionMaxW);
-                    if (showDate) {
-                        bctx.fillStyle = theme.sub;
-                        bctx.font = '400 18px "Courier Prime", monospace';
-                        bctx.fillText(formatVintageDate(), W / 2, caption ? footerCenterY + 22 : footerCenterY, captionMaxW);
-                    }
-                    bctx.restore();
-                }
-                return true; // Native 4:5 already
-            }
-
             // --- LAYOUT: Grid 2x2 Potret (IG Clean 4-Foto Portrait Collage) ---
             if (state.layout === 'grid2x2Portrait') {
                 const pad = 22;
@@ -5063,11 +5004,6 @@
                         boxes.push({ x: p + c * (photoW + gap), y: p + r * (photoH + gap), w: photoW, h: photoH });
                     }
                 }
-            } else if (state.layout === 'strip4') {
-                const photoW = 520, photoH = 380;
-                W = photoW + padSide * 2;
-                H = padTop + photoH * 4 + gap * 3 + footerH;
-                for (let i = 0; i < 4; i++) boxes.push({ x: padSide, y: padTop + i * (photoH + gap), w: photoW, h: photoH });
             } else if (state.layout === 'strip3') {
                 const photoW = 540, photoH = 400;
                 W = photoW + padSide * 2;
@@ -5083,10 +5019,11 @@
                     }
                 }
             } else {
-                const photoW = 640, photoH = 640;
+                // Default: strip4
+                const photoW = 520, photoH = 380;
                 W = photoW + padSide * 2;
-                H = padTop + photoH + (noText ? padTop : 170);
-                boxes.push({ x: padSide, y: padTop, w: photoW, h: photoH });
+                H = padTop + photoH * 4 + gap * 3 + footerH;
+                for (let i = 0; i < 4; i++) boxes.push({ x: padSide, y: padTop + i * (photoH + gap), w: photoW, h: photoH });
             }
 
             targetCanvas.width = W;
@@ -5154,16 +5091,14 @@
                     return;
                 }
 
-                // Native full-bleed / proportional layouts for 3:4 and 4:5; Story 9:16 renders portrait4x5 natively & frames multi-photo layouts cleanly
+                // Native full-bleed / proportional layouts for 3:4 and 4:5; Story 9:16 frames multi-photo layouts cleanly
                 const nativePortraitLayouts = [
-                    'portrait4x5', 'grid2x2Portrait',
+                    'grid2x2Portrait',
                     'row4Strip', 'splitGrid5',
                     'splitSpotlight2', 'splitDenim3', 'splitStrip4', 'splitCollage7',
                     'dualStrip8'
                 ];
-                const shouldRenderNative = state.outputRatio === '9:16'
-                    ? state.layout === 'portrait4x5'
-                    : nativePortraitLayouts.includes(state.layout);
+                const shouldRenderNative = state.outputRatio !== '9:16' && nativePortraitLayouts.includes(state.layout);
 
                 if (shouldRenderNative) {
                     renderLayoutToCanvas(stripCanvas, ctx, targetDims);
@@ -5711,10 +5646,6 @@
             state.layout = btn.dataset.layout;
             state.activeSlot = null;
             state.selectedSlot = null;
-            if (state.layout === 'portrait4x5') {
-                state.cameraRatio = '4:5';
-                cameraRatioSelect.value = '4:5';
-            }
             updateUI();
         });
 
