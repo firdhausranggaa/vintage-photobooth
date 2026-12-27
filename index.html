@@ -943,6 +943,7 @@
             border-color: #6b1717;
         }
 
+
         .toggles-row {
             display: flex;
             flex-wrap: wrap;
@@ -1582,7 +1583,7 @@
 
     <header>
         <h1>KABIN FOTO KLASIK</h1>
-        <p>Analog • Digicam • Ukuran 4:5 • Live Foto • Split Collage • Grid Potret</p>
+        <p>Analog • Digicam • Ukuran 4:5 • Live Foto • Studio Collage • Grid Potret</p>
     </header>
 
     <!-- Mobile Sticky Tab Navigation -->
@@ -1939,7 +1940,11 @@
                         Foto)</button>
                     <button type="button" class="pill new-layout-pill" data-layout="splitDenim3">Split + 2-Strip Denim
                         (3 Foto)</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="row4Strip">4-Row Horizontal (4
+                        Foto)</button>
                     <button type="button" class="pill new-layout-pill" data-layout="splitStrip4">Split + 3-Strip (4
+                        Foto)</button>
+                    <button type="button" class="pill new-layout-pill" data-layout="splitGrid5">Split 1 + Grid 2×2 (5
                         Foto)</button>
                     <button type="button" class="pill new-layout-pill" data-layout="splitCollage7">Split + 6-Strip (7
                         Foto)</button>
@@ -2090,9 +2095,11 @@
             grid2x2Portrait: { count: 4 },
             portrait4x5: { count: 1 },
             polaroid: { count: 1 },
+            row4Strip: { count: 4 },
             splitSpotlight2: { count: 2 },
             splitDenim3: { count: 3 },
             splitStrip4: { count: 4 },
+            splitGrid5: { count: 5 },
             splitCollage7: { count: 7 },
             duoStudio: { count: 2 },
             grid3x2: { count: 6 },
@@ -3411,7 +3418,7 @@
                     slot.classList.add('is-empty');
                     const isTarget = i === targetSlot;
                     if (isTarget) slot.classList.add('is-target');
-                    const isSplitLayout = ['splitStrip4', 'splitSpotlight2', 'splitDenim3', 'splitCollage7'].includes(state.layout);
+                    const isSplitLayout = ['splitStrip4', 'splitSpotlight2', 'splitDenim3', 'splitGrid5', 'splitCollage7'].includes(state.layout);
                     let baseLabel = `#${i + 1}`;
                     if (isSplitLayout && i === 0) baseLabel = '#1 KIRI';
                     else if (state.layout === 'splitSpotlight2' && i === 1) baseLabel = '#2 KANAN';
@@ -4339,6 +4346,126 @@
             const bctx = targetCtx;
             const hasCustomDims = !!targetDims;
 
+            // --- LAYOUT: 4-Row Horizontal Strip (4 Foto — Studio Row with Thin White Frames & [1]..[4]) ---
+            if (state.layout === 'row4Strip') {
+                const W = hasCustomDims ? targetDims.w : 1080;
+                const H = hasCustomDims ? targetDims.h : 1080;
+                targetCanvas.width = W;
+                targetCanvas.height = H;
+
+                const isDefaultCream = state.frame === 'cream';
+                const rowTheme = isDefaultCream
+                    ? { bg: '#785a82', text: '#f6eef9', sub: '#e2d0ea' }
+                    : theme;
+                fillFrameBackground(bctx, W, H, rowTheme);
+
+                const padX = Math.round(W * 0.044);
+                const gapX = Math.round(W * 0.015);
+                const borderPx = Math.max(4, Math.round(W * 0.0055));
+                const cardW = Math.floor((W - padX * 2 - gapX * 3) / 4);
+                const cardH = Math.round(cardW * 1.62);
+                const totalRowW = cardW * 4 + gapX * 3;
+                const startX = Math.round((W - totalRowW) / 2);
+                const startY = Math.round((H - cardH) / 2) - (noText ? 0 : 12);
+
+                for (let i = 0; i < 4; i++) {
+                    const cx = startX + i * (cardW + gapX);
+                    bctx.save();
+                    bctx.fillStyle = '#ffffff';
+                    bctx.fillRect(cx, startY, cardW, cardH);
+                    bctx.restore();
+
+                    const px = cx + borderPx;
+                    const py = startY + borderPx;
+                    const pw = cardW - borderPx * 2;
+                    const ph = cardH - borderPx * 2;
+                    if (state.photos[i]) {
+                        drawImageCover(bctx, state.photos[i], px, py, pw, ph);
+                    } else {
+                        drawPlaceholderSlot(bctx, px, py, pw, ph, i, FRAMES.white, `#${i + 1}`);
+                    }
+
+                    if (!noText) {
+                        bctx.save();
+                        bctx.fillStyle = rowTheme.sub;
+                        bctx.font = '600 18px "Courier Prime", monospace';
+                        bctx.textAlign = 'center';
+                        bctx.textBaseline = 'top';
+                        bctx.fillText(`[${i + 1}]`, cx + cardW / 2, startY + cardH + 14);
+                        bctx.restore();
+                    }
+                }
+
+                if (!noText && (caption || showDate)) {
+                    bctx.save();
+                    bctx.textAlign = 'center';
+                    bctx.textBaseline = 'middle';
+                    bctx.fillStyle = rowTheme.text;
+                    const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
+                    bctx.font = getCaptionFontCSS(24);
+                    bctx.fillText(foot, W / 2, H - Math.round((H - (startY + cardH + 38)) / 2), W - padX * 2);
+                    bctx.restore();
+                }
+                return hasCustomDims;
+            }
+
+            // --- LAYOUT: Split 1 + Grid 2x2 (5 Foto — 1 Hero Kiri + 2x2 Grid Kanan) ---
+            if (state.layout === 'splitGrid5') {
+                const W = hasCustomDims ? targetDims.w : 1080;
+                const H = hasCustomDims ? targetDims.h : 1080;
+                targetCanvas.width = W;
+                targetCanvas.height = H;
+
+                const isPlain = ['cream', 'white'].includes(state.frame);
+                const pad = isPlain ? 0 : 18;
+                const gap = isPlain ? 0 : 10;
+                fillFrameBackground(bctx, W, H, theme);
+
+                const innerW = W - pad * 2;
+                const innerH = H - pad * 2 - (noText ? 0 : 88);
+                const leftW = Math.round((innerW - gap) * 0.465);
+                const rightW = innerW - gap - leftW;
+                const rightX = pad + leftW + gap;
+
+                // Slot #1: Big Left Hero Portrait
+                if (state.photos[0]) {
+                    drawImageCover(bctx, state.photos[0], pad, pad, leftW, innerH);
+                } else {
+                    drawPlaceholderSlot(bctx, pad, pad, leftW, innerH, 0, FRAMES.cream, 'FOTO #1 KIRI');
+                }
+
+                // Slots #2..#5: 2x2 Grid on the right
+                const cellW = Math.floor((rightW - gap) / 2);
+                const cellH = Math.floor((innerH - gap) / 2);
+                for (let r = 0; r < 2; r++) {
+                    for (let c = 0; c < 2; c++) {
+                        const idx = 1 + r * 2 + c;
+                        const bx = rightX + c * (cellW + gap);
+                        const by = pad + r * (cellH + gap);
+                        const cw = c === 1 ? (pad + innerW - bx) : cellW;
+                        const ch = r === 1 ? (pad + innerH - by) : cellH;
+                        if (state.photos[idx]) {
+                            drawImageCover(bctx, state.photos[idx], bx, by, cw, ch);
+                        } else {
+                            drawPlaceholderSlot(bctx, bx, by, cw, ch, idx, FRAMES.white, `#${idx + 1}`);
+                        }
+                    }
+                }
+
+                if (!noText && (caption || showDate)) {
+                    bctx.save();
+                    bctx.fillStyle = theme.text;
+                    bctx.textAlign = 'center';
+                    bctx.textBaseline = 'middle';
+                    bctx.font = getCaptionFontCSS(26);
+                    const fy = pad + innerH + (H - (pad + innerH)) / 2;
+                    const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
+                    bctx.fillText(foot, W / 2, fy, W - 64);
+                    bctx.restore();
+                }
+                return hasCustomDims;
+            }
+
             // --- LAYOUT: Foto 4:5 / Potret Tunggal (1 Foto — Native 1080x1350, atau ikut 3:4 / 9:16) ---
             if (state.layout === 'portrait4x5') {
                 const W = targetDims ? targetDims.w : 1080;
@@ -5021,6 +5148,7 @@
             currentLiveTick = liveTick;
             try {
                 const targetDims = OUTPUT_RATIO_DIMS[state.outputRatio] || null;
+
                 if (!targetDims) {
                     renderLayoutToCanvas(stripCanvas, ctx, null);
                     return;
@@ -5029,6 +5157,7 @@
                 // Native full-bleed / proportional layouts for 3:4 and 4:5; Story 9:16 renders portrait4x5 natively & frames multi-photo layouts cleanly
                 const nativePortraitLayouts = [
                     'portrait4x5', 'grid2x2Portrait',
+                    'row4Strip', 'splitGrid5',
                     'splitSpotlight2', 'splitDenim3', 'splitStrip4', 'splitCollage7',
                     'dualStrip8'
                 ];
@@ -5581,6 +5710,7 @@
             btn.classList.add('active');
             state.layout = btn.dataset.layout;
             state.activeSlot = null;
+            state.selectedSlot = null;
             if (state.layout === 'portrait4x5') {
                 state.cameraRatio = '4:5';
                 cameraRatioSelect.value = '4:5';
