@@ -14,11 +14,24 @@
     <link rel="apple-touch-icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1e16'/%3E%3Crect x='10' y='18' width='44' height='32' rx='7' fill='%23f3ead8' stroke='%23c89b3c' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='10' fill='%237a1919' stroke='%232c1e16' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23f3ead8'/%3E%3Crect x='22' y='13' width='12' height='6' rx='2' fill='%23c89b3c'/%3E%3C/svg%3E" />
     <title>Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap"
-        rel="stylesheet">
+    <meta name="description"
+        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 14 tata letak studio kolase langsung di browser." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://vintage-photobooth-seven.vercel.app/" />
+    <meta property="og:title" content="Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth" />
+    <meta property="og:description"
+        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 14 tata letak studio kolase." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vintage-photobooth-seven.vercel.app/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        media="print" onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" />
+    </noscript>
     <style>
         :root {
             --bg-paper: #f3ead8;
@@ -75,6 +88,7 @@
         header h1 {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: clamp(1.4rem, 3vw, 2.2rem);
+            line-height: 1.25;
             letter-spacing: 0.04em;
             font-weight: 800;
         }
@@ -83,6 +97,7 @@
             font-family: 'Courier Prime', monospace;
             color: #d9c3a3;
             font-size: 0.8rem;
+            line-height: 1.4;
             margin-top: 4px;
             letter-spacing: 0.07em;
             text-transform: uppercase;
@@ -439,13 +454,13 @@
             pointer-events: none;
             z-index: 2;
             opacity: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
             mix-blend-mode: overlay;
             transition: opacity 0.25s ease;
         }
 
         .grain-overlay.active {
             opacity: 0.45;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
         }
 
         .scanlines-overlay {
@@ -1730,7 +1745,7 @@
                 <div class="softlight-overlay" id="softlightOverlay"></div>
                 <div class="bloom-overlay" id="bloomOverlay"></div>
                 <div class="vignette-overlay" id="vignetteOverlay"></div>
-                <div class="grain-overlay active" id="grainOverlay"></div>
+                <div class="grain-overlay" id="grainOverlay"></div>
                 <div class="scanlines-overlay" id="scanlinesOverlay"></div>
                 <div class="scratches-overlay" id="scratchesOverlay"></div>
                 <div class="lace-overlay" id="laceOverlay"></div>
@@ -1890,7 +1905,7 @@
             </div>
 
             <!-- Collapsible 1: Filter Warna, Grain, Vignette, Pose & Renda -->
-            <details class="collapsible-group" id="filtersDetails" open>
+            <details class="collapsible-group" id="filtersDetails">
                 <summary>🎨 Filter Warna, Vignette &amp; Pose</summary>
                 <div class="collapsible-body">
                     <div class="pill-grid" id="filterPills">
@@ -2007,7 +2022,7 @@
             </div>
 
             <div class="preview-stage">
-                <canvas id="stripCanvas"></canvas>
+                <canvas id="stripCanvas" width="1440" height="1080"></canvas>
                 <div class="live-playback-bar" id="livePlaybackBar">
                     <span class="live-status-chip" id="liveStatusChip">● LIVE FOTO</span>
                     <button type="button" class="btn-secondary btn-small" id="toggleLivePlayBtn">▶ Putar Live</button>
@@ -2229,7 +2244,8 @@
             sessionMode: 'manual', // 'manual' (per foto klik) | 'auto' (otomatis beruntun)
             activeSlot: null, // index slot kosong yang ditargetkan berikutnya
             isCapturing: false,
-            isCameraBusy: false
+            isCameraBusy: false,
+            previewDirty: true
         };
 
         const LAYOUTS = {
@@ -2398,6 +2414,24 @@
         const shareBtn = document.getElementById('shareBtn');
         const openSaveModalBtn = document.getElementById('openSaveModalBtn');
 
+        // --- Lazy-Load Specialty Canvas/HUD Fonts on Demand ---
+        let extraFontsLoaded = false;
+        function ensureExtraFontsLoaded() {
+            if (extraFontsLoaded) return;
+            extraFontsLoaded = true;
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Patrick+Hand&family=Playfair+Display:ital,wght@1,600&family=Share+Tech+Mono&display=swap';
+            link.onload = () => {
+                if (isPreviewVisible()) scheduleStripRender();
+            };
+            document.head.appendChild(link);
+        }
+
+        function isPreviewVisible() {
+            return window.innerWidth > 960 || appContainer.getAttribute('data-active-tab') === 'preview';
+        }
+
         // --- Mobile Tab Switching ---
         function setMobileTab(tab) {
             if (state.isCapturing) return;
@@ -2408,7 +2442,8 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
             if (tab === 'preview') {
-                renderStripCanvas();
+                state.previewDirty = false;
+                renderStripCanvas(state.livePlaying ? liveTickCounter : null);
             }
         }
 
@@ -2432,23 +2467,29 @@
             }, durationMs);
         }
 
-        // --- Safari / Mobile Compatibility: Feature-Test ctx.filter ---
-        const supportsCanvasFilter = (() => {
+        // --- Safari / Mobile Compatibility: Lazy Feature-Test ctx.filter ---
+        let supportsCanvasFilterCache = null;
+        function hasCanvasFilterSupport() {
+            if (supportsCanvasFilterCache !== null) return supportsCanvasFilterCache;
             try {
                 const c = document.createElement('canvas');
                 c.width = 2;
                 c.height = 2;
                 const g = c.getContext('2d', { willReadFrequently: true });
-                if (!g || !('filter' in g)) return false;
+                if (!g || !('filter' in g)) {
+                    supportsCanvasFilterCache = false;
+                    return false;
+                }
                 g.filter = 'grayscale(1)';
                 g.fillStyle = '#ff0000';
                 g.fillRect(0, 0, 2, 2);
                 const d = g.getImageData(0, 0, 1, 1).data;
-                return Math.abs(d[0] - d[1]) < 10 && Math.abs(d[1] - d[2]) < 10 && d[0] < 200;
+                supportsCanvasFilterCache = Math.abs(d[0] - d[1]) < 10 && Math.abs(d[1] - d[2]) < 10 && d[0] < 200;
             } catch (_) {
-                return false;
+                supportsCanvasFilterCache = false;
             }
-        })();
+            return supportsCanvasFilterCache;
+        }
 
         // Rounded rect path helper (fallback for older Safari without ctx.roundRect)
         function addRoundRectPath(c, x, y, w, h, r) {
@@ -2605,7 +2646,7 @@
                 targetCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
                 return;
             }
-            if (supportsCanvasFilter) {
+            if (hasCanvasFilterSupport()) {
                 targetCtx.save();
                 targetCtx.filter = filterStr;
                 targetCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
@@ -2960,7 +3001,7 @@
             }
 
             softlightOverlay.classList.toggle('active', state.filter === 'softlightBlue');
-            grainOverlay.classList.toggle('active', state.grain || state.filter === 'warmMono');
+            grainOverlay.classList.toggle('active', !!state.stream && (state.grain || state.filter === 'warmMono'));
             scanlinesOverlay.classList.toggle('active', state.scanlines);
             bloomOverlay.classList.toggle('active', state.bloom || state.filter === 'softlightBlue');
             scratchesOverlay.classList.toggle('active', state.scratches);
@@ -3680,22 +3721,27 @@
             updateUI();
         }
 
-        // --- Grain Tile ---
-        const grainTile = document.createElement('canvas');
-        grainTile.width = 128;
-        grainTile.height = 128;
-        (function buildGrainTile() {
-            const gctx = grainTile.getContext('2d');
+        // --- Lazy Grain Tile (Built Only When First Needed) ---
+        let grainTileCache = null;
+        function getGrainTile() {
+            if (grainTileCache) return grainTileCache;
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const gctx = c.getContext('2d');
             const imgData = gctx.createImageData(128, 128);
-            for (let i = 0; i < imgData.data.length; i += 4) {
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
                 const v = Math.random() * 255;
-                imgData.data[i] = v;
-                imgData.data[i + 1] = v;
-                imgData.data[i + 2] = v;
-                imgData.data[i + 3] = 30;
+                d[i] = v;
+                d[i + 1] = v;
+                d[i + 2] = v;
+                d[i + 3] = 30;
             }
             gctx.putImageData(imgData, 0, 0);
-        })();
+            grainTileCache = c;
+            return c;
+        }
 
         // --- Binary 0/1 Matrix Effect ---
         function drawBinaryDigitsFromSource(srcCtx, dstCtx, w, h, mode) {
@@ -3771,7 +3817,7 @@
             const bctx = bloomCanvas.getContext('2d', { willReadFrequently: true });
             const combinedFilter = `blur(${radius}px) ${extraFilter}`;
 
-            if (supportsCanvasFilter) {
+            if (hasCanvasFilterSupport()) {
                 bctx.filter = combinedFilter;
                 bctx.drawImage(offCanvas, 0, 0);
             } else {
@@ -4085,7 +4131,7 @@
         function drawLiveFrameProcessed(context, frameSrc, x, y, w, h, adj = null) {
             const { sx, sy, sw, sh } = computeCoverCrop(frameSrc.width, frameSrc.height, w, h, adj);
 
-            const needsCpuScratch = !supportsCanvasFilter || state.rgbShift || state.binaryMode !== 'off' || state.insetStyle !== 'off' || state.lowRes || state.bloom || ['softlightBlue', 'posetopiaBW', 'warmMono', 'ccd2004', 'y2kflash'].includes(state.filter);
+            const needsCpuScratch = !hasCanvasFilterSupport() || state.rgbShift || state.binaryMode !== 'off' || state.insetStyle !== 'off' || state.lowRes || state.bloom || ['softlightBlue', 'posetopiaBW', 'warmMono', 'ccd2004', 'y2kflash'].includes(state.filter);
 
             if (!needsCpuScratch) {
                 context.save();
@@ -4209,7 +4255,7 @@
             if (state.grain || state.filter === 'warmMono') {
                 context.save();
                 context.globalCompositeOperation = 'overlay';
-                context.fillStyle = context.createPattern(grainTile, 'repeat');
+                context.fillStyle = context.createPattern(getGrainTile(), 'repeat');
                 context.fillRect(0, 0, w, h);
                 if (state.filter === 'warmMono') context.fillRect(0, 0, w, h);
                 context.restore();
@@ -5587,20 +5633,34 @@
 
         let pendingRenderRaf = null;
         function scheduleStripRender() {
+            if (!isPreviewVisible()) {
+                state.previewDirty = true;
+                return;
+            }
             if (pendingRenderRaf !== null) return;
             pendingRenderRaf = requestAnimationFrame(() => {
                 pendingRenderRaf = null;
+                state.previewDirty = false;
                 renderStripCanvas(state.livePlaying ? liveTickCounter : null);
             });
         }
 
-        function updateUI() {
+        function updateUI(deferCanvas = false) {
             syncRatioIndicators();
             applyLivePreviewStyles();
             renderThumbnails();
             updateSessionButtonLabel();
             syncLivePlaybackControls();
-            renderStripCanvas(state.livePlaying ? liveTickCounter : null);
+            if (!isPreviewVisible()) {
+                state.previewDirty = true;
+                return;
+            }
+            if (deferCanvas) {
+                scheduleStripRender();
+            } else {
+                state.previewDirty = false;
+                renderStripCanvas(state.livePlaying ? liveTickCounter : null);
+            }
         }
 
         // --- Export / Share / Save Fallback Helpers ---
@@ -5789,6 +5849,7 @@
                 btn.classList.toggle('active', btn.dataset.preset === presetKey);
             });
 
+            if (state.ledDate || state.frame === 'silver') ensureExtraFontsLoaded();
             clearSlotEffectCache();
             updateUI();
         }
@@ -5858,6 +5919,7 @@
         fullNoTextToggle.addEventListener('change', e => {
             state.fullNoText = e.target.checked;
             textControlsWrap.style.display = state.fullNoText ? 'none' : 'block';
+            if (!state.fullNoText) ensureExtraFontsLoaded();
             clearSlotEffectCache();
             scheduleStripRender();
         });
@@ -5866,6 +5928,7 @@
         lyricInput.addEventListener('input', e => { state.lyric = e.target.value; scheduleStripRender(); });
         captionFontSelect.addEventListener('change', e => {
             state.captionFont = e.target.value;
+            ensureExtraFontsLoaded();
             scheduleStripRender();
             if (document.fonts) {
                 document.fonts.ready.then(() => scheduleStripRender());
@@ -5921,7 +5984,7 @@
             applyLivePreviewStyles();
             scheduleStripRender();
         });
-        binaryModeSelect.addEventListener('change', e => { state.binaryMode = e.target.value; updateUI(); });
+        binaryModeSelect.addEventListener('change', e => { state.binaryMode = e.target.value; if (state.binaryMode !== 'off') ensureExtraFontsLoaded(); updateUI(); });
         insetStyleSelect.addEventListener('change', e => { state.insetStyle = e.target.value; updateUI(); });
         scratchesToggle.addEventListener('change', e => { state.scratches = e.target.checked; updateUI(); });
 
@@ -5929,8 +5992,8 @@
         rgbShiftToggle.addEventListener('change', e => { state.rgbShift = e.target.checked; updateUI(); });
         lowResToggle.addEventListener('change', e => { state.lowRes = e.target.checked; updateUI(); });
         scanlinesToggle.addEventListener('change', e => { state.scanlines = e.target.checked; updateUI(); });
-        hudToggle.addEventListener('change', e => { state.showHud = e.target.checked; applyLivePreviewStyles(); });
-        ledDateToggle.addEventListener('change', e => { state.ledDate = e.target.checked; applyLivePreviewStyles(); scheduleStripRender(); });
+        hudToggle.addEventListener('change', e => { state.showHud = e.target.checked; if (state.showHud) ensureExtraFontsLoaded(); applyLivePreviewStyles(); });
+        ledDateToggle.addEventListener('change', e => { state.ledDate = e.target.checked; if (state.ledDate) ensureExtraFontsLoaded(); applyLivePreviewStyles(); scheduleStripRender(); });
         ledYearSelect.addEventListener('change', e => { state.ledYear = e.target.value; applyLivePreviewStyles(); scheduleStripRender(); });
 
         document.getElementById('filterPills').addEventListener('click', e => {
@@ -5961,6 +6024,7 @@
             document.querySelectorAll('#frameSwatches .swatch').forEach(s => s.classList.remove('active'));
             btn.classList.add('active');
             state.frame = btn.dataset.frame;
+            if (state.frame === 'silver') ensureExtraFontsLoaded();
             scheduleStripRender();
         });
 
@@ -5968,15 +6032,22 @@
         shareBtn.addEventListener('click', handleSharePng);
         openSaveModalBtn.addEventListener('click', openManualSaveModal);
 
-        // --- Re-render canvas once web fonts finish loading ---
+        // --- Re-render canvas once web fonts finish loading (only if preview is visible) ---
         if (document.fonts) {
             document.fonts.ready.then(() => {
-                renderStripCanvas();
+                if (isPreviewVisible()) scheduleStripRender();
             });
             document.fonts.addEventListener('loadingdone', () => {
-                renderStripCanvas();
+                if (isPreviewVisible()) scheduleStripRender();
             });
         }
+
+        // Render preview cleanly if viewport expands from mobile tab mode to desktop side-by-side
+        window.addEventListener('resize', () => {
+            if (state.previewDirty && isPreviewVisible()) {
+                scheduleStripRender();
+            }
+        }, { passive: true });
 
         // Clean up active camera stream when leaving page
         window.addEventListener('pagehide', () => {
@@ -5987,14 +6058,14 @@
             }
         });
 
-        // Keep mobile initial view extra compact & scrollable-free
-        if (window.innerWidth <= 960) {
+        // Expand filter section by default on desktop while keeping mobile compact with 0 CLS
+        if (window.innerWidth > 960) {
             const fd = document.getElementById('filtersDetails');
-            if (fd) fd.open = false;
+            if (fd) fd.open = true;
         }
 
-        // Initial Render
-        updateUI();
+        // Initial Render (defer heavy canvas draw to next animation frame for instant FCP/LCP)
+        updateUI(true);
     </script>
 </body>
 
