@@ -2003,7 +2003,7 @@
         <section class="panel" id="previewPanel">
             <div class="panel-title">
                 <span>2. Cetak, Layout &amp; Kustomisasi</span>
-                <span class="badge">HD PNG</span>
+                <span class="badge" id="outputRatioBadge">4:3 • HD PNG</span>
             </div>
 
             <div class="preview-stage">
@@ -2134,10 +2134,12 @@
                     <label class="toggle-item" style="font-weight:700;">
                         Ukuran Cetak:
                         <select id="outputRatioSelect" class="inline-select">
-                            <option value="auto" selected>Bawaan Layout</option>
+                            <option value="match" id="outputMatchOption" selected>Otomatis Ikuti Rasio (4:3)</option>
+                            <option value="4:3">4:3 Standar (1440×1080)</option>
                             <option value="3:4">3:4 Potret HP (1080×1440)</option>
                             <option value="4:5">4:5 Potret IG (1080×1350)</option>
                             <option value="9:16">9:16 Story / Reels (1080×1920)</option>
+                            <option value="native">Bawaan Layout (Strip Asli)</option>
                         </select>
                     </label>
                     <label class="toggle-item" style="font-weight:700; color:var(--burgundy);">
@@ -2196,7 +2198,7 @@
             screenFlash: 'off', // 'off' | 'white' | 'warm'
             selectedSlot: null, // index of filled slot currently being adjusted
             cameraRatio: '4:3', // '4:3' | '3:4' | '4:5' | '9:16'
-            outputRatio: 'auto', // 'auto' | '3:4' | '4:5' | '9:16'
+            outputRatio: 'match', // 'match' | '4:3' | '3:4' | '4:5' | '9:16' | 'native'
             livePhoto: false,
             liveLoopMode: 'boomerang', // 'boomerang' | 'loop'
             livePlaying: false,
@@ -2332,6 +2334,8 @@
         const livePhotoToggle = document.getElementById('livePhotoToggle');
         const cameraRatioSelect = document.getElementById('cameraRatioSelect');
         const outputRatioSelect = document.getElementById('outputRatioSelect');
+        const outputMatchOption = document.getElementById('outputMatchOption');
+        const outputRatioBadge = document.getElementById('outputRatioBadge');
         const liveRecPill = document.getElementById('liveRecPill');
         const liveRecText = document.getElementById('liveRecText');
         const livePlaybackBar = document.getElementById('livePlaybackBar');
@@ -3002,10 +3006,63 @@
         };
 
         const OUTPUT_RATIO_DIMS = {
+            '4:3': { w: 1440, h: 1080 },
             '3:4': { w: 1080, h: 1440 },
             '4:5': { w: 1080, h: 1350 },
             '9:16': { w: 1080, h: 1920 }
         };
+
+        function getActiveRatioKey() {
+            if (state.outputRatio === 'match' || state.outputRatio === 'native') {
+                return state.cameraRatio;
+            }
+            return state.outputRatio;
+        }
+
+        function getActiveSlotRatio() {
+            return CAMERA_RATIOS[getActiveRatioKey()] || (4 / 3);
+        }
+
+        function getActiveOutputDims() {
+            if (state.outputRatio === 'native') return null;
+            const key = state.outputRatio === 'match' ? state.cameraRatio : state.outputRatio;
+            return OUTPUT_RATIO_DIMS[key] || OUTPUT_RATIO_DIMS['4:3'];
+        }
+
+        function fitRectToRatio(maxW, maxH, ratio) {
+            let w = maxW;
+            let h = w / ratio;
+            if (h > maxH) {
+                h = maxH;
+                w = h * ratio;
+            }
+            return { w: Math.max(24, Math.floor(w)), h: Math.max(24, Math.floor(h)) };
+        }
+
+        function fitGridToCanvas(W, H, cols, rows, padSide, padTop, gapX, gapY, footerH, slotRatio) {
+            const availW = Math.max(40, W - padSide * 2 - gapX * (cols - 1));
+            const availH = Math.max(40, H - padTop - footerH - gapY * (rows - 1));
+            const { w: photoW, h: photoH } = fitRectToRatio(availW / cols, availH / rows, slotRatio);
+            const gridW = photoW * cols + gapX * (cols - 1);
+            const gridH = photoH * rows + gapY * (rows - 1);
+            const startX = Math.round((W - gridW) / 2);
+            const startY = Math.round(padTop + ((H - padTop - footerH) - gridH) / 2);
+            return { photoW, photoH, startX, startY, gridW, gridH };
+        }
+
+        function syncRatioIndicators() {
+            if (outputMatchOption) {
+                outputMatchOption.textContent = `Otomatis Ikuti Rasio (${state.cameraRatio})`;
+            }
+            if (outputRatioBadge) {
+                if (state.outputRatio === 'native') {
+                    outputRatioBadge.textContent = `BAWAAN (${state.cameraRatio}) • PNG`;
+                } else {
+                    const key = getActiveRatioKey();
+                    outputRatioBadge.textContent = `${key} • HD PNG`;
+                }
+            }
+        }
 
         function getVideoCropBox() {
             const vw = video.videoWidth || 640;
@@ -3502,9 +3559,12 @@
             capturedThumbs.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
             capturedThumbs.innerHTML = '';
 
+            const thumbRatioMap = { '4:3': '4 / 3', '3:4': '3 / 4', '4:5': '4 / 5', '9:16': '3 / 4' };
+            const activeThumbAspect = thumbRatioMap[getActiveRatioKey()] || '4 / 3';
             for (let i = 0; i < maxSlots; i++) {
                 const slot = document.createElement('div');
                 slot.className = 'thumb-slot';
+                slot.style.aspectRatio = activeThumbAspect;
                 if (state.photos[i]) {
                     slot.classList.add('is-filled');
                     if (state.selectedSlot === i) slot.classList.add('is-selected');
@@ -4477,7 +4537,7 @@
         const ratioScratchCanvas = document.createElement('canvas');
         const ratioScratchCtx = ratioScratchCanvas.getContext('2d');
 
-        function renderLayoutToCanvas(targetCanvas, targetCtx, targetDims = null) {
+        function renderLayoutToCanvas(targetCanvas, targetCtx, targetDims = null, slotRatio = getActiveSlotRatio()) {
             const theme = FRAMES[state.frame];
             const noText = state.fullNoText;
             const caption = noText ? '' : (state.caption || '').trim();
@@ -4500,25 +4560,29 @@
                 fillFrameBackground(bctx, W, H, rowTheme);
 
                 const padX = Math.round(W * 0.044);
-                const gapX = Math.round(W * 0.015);
-                const borderPx = Math.max(4, Math.round(W * 0.0055));
-                const cardW = Math.floor((W - padX * 2 - gapX * 3) / 4);
-                const cardH = Math.round(cardW * 1.62);
+                const gapX = Math.round(W * 0.016);
+                const borderPx = Math.max(4, Math.round(Math.min(W, H) * 0.006));
+                const maxCardW = Math.floor((W - padX * 2 - gapX * 3) / 4);
+                const maxCardH = Math.floor(H * (noText ? 0.84 : 0.72));
+                const { w: pw, h: ph } = fitRectToRatio(maxCardW - borderPx * 2, maxCardH - borderPx * 2, slotRatio);
+                const cardW = pw + borderPx * 2;
+                const cardH = ph + borderPx * 2;
                 const totalRowW = cardW * 4 + gapX * 3;
                 const startX = Math.round((W - totalRowW) / 2);
-                const startY = Math.round((H - cardH) / 2) - (noText ? 0 : 12);
+                const startY = Math.round((H - cardH) / 2) - (noText ? 0 : 18);
 
                 for (let i = 0; i < 4; i++) {
                     const cx = startX + i * (cardW + gapX);
                     bctx.save();
+                    bctx.shadowColor = 'rgba(20, 12, 24, 0.2)';
+                    bctx.shadowBlur = 14;
+                    bctx.shadowOffsetY = 4;
                     bctx.fillStyle = '#ffffff';
                     bctx.fillRect(cx, startY, cardW, cardH);
                     bctx.restore();
 
                     const px = cx + borderPx;
                     const py = startY + borderPx;
-                    const pw = cardW - borderPx * 2;
-                    const ph = cardH - borderPx * 2;
                     if (state.photos[i]) {
                         drawImageCover(bctx, state.photos[i], px, py, pw, ph);
                     } else {
@@ -4543,13 +4607,14 @@
                     bctx.fillStyle = rowTheme.text;
                     const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
                     bctx.font = getCaptionFontCSS(24);
-                    bctx.fillText(foot, W / 2, H - Math.round((H - (startY + cardH + 38)) / 2), W - padX * 2);
+                    const footY = Math.min(H - 36, startY + cardH + 64);
+                    bctx.fillText(foot, W / 2, footY, W - padX * 2);
                     bctx.restore();
                 }
-                return hasCustomDims;
+                return true;
             }
 
-            // --- LAYOUT: Split 1 + Grid 2x2 (5 Foto — 1 Hero Kiri + 2x2 Grid Kanan) ---
+            // --- LAYOUT: Split 1 + Grid 2x2 (5 Foto — 1 Hero Kiri + 2x2 Grid Kanan mengikuti rasio) ---
             if (state.layout === 'splitGrid5') {
                 const W = hasCustomDims ? targetDims.w : 1080;
                 const H = hasCustomDims ? targetDims.h : 1080;
@@ -4558,12 +4623,12 @@
 
                 const isPlain = ['cream', 'white'].includes(state.frame);
                 const pad = isPlain ? 0 : 18;
-                const gap = isPlain ? 0 : 10;
+                const gap = isPlain ? 8 : 10;
                 fillFrameBackground(bctx, W, H, theme);
 
                 const innerW = W - pad * 2;
                 const innerH = H - pad * 2 - (noText ? 0 : 88);
-                const leftW = Math.round((innerW - gap) * 0.465);
+                const leftW = Math.round((innerW - gap) * 0.44);
                 const rightW = innerW - gap - leftW;
                 const rightX = pad + leftW + gap;
 
@@ -4574,20 +4639,25 @@
                     drawPlaceholderSlot(bctx, pad, pad, leftW, innerH, 0, FRAMES.cream, 'FOTO #1 KIRI');
                 }
 
-                // Slots #2..#5: 2x2 Grid on the right
-                const cellW = Math.floor((rightW - gap) / 2);
-                const cellH = Math.floor((innerH - gap) / 2);
+                // Slots #2..#5: 2x2 Grid on the right with exact slotRatio
+                const rightPad = isPlain ? 14 : 8;
+                const availRightW = Math.max(40, rightW - rightPad * 2 - gap);
+                const availRightH = Math.max(40, innerH - rightPad * 2 - gap);
+                const { w: cellW, h: cellH } = fitRectToRatio(availRightW / 2, availRightH / 2, slotRatio);
+                const gridW = cellW * 2 + gap;
+                const gridH = cellH * 2 + gap;
+                const gStartX = Math.round(rightX + (rightW - gridW) / 2);
+                const gStartY = Math.round(pad + (innerH - gridH) / 2);
+
                 for (let r = 0; r < 2; r++) {
                     for (let c = 0; c < 2; c++) {
                         const idx = 1 + r * 2 + c;
-                        const bx = rightX + c * (cellW + gap);
-                        const by = pad + r * (cellH + gap);
-                        const cw = c === 1 ? (pad + innerW - bx) : cellW;
-                        const ch = r === 1 ? (pad + innerH - by) : cellH;
+                        const bx = gStartX + c * (cellW + gap);
+                        const by = gStartY + r * (cellH + gap);
                         if (state.photos[idx]) {
-                            drawImageCover(bctx, state.photos[idx], bx, by, cw, ch);
+                            drawImageCover(bctx, state.photos[idx], bx, by, cellW, cellH);
                         } else {
-                            drawPlaceholderSlot(bctx, bx, by, cw, ch, idx, FRAMES.white, `#${idx + 1}`);
+                            drawPlaceholderSlot(bctx, bx, by, cellW, cellH, idx, FRAMES.white, `#${idx + 1}`);
                         }
                     }
                 }
@@ -4603,37 +4673,48 @@
                     bctx.fillText(foot, W / 2, fy, W - 64);
                     bctx.restore();
                 }
-                return hasCustomDims;
+                return true;
             }
 
-            // --- LAYOUT: Grid 2x2 Potret (IG Clean 4-Foto Portrait Collage) ---
+            // --- LAYOUT: Grid 2x2 Potret (IG Clean 4-Foto Collage mengikuti rasio) ---
             if (state.layout === 'grid2x2Portrait') {
                 const pad = 22;
-                const gap = 22;
-                const W = hasCustomDims ? targetDims.w : (pad * 2 + 476 * 2 + gap);
-                const H = hasCustomDims ? targetDims.h : (pad * 2 + 612 * 2 + gap);
-                const photoW = Math.floor((W - pad * 2 - gap) / 2);
-                const photoH = Math.floor((H - pad * 2 - gap) / 2);
-                targetCanvas.width = W;
-                targetCanvas.height = H;
-
+                const gap = 20;
                 const isDefaultCream = state.frame === 'cream';
                 const portraitTheme = isDefaultCream ? FRAMES.white : theme;
+
+                let W, H, photoW, photoH, startX, startY;
+                if (hasCustomDims) {
+                    W = targetDims.w;
+                    H = targetDims.h;
+                    const g = fitGridToCanvas(W, H, 2, 2, pad, pad, gap, gap, pad, slotRatio);
+                    photoW = g.photoW; photoH = g.photoH; startX = g.startX; startY = g.startY;
+                } else {
+                    const baseArea = 476 * 560;
+                    photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                    photoH = Math.round(photoW / slotRatio);
+                    W = pad * 2 + photoW * 2 + gap;
+                    H = pad * 2 + photoH * 2 + gap;
+                    startX = pad;
+                    startY = pad;
+                }
+                targetCanvas.width = W;
+                targetCanvas.height = H;
                 fillFrameBackground(bctx, W, H, portraitTheme);
 
                 for (let r = 0; r < 2; r++) {
                     for (let c = 0; c < 2; c++) {
                         const idx = r * 2 + c;
-                        const bx = pad + c * (photoW + gap);
-                        const by = pad + r * (photoH + gap);
+                        const bx = startX + c * (photoW + gap);
+                        const by = startY + r * (photoH + gap);
                         if (state.photos[idx]) drawImageCover(bctx, state.photos[idx], bx, by, photoW, photoH);
                         else drawPlaceholderSlot(bctx, bx, by, photoW, photoH, idx, portraitTheme);
                     }
                 }
-                return hasCustomDims;
+                return true;
             }
 
-            // --- LAYOUT: Split Spotlight (2 Foto — Full Kiri + Dark Framed Spotlight Kanan) ---
+            // --- LAYOUT: Split Spotlight (2 Foto — Full Kiri + Dark Framed Spotlight Kanan mengikuti rasio) ---
             if (state.layout === 'splitSpotlight2') {
                 const W = hasCustomDims ? targetDims.w : 1120;
                 const H = hasCustomDims ? targetDims.h : 980;
@@ -4657,9 +4738,9 @@
                     bctx.fillText('FOTO UTAMA #1', halfW / 2, H / 2, halfW - 36);
                 }
 
-                drawPixelStar(bctx, halfW - 140, 68, 36, 'rgba(255,255,255,0.62)');
-                drawPixelStar(bctx, halfW - 96, 152, 22, 'rgba(255,255,255,0.55)');
-                drawPixelStar(bctx, halfW - 50, 210, 14, 'rgba(255,255,255,0.48)');
+                drawPixelStar(bctx, halfW - Math.round(halfW * 0.24), Math.round(H * 0.07), 34, 'rgba(255,255,255,0.62)');
+                drawPixelStar(bctx, halfW - Math.round(halfW * 0.16), Math.round(H * 0.15), 22, 'rgba(255,255,255,0.55)');
+                drawPixelStar(bctx, halfW - Math.round(halfW * 0.09), Math.round(H * 0.21), 14, 'rgba(255,255,255,0.48)');
 
                 const useCustomDark = !['cream', 'white', 'butterSwirl'].includes(state.frame);
                 bctx.save();
@@ -4679,10 +4760,11 @@
                 }
                 bctx.restore();
 
-                const cardW = Math.round(halfW * (noText ? 0.80 : 0.775));
-                const cardH = Math.round(H * (noText ? 0.76 : 0.71));
+                const maxCardW = halfW * (noText ? 0.82 : 0.78);
+                const maxCardH = H * (noText ? 0.72 : 0.65);
+                const { w: cardW, h: cardH } = fitRectToRatio(maxCardW, maxCardH, slotRatio);
                 const cardX = Math.round(halfW + (halfW - cardW) / 2);
-                const cardY = Math.round(H * (noText ? 0.075 : 0.088));
+                const cardY = Math.round((H - cardH) / 2) - (noText ? 18 : 34);
 
                 bctx.save();
                 bctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
@@ -4711,12 +4793,13 @@
                 spotGrad.addColorStop(1, 'rgba(255, 240, 232, 0)');
                 bctx.globalCompositeOperation = 'screen';
                 bctx.fillStyle = spotGrad;
-                bctx.fillRect(halfW, 0, halfW, cardY + 170);
+                bctx.fillRect(halfW, Math.max(0, cardY - 150), halfW, 310);
                 bctx.restore();
 
                 const divColor = useCustomDark ? theme.text : 'rgba(246, 214, 218, 0.8)';
-                const divY = noText ? cardY + cardH + Math.round((H - (cardY + cardH)) / 2) : cardY + cardH + 62;
-                drawPixelFiligreeDivider(bctx, halfW + halfW / 2, divY, 320, divColor);
+                const divW = Math.min(320, Math.round(halfW * 0.68));
+                const divY = Math.min(H - (noText ? 48 : 88), cardY + cardH + Math.round((H - (cardY + cardH)) * (noText ? 0.45 : 0.38)));
+                drawPixelFiligreeDivider(bctx, halfW + halfW / 2, divY, divW, divColor);
 
                 if (caption || showDate) {
                     bctx.save();
@@ -4725,13 +4808,13 @@
                     bctx.fillStyle = useCustomDark ? theme.sub : 'rgba(235, 200, 205, 0.78)';
                     bctx.font = '400 15px "Courier Prime", monospace';
                     const subLine = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
-                    bctx.fillText(subLine, halfW + halfW / 2, H - 46, cardW);
+                    bctx.fillText(subLine, halfW + halfW / 2, Math.min(H - 36, divY + 42), cardW);
                     bctx.restore();
                 }
-                return hasCustomDims;
+                return true;
             }
 
-            // --- LAYOUT: Split + 2-Strip Denim (3 Foto — Full Kiri + 2 Stacked Denim & Polka Dots Kanan) ---
+            // --- LAYOUT: Split + 2-Strip Denim (3 Foto — Full Kiri + 2 Stacked Denim & Polka Dots Kanan mengikuti rasio) ---
             if (state.layout === 'splitDenim3') {
                 const W = hasCustomDims ? targetDims.w : 1120;
                 const H = hasCustomDims ? targetDims.h : 1080;
@@ -4773,12 +4856,13 @@
                     drawDenimBackdrop(bctx, halfW, 0, halfW, H);
                 }
 
-                const photoW = Math.round(halfW * (noText ? 0.50 : 0.45));
-                const photoH = Math.round(H * (noText ? 0.345 : 0.312));
-                const gapY = Math.round(H * 0.034);
+                const gapY = Math.round(H * 0.032);
+                const maxPhotoW = halfW * 0.62;
+                const maxPhotoH = (H * (noText ? 0.78 : 0.70) - gapY) / 2;
+                const { w: photoW, h: photoH } = fitRectToRatio(maxPhotoW, maxPhotoH, slotRatio);
                 const totalH = photoH * 2 + gapY;
                 const startX = Math.round(halfW + (halfW - photoW) / 2 - 14);
-                const startY = Math.round((H - totalH) / 2);
+                const startY = Math.round((H - totalH) / 2) - (noText ? 0 : 12);
 
                 [0, 1].forEach(slotOffset => {
                     const photoIdx = slotOffset + 1;
@@ -4799,20 +4883,20 @@
                     }
                 });
 
-                drawFivePointStar(bctx, halfW + 64, H * 0.37, 30, 13, -0.25, '#e5869a', 0.92);
-                drawFivePointStar(bctx, W - 122, H * 0.125, 30, 13, 0.2, '#e5869a', 0.92);
-                drawFivePointStar(bctx, W - 114, H * 0.81, 30, 13, 0.4, '#c73a58', 0.92);
+                drawFivePointStar(bctx, halfW + 58, H * 0.37, 28, 12, -0.25, '#e5869a', 0.92);
+                drawFivePointStar(bctx, W - 118, H * 0.125, 28, 12, 0.2, '#e5869a', 0.92);
+                drawFivePointStar(bctx, W - 110, H * 0.81, 28, 12, 0.4, '#c73a58', 0.92);
 
-                const dotX = W - 44;
-                const dotCount = hasCustomDims ? 14 : 12;
-                const dotTop = Math.round(H * 0.13);
-                const dotSpan = Math.round(H * 0.74);
+                const dotX = W - 40;
+                const dotCount = H >= 1600 ? 16 : (H >= 1300 ? 14 : 12);
+                const dotTop = Math.round(H * 0.12);
+                const dotSpan = Math.round(H * 0.76);
                 bctx.save();
                 bctx.fillStyle = '#9b1c36';
                 for (let d = 0; d < dotCount; d++) {
                     const dy = dotTop + (d / (dotCount - 1)) * dotSpan;
                     bctx.beginPath();
-                    bctx.arc(dotX, dy, 13, 0, Math.PI * 2);
+                    bctx.arc(dotX, dy, 12, 0, Math.PI * 2);
                     bctx.fill();
                 }
                 bctx.restore();
@@ -4826,13 +4910,13 @@
                     bctx.shadowBlur = 6;
                     bctx.font = '700 15px "Courier Prime", monospace';
                     const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
-                    bctx.fillText(foot, startX + photoW / 2, H - 52, halfW - 90);
+                    bctx.fillText(foot, startX + photoW / 2, H - 46, halfW - 90);
                     bctx.restore();
                 }
-                return hasCustomDims;
+                return true;
             }
 
-            // --- LAYOUT: Split + 6-Strip Collage (7 Foto — Full Kiri + Tilted 2x3 White Strip Kanan) ---
+            // --- LAYOUT: Split + 6-Strip Collage (7 Foto — Full Kiri + Tilted 2x3 White Strip Kanan mengikuti rasio) ---
             if (state.layout === 'splitCollage7') {
                 const W = hasCustomDims ? targetDims.w : 1120;
                 const H = hasCustomDims ? targetDims.h : 1080;
@@ -4889,20 +4973,23 @@
                     bctx.font = 'italic 600 24px "Playfair Display", Georgia, serif';
                     bctx.textAlign = 'center';
                     bctx.textBaseline = 'middle';
-                    bctx.fillText(leftMark, halfW + 66, H * 0.5);
-                    bctx.fillText(rightMark, W - 56, H * 0.5);
+                    bctx.fillText(leftMark, halfW + 52, H * 0.5);
+                    bctx.fillText(rightMark, W - 46, H * 0.5);
                     bctx.restore();
                 }
 
                 const cx = halfW + halfW / 2 + 4;
                 const cy = H / 2;
-                const cardW = Math.round(halfW * (noText ? 0.58 : 0.52));
                 const pad = 12;
                 const gapX = 9;
                 const gapY = 9;
-                const cellW = Math.floor((cardW - pad * 2 - gapX) / 2);
-                const cellH = Math.round(H * (noText ? 0.215 : 0.19));
                 const cardFooter = noText ? pad : 46;
+                const maxCardW = halfW * (noText ? 0.68 : 0.62);
+                const maxCardH = H * 0.80;
+                const maxCellW = (maxCardW - pad * 2 - gapX) / 2;
+                const maxCellH = (maxCardH - pad - cardFooter - gapY * 2) / 3;
+                const { w: cellW, h: cellH } = fitRectToRatio(maxCellW, maxCellH, slotRatio);
+                const cardW = pad * 2 + cellW * 2 + gapX;
                 const cardH = pad + cellH * 3 + gapY * 2 + cardFooter;
 
                 bctx.save();
@@ -4948,9 +5035,10 @@
                     bctx.fillText(cardFoot, 0, cardH / 2 - cardFooter / 2 + 2, cardW - 24);
                 }
                 bctx.restore();
-                return hasCustomDims;
+                return true;
             }
 
+            // --- LAYOUT: Split + 3-Strip (4 Foto — Full Kiri + 3-Strip Kanan mengikuti rasio) ---
             if (state.layout === 'splitStrip4') {
                 const W = hasCustomDims ? targetDims.w : 1120;
                 const H = hasCustomDims ? targetDims.h : 1080;
@@ -4976,12 +5064,15 @@
 
                 drawButterSwirlBackdrop(bctx, halfW, 0, halfW, H);
 
-                const stripW = Math.round(halfW * (noText ? 0.56 : 0.52));
                 const stripPad = 14;
                 const stripGap = 12;
-                const cellW = stripW - stripPad * 2;
-                const cellH = Math.round(H * (noText ? 0.25 : 0.225));
-                const stripFooter = noText ? stripPad : 66;
+                const stripFooter = noText ? stripPad : 64;
+                const maxStripW = halfW * 0.66;
+                const maxStripH = H * 0.86;
+                const maxCellW = maxStripW - stripPad * 2;
+                const maxCellH = (maxStripH - stripPad - stripFooter - stripGap * 2) / 3;
+                const { w: cellW, h: cellH } = fitRectToRatio(maxCellW, maxCellH, slotRatio);
+                const stripW = cellW + stripPad * 2;
                 const stripH = stripPad + cellH * 3 + stripGap * 2 + stripFooter;
                 const stripX = Math.round(halfW + (halfW - stripW) / 2);
                 const stripY = Math.round((H - stripH) / 2);
@@ -5038,9 +5129,10 @@
                     }
                     bctx.restore();
                 }
-                return hasCustomDims;
+                return true;
             }
 
+            // --- LAYOUT: Dual Strip (8 Pose — Dua Strip Mini Simetris mengikuti rasio) ---
             if (state.layout === 'dualStrip8') {
                 const W = hasCustomDims ? targetDims.w : 900;
                 const H = hasCustomDims ? targetDims.h : (noText ? 1060 : 1220);
@@ -5054,25 +5146,30 @@
                     bctx.textAlign = 'left';
                     bctx.textBaseline = 'top';
                     bctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
-                    bctx.fillText('★', 68, 56);
-                    bctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+                    bctx.fillText('★', 64, 48);
+                    bctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
                     const titleWords = (caption || 'YOUR STRIPS').toUpperCase().split(/\s+/);
                     const line1 = titleWords[0] || 'YOUR';
                     const line2 = titleWords.slice(1).join(' ') || 'STRIPS';
-                    bctx.fillText(line1, 68, 108, W - 136);
-                    bctx.fillText(line2, 68, 160, W - 136);
+                    bctx.fillText(line1, 64, 98, W - 128);
+                    bctx.fillText(line2, 64, 148, W - 128);
                     bctx.restore();
                 }
 
-                const drawSingleMiniStrip = (cx, cy, angle, startIdx) => {
-                    const sw = Math.round(W * (noText ? 0.35 : 0.31));
-                    const pad = 16;
-                    const gap = 12;
-                    const pw = sw - pad * 2;
-                    const ph = Math.round(H * (noText ? 0.195 : 0.155));
-                    const bottomExtra = noText ? 0 : 22;
-                    const sh = pad * 2 + ph * 4 + gap * 3 + bottomExtra;
+                const pad = 14;
+                const gap = 10;
+                const bottomExtra = noText ? 0 : 20;
+                const maxSW = W * 0.42;
+                const maxSH = H * (noText ? 0.86 : 0.69);
+                const maxPW = maxSW - pad * 2;
+                const maxPH = (maxSH - pad * 2 - gap * 3 - bottomExtra) / 4;
+                const { w: pw, h: ph } = fitRectToRatio(maxPW, maxPH, slotRatio);
+                const sw = pw + pad * 2;
+                const sh = pad * 2 + ph * 4 + gap * 3 + bottomExtra;
+                const spreadX = Math.min(W * 0.24, sw * 0.62 + 16);
+                const centerY = noText ? H * 0.5 : H * 0.575;
 
+                const drawSingleMiniStrip = (cx, cy, angle, startIdx) => {
                     bctx.save();
                     bctx.translate(cx, cy);
                     bctx.rotate(angle);
@@ -5094,13 +5191,10 @@
                     bctx.restore();
                 };
 
-                if (noText) {
-                    drawSingleMiniStrip(W * 0.31, H * 0.505, -0.028, 0);
-                    drawSingleMiniStrip(W * 0.69, H * 0.495, 0.032, 4);
-                } else {
-                    drawSingleMiniStrip(W * 0.34, H * 0.57, -0.032, 0);
-                    drawSingleMiniStrip(W * 0.66, H * 0.56, 0.036, 4);
+                drawSingleMiniStrip(W / 2 - spreadX, centerY + 4, -0.028, 0);
+                drawSingleMiniStrip(W / 2 + spreadX, centerY - 4, 0.032, 4);
 
+                if (!noText) {
                     bctx.save();
                     if (theme.polkadot) { bctx.shadowColor = 'rgba(28,12,8,0.9)'; bctx.shadowBlur = 8; }
                     bctx.fillStyle = theme.sub;
@@ -5109,63 +5203,116 @@
                     const footerLine = showDate
                         ? `${(lyric || 'kabin foto klasik').toLowerCase()} · ${formatLongDate()}`
                         : (lyric || 'kabin foto klasik').toLowerCase();
-                    bctx.fillText(footerLine, W / 2, H - 58, W - 80);
+                    bctx.fillText(footerLine, W / 2, H - 46, W - 80);
                     bctx.restore();
                 }
-                return hasCustomDims;
+                return true;
             }
 
-            const padSide = theme.sprocket ? 50 : (noText ? 22 : 38);
-            const padTop = noText ? 22 : 38;
-            const gap = state.layout === 'grid3x3' ? 8 : (state.layout === 'grid3x2' ? 14 : (noText ? 18 : 24));
-            const footerH = noText ? padTop : (state.layout === 'grid3x3' ? 76 : 118);
+            // --- STANDARD GRID, DUO & CLASSIC STRIP LAYOUTS (All photo slots match exact slotRatio) ---
+            const padSide = theme.sprocket ? 50 : (noText ? 24 : 38);
+            const padTop = noText ? 24 : 38;
+            const gap = state.layout === 'grid3x3' ? 10 : (state.layout === 'grid3x2' ? 14 : (noText ? 18 : 24));
+            const footerH = noText ? padTop : (state.layout === 'grid3x3' ? 80 : 118);
 
             let W, H, boxes = [];
 
             if (state.layout === 'duoStudio') {
-                const photoW = 460, photoH = 490;
-                const side = noText ? 24 : 46;
+                const side = noText ? 28 : 44;
                 const duoGap = noText ? 20 : 28;
-                W = side * 2 + photoW * 2 + duoGap;
-                H = side + photoH + (noText ? side : 145);
-                boxes.push({ x: side, y: side, w: photoW, h: photoH });
-                boxes.push({ x: side + photoW + duoGap, y: side, w: photoW, h: photoH });
+                const duoFooter = noText ? side : 136;
+                if (hasCustomDims) {
+                    W = targetDims.w; H = targetDims.h;
+                    const g = fitGridToCanvas(W, H, 2, 1, side, side, duoGap, 0, duoFooter, slotRatio);
+                    boxes.push({ x: g.startX, y: g.startY, w: g.photoW, h: g.photoH });
+                    boxes.push({ x: g.startX + g.photoW + duoGap, y: g.startY, w: g.photoW, h: g.photoH });
+                } else {
+                    const baseArea = 460 * 460;
+                    const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                    const photoH = Math.round(photoW / slotRatio);
+                    W = side * 2 + photoW * 2 + duoGap;
+                    H = side + photoH + duoFooter;
+                    boxes.push({ x: side, y: side, w: photoW, h: photoH });
+                    boxes.push({ x: side + photoW + duoGap, y: side, w: photoW, h: photoH });
+                }
             } else if (state.layout === 'grid3x2') {
-                const photoW = 320, photoH = 320;
-                W = padSide * 2 + photoW * 3 + gap * 2;
-                H = padTop + photoH * 2 + gap + (noText ? padTop : 125);
-                for (let r = 0; r < 2; r++) {
-                    for (let c = 0; c < 3; c++) {
-                        boxes.push({ x: padSide + c * (photoW + gap), y: padTop + r * (photoH + gap), w: photoW, h: photoH });
+                const gFooter = noText ? padTop : 122;
+                if (hasCustomDims) {
+                    W = targetDims.w; H = targetDims.h;
+                    const g = fitGridToCanvas(W, H, 3, 2, padSide, padTop, gap, gap, gFooter, slotRatio);
+                    for (let r = 0; r < 2; r++) {
+                        for (let c = 0; c < 3; c++) {
+                            boxes.push({ x: g.startX + c * (g.photoW + gap), y: g.startY + r * (g.photoH + gap), w: g.photoW, h: g.photoH });
+                        }
+                    }
+                } else {
+                    const baseArea = 330 * 330;
+                    const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                    const photoH = Math.round(photoW / slotRatio);
+                    W = padSide * 2 + photoW * 3 + gap * 2;
+                    H = padTop + photoH * 2 + gap + gFooter;
+                    for (let r = 0; r < 2; r++) {
+                        for (let c = 0; c < 3; c++) {
+                            boxes.push({ x: padSide + c * (photoW + gap), y: padTop + r * (photoH + gap), w: photoW, h: photoH });
+                        }
                     }
                 }
             } else if (state.layout === 'grid3x3') {
-                const photoW = 330, photoH = 380;
-                const p = 14;
-                W = p * 2 + photoW * 3 + gap * 2;
-                H = p + photoH * 3 + gap * 2 + (noText ? p : footerH);
-                for (let r = 0; r < 3; r++) {
-                    for (let c = 0; c < 3; c++) {
-                        boxes.push({ x: p + c * (photoW + gap), y: p + r * (photoH + gap), w: photoW, h: photoH });
+                const p = theme.sprocket ? 46 : 16;
+                const gFooter = noText ? p : footerH;
+                if (hasCustomDims) {
+                    W = targetDims.w; H = targetDims.h;
+                    const g = fitGridToCanvas(W, H, 3, 3, p, p, gap, gap, gFooter, slotRatio);
+                    for (let r = 0; r < 3; r++) {
+                        for (let c = 0; c < 3; c++) {
+                            boxes.push({ x: g.startX + c * (g.photoW + gap), y: g.startY + r * (g.photoH + gap), w: g.photoW, h: g.photoH });
+                        }
+                    }
+                } else {
+                    const baseArea = 340 * 350;
+                    const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                    const photoH = Math.round(photoW / slotRatio);
+                    W = p * 2 + photoW * 3 + gap * 2;
+                    H = p + photoH * 3 + gap * 2 + gFooter;
+                    for (let r = 0; r < 3; r++) {
+                        for (let c = 0; c < 3; c++) {
+                            boxes.push({ x: p + c * (photoW + gap), y: p + r * (photoH + gap), w: photoW, h: photoH });
+                        }
+                    }
+                }
+            } else if (state.layout === 'grid2x2') {
+                if (hasCustomDims) {
+                    W = targetDims.w; H = targetDims.h;
+                    const g = fitGridToCanvas(W, H, 2, 2, padSide, padTop, gap, gap, footerH, slotRatio);
+                    for (let r = 0; r < 2; r++) {
+                        for (let c = 0; c < 2; c++) {
+                            boxes.push({ x: g.startX + c * (g.photoW + gap), y: g.startY + r * (g.photoH + gap), w: g.photoW, h: g.photoH });
+                        }
+                    }
+                } else {
+                    const baseArea = 440 * 360;
+                    const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                    const photoH = Math.round(photoW / slotRatio);
+                    W = padSide * 2 + photoW * 2 + gap;
+                    H = padTop + photoH * 2 + gap + footerH;
+                    for (let r = 0; r < 2; r++) {
+                        for (let c = 0; c < 2; c++) {
+                            boxes.push({ x: padSide + c * (photoW + gap), y: padTop + r * (photoH + gap), w: photoW, h: photoH });
+                        }
                     }
                 }
             } else if (state.layout === 'strip3') {
-                const photoW = 540, photoH = 400;
+                const baseArea = 520 * 410;
+                const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                const photoH = Math.round(photoW / slotRatio);
                 W = photoW + padSide * 2;
                 H = padTop + photoH * 3 + gap * 2 + footerH;
                 for (let i = 0; i < 3; i++) boxes.push({ x: padSide, y: padTop + i * (photoH + gap), w: photoW, h: photoH });
-            } else if (state.layout === 'grid2x2') {
-                const photoW = 440, photoH = 340;
-                W = padSide * 2 + photoW * 2 + gap;
-                H = padTop + photoH * 2 + gap + footerH;
-                for (let r = 0; r < 2; r++) {
-                    for (let c = 0; c < 2; c++) {
-                        boxes.push({ x: padSide + c * (photoW + gap), y: padTop + r * (photoH + gap), w: photoW, h: photoH });
-                    }
-                }
             } else {
                 // Default: strip4
-                const photoW = 520, photoH = 380;
+                const baseArea = 500 * 390;
+                const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                const photoH = Math.round(photoW / slotRatio);
                 W = photoW + padSide * 2;
                 H = padTop + photoH * 4 + gap * 3 + footerH;
                 for (let i = 0; i < 4; i++) boxes.push({ x: padSide, y: padTop + i * (photoH + gap), w: photoW, h: photoH });
@@ -5181,13 +5328,13 @@
                 else drawPlaceholderSlot(bctx, box.x, box.y, box.w, box.h, idx, theme);
             });
 
-            if (noText) return false;
+            if (noText) return hasCustomDims && !['strip3', 'strip4'].includes(state.layout);
 
             const footerTop = boxes[boxes.length - 1].y + boxes[boxes.length - 1].h;
             const footerCenterY = footerTop + (H - footerTop) / 2;
             const mainFooterText = state.layout === 'grid3x2' && lyric ? lyric : caption;
 
-            if (!mainFooterText && !showDate) return false;
+            if (!mainFooterText && !showDate) return hasCustomDims && !['strip3', 'strip4'].includes(state.layout);
 
             bctx.save();
             let captionMaxW = W - padSide * 2;
@@ -5223,57 +5370,63 @@
                 bctx.fillText(formatVintageDate(), W / 2, mainFooterText ? footerCenterY + 21 : footerCenterY, captionMaxW);
             }
             bctx.restore();
-            return false;
+            return hasCustomDims && !['strip3', 'strip4'].includes(state.layout);
         }
 
         function renderStripCanvas(liveTick = null) {
             currentLiveTick = liveTick;
             try {
-                const targetDims = OUTPUT_RATIO_DIMS[state.outputRatio] || null;
+                const slotRatio = getActiveSlotRatio();
+                const targetDims = getActiveOutputDims();
 
                 if (!targetDims) {
-                    renderLayoutToCanvas(stripCanvas, ctx, null);
+                    renderLayoutToCanvas(stripCanvas, ctx, null, slotRatio);
                     return;
                 }
 
-                // Native full-bleed / proportional layouts for 3:4 and 4:5; Story 9:16 frames multi-photo layouts cleanly
-                const nativePortraitLayouts = [
-                    'grid2x2Portrait',
-                    'row4Strip', 'splitGrid5',
-                    'splitSpotlight2', 'splitDenim3', 'splitStrip4', 'splitCollage7',
-                    'dualStrip8'
-                ];
-                const shouldRenderNative = state.outputRatio !== '9:16' && nativePortraitLayouts.includes(state.layout);
+                // Classic vertical strips (strip3 / strip4) keep their authentic photostrip card silhouette
+                // framed neatly centered inside the selected output ratio canvas (4:3 / 3:4 / 4:5 / 9:16).
+                if (state.layout === 'strip3' || state.layout === 'strip4') {
+                    renderLayoutToCanvas(ratioScratchCanvas, ratioScratchCtx, null, slotRatio);
+                    const W = targetDims.w, H = targetDims.h;
+                    stripCanvas.width = W;
+                    stripCanvas.height = H;
+                    const theme = FRAMES[state.frame];
+                    fillFrameBackground(ctx, W, H, theme);
 
-                if (shouldRenderNative) {
-                    renderLayoutToCanvas(stripCanvas, ctx, targetDims);
+                    // Subtle vignette mat on the backdrop so the centered photostrip pops cleanly
+                    const matGrad = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.18, W / 2, H / 2, Math.max(W, H) * 0.78);
+                    matGrad.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
+                    matGrad.addColorStop(1, 'rgba(0, 0, 0, 0.16)');
+                    ctx.fillStyle = matGrad;
+                    ctx.fillRect(0, 0, W, H);
+
+                    const marginX = Math.round(W * 0.05);
+                    const marginY = Math.round(H * 0.045);
+                    const availW = W - marginX * 2;
+                    const availH = H - marginY * 2;
+                    const scale = Math.min(availW / ratioScratchCanvas.width, availH / ratioScratchCanvas.height);
+                    const drawW = Math.round(ratioScratchCanvas.width * scale);
+                    const drawH = Math.round(ratioScratchCanvas.height * scale);
+                    const dx = Math.round((W - drawW) / 2);
+                    const dy = Math.round((H - drawH) / 2);
+
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(18, 12, 8, 0.30)';
+                    ctx.shadowBlur = 28;
+                    ctx.shadowOffsetY = 10;
+                    ctx.drawImage(ratioScratchCanvas, 0, 0, ratioScratchCanvas.width, ratioScratchCanvas.height, dx, dy, drawW, drawH);
+                    ctx.shadowColor = 'transparent';
+                    const isDarkTheme = ['#121212', '#1a1817', '#5c1113', '#4b2315'].includes(theme.bg) || theme.curtain || theme.polkadot;
+                    ctx.strokeStyle = isDarkTheme ? 'rgba(255, 255, 255, 0.18)' : 'rgba(44, 30, 22, 0.14)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(dx + 1, dy + 1, drawW - 2, drawH - 2);
+                    ctx.restore();
                     return;
                 }
 
-                // Compose multi-photo layouts cleanly centered on the selected 3:4 / 4:5 / 9:16 canvas
-                renderLayoutToCanvas(ratioScratchCanvas, ratioScratchCtx, null);
-                const W = targetDims.w, H = targetDims.h;
-                stripCanvas.width = W;
-                stripCanvas.height = H;
-                const theme = FRAMES[state.frame];
-                fillFrameBackground(ctx, W, H, theme);
-
-                const marginX = state.outputRatio === '9:16' ? 56 : 44;
-                const marginY = state.outputRatio === '9:16' ? 110 : 44;
-                const availW = W - marginX * 2;
-                const availH = H - marginY * 2;
-                const scale = Math.min(availW / ratioScratchCanvas.width, availH / ratioScratchCanvas.height);
-                const drawW = Math.round(ratioScratchCanvas.width * scale);
-                const drawH = Math.round(ratioScratchCanvas.height * scale);
-                const dx = Math.round((W - drawW) / 2);
-                const dy = Math.round((H - drawH) / 2);
-
-                ctx.save();
-                ctx.shadowColor = 'rgba(20, 14, 10, 0.24)';
-                ctx.shadowBlur = 24;
-                ctx.shadowOffsetY = 8;
-                ctx.drawImage(ratioScratchCanvas, 0, 0, ratioScratchCanvas.width, ratioScratchCanvas.height, dx, dy, drawW, drawH);
-                ctx.restore();
+                // All Studio, Grid & Split layouts render natively edge-to-edge at targetDims with exact slotRatio boxes!
+                renderLayoutToCanvas(stripCanvas, ctx, targetDims, slotRatio);
             } finally {
                 currentLiveTick = null;
             }
@@ -5442,6 +5595,7 @@
         }
 
         function updateUI() {
+            syncRatioIndicators();
             applyLivePreviewStyles();
             renderThumbnails();
             updateSessionButtonLabel();
@@ -5731,11 +5885,18 @@
                 return;
             }
             state.cameraRatio = e.target.value;
-            applyLivePreviewStyles();
+            // Otomatis selaraskan Ukuran Cetak agar hasil langsung ikut rasio kamera yang baru dipilih
+            if (state.outputRatio !== 'native') {
+                state.outputRatio = 'match';
+                outputRatioSelect.value = 'match';
+            }
+            clearSlotEffectCache();
+            updateUI();
         });
         outputRatioSelect.addEventListener('change', e => {
             state.outputRatio = e.target.value;
-            scheduleStripRender();
+            clearSlotEffectCache();
+            updateUI();
         });
         toggleLivePlayBtn.addEventListener('click', () => {
             if (state.livePlaying) stopLivePlayback(true);
