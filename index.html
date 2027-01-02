@@ -15,12 +15,12 @@
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1e16'/%3E%3Crect x='10' y='18' width='44' height='32' rx='7' fill='%23f3ead8' stroke='%23c89b3c' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='10' fill='%237a1919' stroke='%232c1e16' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23f3ead8'/%3E%3Crect x='22' y='13' width='12' height='6' rx='2' fill='%23c89b3c'/%3E%3C/svg%3E" />
     <title>Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth</title>
     <meta name="description"
-        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 13 tata letak studio kolase langsung di browser." />
+        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 14 tata letak studio kolase langsung di browser." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://vintage-photobooth-seven.vercel.app/" />
     <meta property="og:title" content="Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth" />
     <meta property="og:description"
-        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 13 tata letak studio kolase." />
+        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 14 tata letak studio kolase." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vintage-photobooth-seven.vercel.app/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2107,7 +2107,7 @@
                     <div>
                         <div class="layout-group-title">Strip &amp; Studio</div>
                         <div class="layout-grid">
-                            <button type="button" class="pill layout-card layout-span-2" data-layout="duoStudio">
+                            <button type="button" class="pill layout-card" data-layout="duoStudio">
                                 <span class="layout-name">2-Foto Studio</span>
                                 <span class="layout-meta">2 Foto</span>
                             </button>
@@ -2126,6 +2126,10 @@
                             <button type="button" class="pill layout-card" data-layout="row4Strip">
                                 <span class="layout-name">4-Row Horizontal</span>
                                 <span class="layout-meta">4 Foto • 4:3</span>
+                            </button>
+                            <button type="button" class="pill layout-card" data-layout="dualStrip6">
+                                <span class="layout-name">Dual Strip</span>
+                                <span class="layout-meta">6 Foto • 2×3</span>
                             </button>
                         </div>
                     </div>
@@ -2329,7 +2333,8 @@
             splitCollage7: { count: 7 },
             duoStudio: { count: 2 },
             grid3x2: { count: 6 },
-            grid3x3: { count: 9 }
+            grid3x3: { count: 9 },
+            dualStrip6: { count: 6 }
         };
 
         const POSE_PROMPTS = [
@@ -3706,6 +3711,7 @@
                     else if (state.layout === 'splitSpotlight2' && i === 1) baseLabel = '#2 KANAN';
                     else if (state.layout === 'splitDenim3' && i === 1) baseLabel = '#2 ATAS';
                     else if (state.layout === 'splitDenim3' && i === 2) baseLabel = '#3 BAWAH';
+                    else if (state.layout === 'dualStrip6') baseLabel = i < 3 ? `#${i + 1} KIRI` : `#${i + 1} KANAN`;
                     slot.textContent = isTarget ? `🎯 ${baseLabel}` : baseLabel;
                     slot.title = `Klik untuk isi slot ${baseLabel} berikutnya`;
                     slot.onclick = () => {
@@ -5552,6 +5558,96 @@
                         bctx.fillText(formatVintageDate(), stripX + stripW - stripPad - 4, stripY + stripH - 14, cellW - 8);
                     }
                     bctx.restore();
+                }
+                return true;
+            }
+
+            // --- LAYOUT: Dual Strip 2×3 (6 Foto — Dua Strip Vertikal Lurus Sejajar, Margin Atas Utuh) ---
+            if (state.layout === 'dualStrip6') {
+                const padSide = theme.sprocket ? 48 : (noText ? 28 : 34);
+                const padTop = noText ? 28 : 34;
+                const gapY = 12;
+                const centerGap = 44;
+                const footerH = noText ? padTop : 108;
+
+                const baseArea = 480 * 480;
+                const photoW = Math.round(Math.sqrt(baseArea * slotRatio));
+                const photoH = Math.round(photoW / slotRatio);
+
+                const W = padSide * 2 + photoW * 2 + centerGap;
+                const H = padTop + photoH * 3 + gapY * 2 + footerH;
+                targetCanvas.width = W;
+                targetCanvas.height = H;
+
+                fillFrameBackground(bctx, W, H, theme);
+                if (theme.sprocket) drawSprocketHoles(bctx, W, H);
+
+                // Subtle vertical center cut/seam line separating the left & right strips
+                const isDark = ['#121212', '#1a1817', '#5c1113', '#4b2315'].includes(theme.bg) || theme.curtain || theme.polkadot;
+                bctx.save();
+                bctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(44, 30, 22, 0.16)';
+                bctx.lineWidth = 2;
+                bctx.beginPath();
+                bctx.moveTo(Math.round(W / 2) + 0.5, 0);
+                bctx.lineTo(Math.round(W / 2) + 0.5, H);
+                bctx.stroke();
+                bctx.restore();
+
+                const leftX = padSide;
+                const rightX = padSide + photoW + centerGap;
+
+                for (let col = 0; col < 2; col++) {
+                    const bx = col === 0 ? leftX : rightX;
+                    for (let row = 0; row < 3; row++) {
+                        const idx = col * 3 + row;
+                        const by = padTop + row * (photoH + gapY);
+                        const label = col === 0 ? `KIRI #${idx + 1}` : `KANAN #${idx + 1}`;
+                        if (state.photos[idx]) {
+                            drawImageCover(bctx, state.photos[idx], bx, by, photoW, photoH);
+                        } else {
+                            drawPlaceholderSlot(bctx, bx, by, photoW, photoH, idx, theme, label);
+                        }
+                    }
+                }
+
+                if (!noText && (caption || showDate)) {
+                    const footerTop = padTop + photoH * 3 + gapY * 2;
+                    const footerCenterY = footerTop + (H - footerTop) / 2;
+                    const stripCenters = [leftX + photoW / 2, rightX + photoW / 2];
+
+                    stripCenters.forEach(cx => {
+                        bctx.save();
+                        let maxW = photoW - 16;
+                        if (theme.polkadot) {
+                            const pillW = Math.min(photoW - 12, 340);
+                            const pillH = showDate && caption ? 66 : 44;
+                            bctx.fillStyle = 'rgba(42, 24, 20, 0.82)';
+                            bctx.beginPath();
+                            addRoundRectPath(bctx, cx - pillW / 2, footerCenterY - pillH / 2, pillW, pillH, 99);
+                            bctx.fill();
+                            bctx.strokeStyle = 'rgba(245, 199, 213, 0.45)';
+                            bctx.lineWidth = 1.5;
+                            bctx.stroke();
+                            maxW = pillW - 32;
+                        }
+
+                        bctx.textAlign = 'center';
+                        bctx.textBaseline = 'middle';
+                        bctx.fillStyle = theme.text;
+                        bctx.font = theme.metallic
+                            ? '700 26px "Share Tech Mono", monospace'
+                            : getCaptionFontCSS(26);
+
+                        if (caption) {
+                            bctx.fillText(caption, cx, showDate ? footerCenterY - 12 : footerCenterY, maxW);
+                        }
+                        if (showDate) {
+                            bctx.fillStyle = theme.sub;
+                            bctx.font = '400 16px "Courier Prime", monospace';
+                            bctx.fillText(formatVintageDate(), cx, caption ? footerCenterY + 19 : footerCenterY, maxW);
+                        }
+                        bctx.restore();
+                    });
                 }
                 return true;
             }
