@@ -15,12 +15,12 @@
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1e16'/%3E%3Crect x='10' y='18' width='44' height='32' rx='7' fill='%23f3ead8' stroke='%23c89b3c' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='10' fill='%237a1919' stroke='%232c1e16' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23f3ead8'/%3E%3Crect x='22' y='13' width='12' height='6' rx='2' fill='%23c89b3c'/%3E%3C/svg%3E" />
     <title>Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth</title>
     <meta name="description"
-        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 14 tata letak studio kolase langsung di browser." />
+        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 15 tata letak studio kolase langsung di browser." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://vintage-photobooth-seven.vercel.app/" />
     <meta property="og:title" content="Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth" />
     <meta property="og:description"
-        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 14 tata letak studio kolase." />
+        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 15 tata letak studio kolase." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vintage-photobooth-seven.vercel.app/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2018,11 +2018,11 @@
         <section class="panel" id="previewPanel">
             <div class="panel-title">
                 <span>2. Cetak, Layout &amp; Kustomisasi</span>
-                <span class="badge" id="outputRatioBadge">4:3 • HD PNG</span>
+                <span class="badge" id="outputRatioBadge">BAWAAN (4:3) • PNG</span>
             </div>
 
             <div class="preview-stage">
-                <canvas id="stripCanvas" width="1440" height="1080"></canvas>
+                <canvas id="stripCanvas" width="558" height="1634"></canvas>
                 <div class="live-playback-bar" id="livePlaybackBar">
                     <span class="live-status-chip" id="liveStatusChip">● LIVE FOTO</span>
                     <button type="button" class="btn-secondary btn-small" id="toggleLivePlayBtn">▶ Putar Live</button>
@@ -2048,15 +2048,19 @@
                                 <span class="layout-name">3-Strip Retro</span>
                                 <span class="layout-meta">3 Foto</span>
                             </button>
+                            <button type="button" class="pill layout-card" data-layout="row3Strip">
+                                <span class="layout-name">3-Row Horizontal</span>
+                                <span class="layout-meta">3 Foto • 4:3</span>
+                            </button>
                             <button type="button" class="pill layout-card active" data-layout="strip4">
                                 <span class="layout-name">4-Strip Klasik</span>
                                 <span class="layout-meta">4 Foto</span>
                             </button>
                             <button type="button" class="pill layout-card" data-layout="row4Strip">
                                 <span class="layout-name">4-Row Horizontal</span>
-                                <span class="layout-meta">4 Foto</span>
+                                <span class="layout-meta">4 Foto • 4:3</span>
                             </button>
-                            <button type="button" class="pill layout-card layout-span-2" data-layout="dualStrip8">
+                            <button type="button" class="pill layout-card" data-layout="dualStrip8">
                                 <span class="layout-name">Dual Strip</span>
                                 <span class="layout-meta">8 Pose</span>
                             </button>
@@ -2144,19 +2148,8 @@
 
             <!-- Captions & Subtitle Text -->
             <div class="control-group">
-                <span class="control-label">Ukuran Cetak &amp; Mode Teks</span>
+                <span class="control-label">Mode Teks &amp; Tanggal</span>
                 <div class="toggles-row" style="margin-top:0;">
-                    <label class="toggle-item" style="font-weight:700;">
-                        Ukuran Cetak:
-                        <select id="outputRatioSelect" class="inline-select">
-                            <option value="match" id="outputMatchOption" selected>Otomatis Ikuti Rasio (4:3)</option>
-                            <option value="4:3">4:3 Standar (1440×1080)</option>
-                            <option value="3:4">3:4 Potret HP (1080×1440)</option>
-                            <option value="4:5">4:5 Potret IG (1080×1350)</option>
-                            <option value="9:16">9:16 Story / Reels (1080×1920)</option>
-                            <option value="native">Bawaan Layout (Strip Asli)</option>
-                        </select>
-                    </label>
                     <label class="toggle-item" style="font-weight:700; color:var(--burgundy);">
                         <input type="checkbox" id="fullNoTextToggle" checked />
                         Cetak Full Foto (Tanpa Tulisan)
@@ -2213,7 +2206,6 @@
             screenFlash: 'off', // 'off' | 'white' | 'warm'
             selectedSlot: null, // index of filled slot currently being adjusted
             cameraRatio: '4:3', // '4:3' | '3:4' | '4:5' | '9:16'
-            outputRatio: 'match', // 'match' | '4:3' | '3:4' | '4:5' | '9:16' | 'native'
             livePhoto: false,
             liveLoopMode: 'boomerang', // 'boomerang' | 'loop'
             livePlaying: false,
@@ -2253,6 +2245,7 @@
             strip3: { count: 3 },
             grid2x2: { count: 4 },
             grid2x2Portrait: { count: 4 },
+            row3Strip: { count: 3 },
             row4Strip: { count: 4 },
             splitSpotlight2: { count: 2 },
             splitDenim3: { count: 3 },
@@ -2349,8 +2342,6 @@
         const slotPanYRange = document.getElementById('slotPanYRange');
         const livePhotoToggle = document.getElementById('livePhotoToggle');
         const cameraRatioSelect = document.getElementById('cameraRatioSelect');
-        const outputRatioSelect = document.getElementById('outputRatioSelect');
-        const outputMatchOption = document.getElementById('outputMatchOption');
         const outputRatioBadge = document.getElementById('outputRatioBadge');
         const liveRecPill = document.getElementById('liveRecPill');
         const liveRecText = document.getElementById('liveRecText');
@@ -2858,7 +2849,6 @@
             timerSelect.disabled = locked;
             sessionModeSelect.disabled = locked;
             cameraRatioSelect.disabled = locked;
-            outputRatioSelect.disabled = locked;
             screenFlashSelect.disabled = locked;
             brightnessRange.disabled = locked;
             livePhotoToggle.disabled = locked;
@@ -3046,28 +3036,12 @@
             '9:16': 9 / 16
         };
 
-        const OUTPUT_RATIO_DIMS = {
-            '4:3': { w: 1440, h: 1080 },
-            '3:4': { w: 1080, h: 1440 },
-            '4:5': { w: 1080, h: 1350 },
-            '9:16': { w: 1080, h: 1920 }
-        };
-
         function getActiveRatioKey() {
-            if (state.outputRatio === 'match' || state.outputRatio === 'native') {
-                return state.cameraRatio;
-            }
-            return state.outputRatio;
+            return state.cameraRatio;
         }
 
         function getActiveSlotRatio() {
-            return CAMERA_RATIOS[getActiveRatioKey()] || (4 / 3);
-        }
-
-        function getActiveOutputDims() {
-            if (state.outputRatio === 'native') return null;
-            const key = state.outputRatio === 'match' ? state.cameraRatio : state.outputRatio;
-            return OUTPUT_RATIO_DIMS[key] || OUTPUT_RATIO_DIMS['4:3'];
+            return CAMERA_RATIOS[state.cameraRatio] || (4 / 3);
         }
 
         function fitRectToRatio(maxW, maxH, ratio) {
@@ -3092,16 +3066,11 @@
         }
 
         function syncRatioIndicators() {
-            if (outputMatchOption) {
-                outputMatchOption.textContent = `Otomatis Ikuti Rasio (${state.cameraRatio})`;
-            }
-            if (outputRatioBadge) {
-                if (state.outputRatio === 'native') {
-                    outputRatioBadge.textContent = `BAWAAN (${state.cameraRatio}) • PNG`;
-                } else {
-                    const key = getActiveRatioKey();
-                    outputRatioBadge.textContent = `${key} • HD PNG`;
-                }
+            if (!outputRatioBadge) return;
+            if (state.layout === 'row3Strip' || state.layout === 'row4Strip') {
+                outputRatioBadge.textContent = '4:3 • HD PNG';
+            } else {
+                outputRatioBadge.textContent = `BAWAAN (${state.cameraRatio}) • PNG`;
             }
         }
 
@@ -4579,10 +4548,7 @@
             c.restore();
         }
 
-        // --- Main Photostrip & Studio Layout Renderer (Supports 4:5 Output & Live Photo Playback) ---
-        const ratioScratchCanvas = document.createElement('canvas');
-        const ratioScratchCtx = ratioScratchCanvas.getContext('2d');
-
+        // --- Main Photostrip & Studio Layout Renderer (Bawaan Layout Asli & Live Photo Playback) ---
         function renderLayoutToCanvas(targetCanvas, targetCtx, targetDims = null, slotRatio = getActiveSlotRatio()) {
             const theme = FRAMES[state.frame];
             const noText = state.fullNoText;
@@ -4592,9 +4558,10 @@
             const bctx = targetCtx;
             const hasCustomDims = !!targetDims;
 
-            // --- LAYOUT: 4-Row Horizontal Strip (4 Foto — Studio Row with Thin White Frames & [1]..[4]) ---
-            if (state.layout === 'row4Strip') {
-                const W = hasCustomDims ? targetDims.w : 1080;
+            // --- LAYOUT: 3-Row & 4-Row Horizontal Strip (3 atau 4 Foto — Ukuran Cetak 4:3 1440×1080) ---
+            if (state.layout === 'row3Strip' || state.layout === 'row4Strip') {
+                const count = state.layout === 'row3Strip' ? 3 : 4;
+                const W = hasCustomDims ? targetDims.w : 1440;
                 const H = hasCustomDims ? targetDims.h : 1080;
                 targetCanvas.width = W;
                 targetCanvas.height = H;
@@ -4605,19 +4572,19 @@
                     : theme;
                 fillFrameBackground(bctx, W, H, rowTheme);
 
-                const padX = Math.round(W * 0.044);
-                const gapX = Math.round(W * 0.016);
-                const borderPx = Math.max(4, Math.round(Math.min(W, H) * 0.006));
-                const maxCardW = Math.floor((W - padX * 2 - gapX * 3) / 4);
+                const padX = Math.round(W * (count === 3 ? 0.05 : 0.042));
+                const gapX = Math.round(W * (count === 3 ? 0.022 : 0.016));
+                const borderPx = Math.max(5, Math.round(Math.min(W, H) * 0.007));
+                const maxCardW = Math.floor((W - padX * 2 - gapX * (count - 1)) / count);
                 const maxCardH = Math.floor(H * (noText ? 0.84 : 0.72));
                 const { w: pw, h: ph } = fitRectToRatio(maxCardW - borderPx * 2, maxCardH - borderPx * 2, slotRatio);
                 const cardW = pw + borderPx * 2;
                 const cardH = ph + borderPx * 2;
-                const totalRowW = cardW * 4 + gapX * 3;
+                const totalRowW = cardW * count + gapX * (count - 1);
                 const startX = Math.round((W - totalRowW) / 2);
                 const startY = Math.round((H - cardH) / 2) - (noText ? 0 : 18);
 
-                for (let i = 0; i < 4; i++) {
+                for (let i = 0; i < count; i++) {
                     const cx = startX + i * (cardW + gapX);
                     bctx.save();
                     bctx.shadowColor = 'rgba(20, 12, 24, 0.2)';
@@ -4652,8 +4619,8 @@
                     bctx.textBaseline = 'middle';
                     bctx.fillStyle = rowTheme.text;
                     const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
-                    bctx.font = getCaptionFontCSS(24);
-                    const footY = Math.min(H - 36, startY + cardH + 64);
+                    bctx.font = getCaptionFontCSS(26);
+                    const footY = Math.min(H - 38, startY + cardH + 68);
                     bctx.fillText(foot, W / 2, footY, W - padX * 2);
                     bctx.restore();
                 }
@@ -5422,57 +5389,7 @@
         function renderStripCanvas(liveTick = null) {
             currentLiveTick = liveTick;
             try {
-                const slotRatio = getActiveSlotRatio();
-                const targetDims = getActiveOutputDims();
-
-                if (!targetDims) {
-                    renderLayoutToCanvas(stripCanvas, ctx, null, slotRatio);
-                    return;
-                }
-
-                // Classic vertical strips (strip3 / strip4) keep their authentic photostrip card silhouette
-                // framed neatly centered inside the selected output ratio canvas (4:3 / 3:4 / 4:5 / 9:16).
-                if (state.layout === 'strip3' || state.layout === 'strip4') {
-                    renderLayoutToCanvas(ratioScratchCanvas, ratioScratchCtx, null, slotRatio);
-                    const W = targetDims.w, H = targetDims.h;
-                    stripCanvas.width = W;
-                    stripCanvas.height = H;
-                    const theme = FRAMES[state.frame];
-                    fillFrameBackground(ctx, W, H, theme);
-
-                    // Subtle vignette mat on the backdrop so the centered photostrip pops cleanly
-                    const matGrad = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.18, W / 2, H / 2, Math.max(W, H) * 0.78);
-                    matGrad.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
-                    matGrad.addColorStop(1, 'rgba(0, 0, 0, 0.16)');
-                    ctx.fillStyle = matGrad;
-                    ctx.fillRect(0, 0, W, H);
-
-                    const marginX = Math.round(W * 0.05);
-                    const marginY = Math.round(H * 0.045);
-                    const availW = W - marginX * 2;
-                    const availH = H - marginY * 2;
-                    const scale = Math.min(availW / ratioScratchCanvas.width, availH / ratioScratchCanvas.height);
-                    const drawW = Math.round(ratioScratchCanvas.width * scale);
-                    const drawH = Math.round(ratioScratchCanvas.height * scale);
-                    const dx = Math.round((W - drawW) / 2);
-                    const dy = Math.round((H - drawH) / 2);
-
-                    ctx.save();
-                    ctx.shadowColor = 'rgba(18, 12, 8, 0.30)';
-                    ctx.shadowBlur = 28;
-                    ctx.shadowOffsetY = 10;
-                    ctx.drawImage(ratioScratchCanvas, 0, 0, ratioScratchCanvas.width, ratioScratchCanvas.height, dx, dy, drawW, drawH);
-                    ctx.shadowColor = 'transparent';
-                    const isDarkTheme = ['#121212', '#1a1817', '#5c1113', '#4b2315'].includes(theme.bg) || theme.curtain || theme.polkadot;
-                    ctx.strokeStyle = isDarkTheme ? 'rgba(255, 255, 255, 0.18)' : 'rgba(44, 30, 22, 0.14)';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(dx + 1, dy + 1, drawW - 2, drawH - 2);
-                    ctx.restore();
-                    return;
-                }
-
-                // All Studio, Grid & Split layouts render natively edge-to-edge at targetDims with exact slotRatio boxes!
-                renderLayoutToCanvas(stripCanvas, ctx, targetDims, slotRatio);
+                renderLayoutToCanvas(stripCanvas, ctx, null, getActiveSlotRatio());
             } finally {
                 currentLiveTick = null;
             }
@@ -5948,16 +5865,6 @@
                 return;
             }
             state.cameraRatio = e.target.value;
-            // Otomatis selaraskan Ukuran Cetak agar hasil langsung ikut rasio kamera yang baru dipilih
-            if (state.outputRatio !== 'native') {
-                state.outputRatio = 'match';
-                outputRatioSelect.value = 'match';
-            }
-            clearSlotEffectCache();
-            updateUI();
-        });
-        outputRatioSelect.addEventListener('change', e => {
-            state.outputRatio = e.target.value;
             clearSlotEffectCache();
             updateUI();
         });
