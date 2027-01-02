@@ -15,12 +15,12 @@
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1e16'/%3E%3Crect x='10' y='18' width='44' height='32' rx='7' fill='%23f3ead8' stroke='%23c89b3c' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='10' fill='%237a1919' stroke='%232c1e16' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23f3ead8'/%3E%3Crect x='22' y='13' width='12' height='6' rx='2' fill='%23c89b3c'/%3E%3C/svg%3E" />
     <title>Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth</title>
     <meta name="description"
-        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 15 tata letak studio kolase langsung di browser." />
+        content="Kabin Foto Klasik adalah aplikasi photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 13 tata letak studio kolase langsung di browser." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://vintage-photobooth-seven.vercel.app/" />
     <meta property="og:title" content="Kabin Foto Klasik — Vintage, Digicam &amp; Aesthetic Photobooth" />
     <meta property="og:description"
-        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 15 tata letak studio kolase." />
+        content="Photobooth web gratis dengan filter analog, Y2K digicam, Live Foto, dan 13 tata letak studio kolase." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vintage-photobooth-seven.vercel.app/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1307,6 +1307,73 @@
                 #fdf8cf;
         }
 
+        .swatch-pastel-bubble {
+            background:
+                radial-gradient(circle at 26% 30%, #ffc4fc 24%, transparent 26%),
+                radial-gradient(circle at 76% 32%, #acedf1 22%, transparent 24%),
+                radial-gradient(circle at 66% 78%, #ffc4fc 21%, transparent 23%),
+                radial-gradient(circle at 28% 76%, #acedf1 17%, transparent 19%),
+                #fef8a4;
+        }
+
+        .swatch-cream-paper {
+            background:
+                radial-gradient(circle at 50% 50%, transparent 56%, rgba(168, 134, 88, 0.45) 58%, transparent 62%),
+                radial-gradient(#bfa37b 14%, transparent 18%) 0 0 / 9px 9px,
+                linear-gradient(135deg, #faf3e3, #f1e3c7);
+        }
+
+        .swatch-white-grid {
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(to right, rgba(145, 160, 178, 0.38) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(145, 160, 178, 0.38) 1px, transparent 1px);
+            background-size: 7px 7px;
+        }
+
+        .swatch-espresso-stripe {
+            background:
+                repeating-linear-gradient(90deg, #4b2315 0 4px, #5f3120 4px 8px, #d8b58a 8px 9px);
+        }
+
+        .swatch-silver-chrome {
+            background:
+                radial-gradient(circle at 70% 28%, rgba(255, 255, 255, 0.95) 0 10%, transparent 28%),
+                linear-gradient(135deg, #edf1f4 0%, #aeb9c4 45%, #e5eaef 68%, #9aa6b2 100%);
+        }
+
+        .swatch-black-star {
+            background:
+                radial-gradient(circle at 28% 30%, #ffffff 0 7%, transparent 14%),
+                radial-gradient(circle at 72% 38%, #f0d796 0 6%, transparent 12%),
+                radial-gradient(circle at 46% 72%, #ffffff 0 5%, transparent 11%),
+                radial-gradient(circle at 76% 76%, #d9e6ff 0 5%, transparent 11%),
+                radial-gradient(circle at 50% 50%, #242228, #0e0e10);
+        }
+
+        .swatch-burgundy-ticket {
+            background:
+                radial-gradient(circle at 50% 50%, transparent 56%, rgba(214, 173, 92, 0.8) 59%, transparent 63%),
+                radial-gradient(rgba(224, 185, 114, 0.4) 16%, transparent 20%) 0 0 / 8px 8px,
+                linear-gradient(135deg, #6e171b, #4a0c0e);
+        }
+
+        .swatch-sage-gingham {
+            background-color: #5b6d58;
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.16) 50%, transparent 50%),
+                linear-gradient(rgba(30, 44, 28, 0.22) 50%, transparent 50%);
+            background-size: 10px 10px;
+        }
+
+        .frame-active-label {
+            display: inline-block;
+            margin-left: 6px;
+            font-weight: 700;
+            color: var(--burgundy);
+            letter-spacing: 0.04em;
+        }
+
         .text-input {
             width: 100%;
             padding: 9px 11px;
@@ -1692,7 +1759,7 @@
 
     <header>
         <h1>KABIN FOTO KLASIK</h1>
-        <p>Analog • Digicam • Ukuran 4:5 • Live Foto • Studio Collage • Grid Potret</p>
+        <p>Analog • Digicam • Ukuran 4:5 • Live Foto • Studio Collage • Grid Kolase</p>
     </header>
 
     <!-- Mobile Sticky Tab Navigation -->
@@ -2040,7 +2107,7 @@
                     <div>
                         <div class="layout-group-title">Strip &amp; Studio</div>
                         <div class="layout-grid">
-                            <button type="button" class="pill layout-card" data-layout="duoStudio">
+                            <button type="button" class="pill layout-card layout-span-2" data-layout="duoStudio">
                                 <span class="layout-name">2-Foto Studio</span>
                                 <span class="layout-meta">2 Foto</span>
                             </button>
@@ -2060,10 +2127,6 @@
                                 <span class="layout-name">4-Row Horizontal</span>
                                 <span class="layout-meta">4 Foto • 4:3</span>
                             </button>
-                            <button type="button" class="pill layout-card" data-layout="dualStrip8">
-                                <span class="layout-name">Dual Strip</span>
-                                <span class="layout-meta">8 Pose</span>
-                            </button>
                         </div>
                     </div>
 
@@ -2074,15 +2137,11 @@
                                 <span class="layout-name">Grid 2×2</span>
                                 <span class="layout-meta">4 Foto</span>
                             </button>
-                            <button type="button" class="pill layout-card" data-layout="grid2x2Portrait">
-                                <span class="layout-name">Grid 2×2 Potret</span>
-                                <span class="layout-meta">4 Foto</span>
-                            </button>
                             <button type="button" class="pill layout-card" data-layout="grid3x2">
                                 <span class="layout-name">Grid 3×2</span>
                                 <span class="layout-meta">6 Foto</span>
                             </button>
-                            <button type="button" class="pill layout-card" data-layout="grid3x3">
+                            <button type="button" class="pill layout-card layout-span-2" data-layout="grid3x3">
                                 <span class="layout-name">Grid 3×3</span>
                                 <span class="layout-meta">9 Foto</span>
                             </button>
@@ -2119,37 +2178,52 @@
 
             <!-- Frame Colors & Patterns -->
             <div class="control-group">
-                <span class="control-label">Warna &amp; Motif Bingkai</span>
+                <span class="control-label">Warna &amp; Motif Bingkai <span class="frame-active-label"
+                        id="frameActiveLabel">· Krem Kertas Vintage</span></span>
                 <div class="color-swatches" id="frameSwatches">
-                    <button type="button" class="swatch active" data-frame="cream" title="Krem Klasik"
-                        style="background:#f6eedc;"></button>
-                    <button type="button" class="swatch" data-frame="white" title="Putih Bersih"
-                        style="background:#ffffff;"></button>
+                    <button type="button" class="swatch swatch-cream-paper active" data-frame="cream"
+                        title="Krem Kertas Vintage (Garis Ganda &amp; Bintang)"
+                        aria-label="Krem Kertas Vintage"></button>
+                    <button type="button" class="swatch swatch-white-grid" data-frame="white"
+                        title="Putih Grid Minimalis (Kotak Halus &amp; Crop Mark)"
+                        aria-label="Putih Grid Minimalis"></button>
                     <button type="button" class="swatch swatch-butter-swirl" data-frame="butterSwirl"
-                        title="Kuning Mentega &amp; Swirl Biru"></button>
-                    <button type="button" class="swatch" data-frame="espresso" title="Cokelat Espresso"
-                        style="background:#4b2315;"></button>
+                        title="Kuning Mentega &amp; Swirl Biru" aria-label="Kuning Mentega dan Swirl Biru"></button>
+                    <button type="button" class="swatch swatch-pastel-bubble" data-frame="pastelBubble"
+                        title="Kuning Pastel Polkadot Pink–Biru" aria-label="Kuning Pastel Polkadot Pink Biru"></button>
+                    <button type="button" class="swatch swatch-espresso-stripe" data-frame="espresso"
+                        title="Espresso Garis Kafe &amp; Jahitan" aria-label="Espresso Garis Kafe"></button>
                     <button type="button" class="swatch swatch-polkadot" data-frame="polkadot"
-                        title="Polkadot Cokelat–Pink Retro"></button>
-                    <button type="button" class="swatch" data-frame="silver" title="Silver Y2K Digicam"
-                        style="background:linear-gradient(135deg,#e4e8ec,#aeb8c2,#dde2e7);"></button>
-                    <button type="button" class="swatch" data-frame="black" title="Hitam Film"
-                        style="background:#141414;"></button>
-                    <button type="button" class="swatch" data-frame="burgundy" title="Maroon Studio"
-                        style="background:#5c1113;"></button>
+                        title="Polkadot Cokelat–Pink Retro" aria-label="Polkadot Cokelat Pink Retro"></button>
+                    <button type="button" class="swatch swatch-silver-chrome" data-frame="silver"
+                        title="Silver Chrome Y2K &amp; Kilau" aria-label="Silver Chrome Y2K"></button>
+                    <button type="button" class="swatch swatch-black-star" data-frame="black"
+                        title="Hitam Film Starlight &amp; Sparkle" aria-label="Hitam Film Starlight"></button>
+                    <button type="button" class="swatch swatch-burgundy-ticket" data-frame="burgundy"
+                        title="Maroon Tiket Vintage &amp; Emas" aria-label="Maroon Tiket Vintage Emas"></button>
                     <button type="button" class="swatch" data-frame="curtain" title="Tirai Merah Velvet"
+                        aria-label="Tirai Merah Velvet"
                         style="background:repeating-linear-gradient(90deg,#6e0c0f 0 5px,#96171b 5px 10px);"></button>
-                    <button type="button" class="swatch" data-frame="sage" title="Hijau Sage"
-                        style="background:#566654;"></button>
+                    <button type="button" class="swatch swatch-sage-gingham" data-frame="sage"
+                        title="Hijau Sage Gingham &amp; Daun" aria-label="Hijau Sage Gingham"></button>
                     <button type="button" class="swatch" data-frame="sprocket" title="Roll Film 35mm"
+                        aria-label="Roll Film 35mm"
                         style="background:repeating-linear-gradient(90deg,#1a1817 0 6px,#e6dec8 6px 9px,#1a1817 9px 15px);"></button>
                 </div>
             </div>
 
-            <!-- Captions & Subtitle Text -->
+            <!-- Photo Border & Text Mode -->
             <div class="control-group">
-                <span class="control-label">Mode Teks &amp; Tanggal</span>
+                <span class="control-label">Pinggiran Foto &amp; Mode Teks</span>
                 <div class="toggles-row" style="margin-top:0;">
+                    <label class="toggle-item" style="font-weight:600;">
+                        <input type="checkbox" id="photoBorderToggle" />
+                        Pinggiran Foto:
+                        <select id="photoBorderColorSelect" class="inline-select" aria-label="Warna pinggiran foto">
+                            <option value="black" selected>Hitam Tipis</option>
+                            <option value="white">Putih Tipis</option>
+                        </select>
+                    </label>
                     <label class="toggle-item" style="font-weight:700; color:var(--burgundy);">
                         <input type="checkbox" id="fullNoTextToggle" checked />
                         Cetak Full Foto (Tanpa Tulisan)
@@ -2160,7 +2234,7 @@
                         placeholder="Tulis judul studio atau caption..." />
                     <div class="input-pair">
                         <input type="text" id="lyricInput" class="text-input" value="captured on film" maxlength="46"
-                            placeholder="Subtitle (Grid 6, Dual Strip, Inset)..." />
+                            placeholder="Subtitle (Grid 6, Inset)..." />
                         <select id="captionFontSelect" class="inline-select" style="padding:8px;">
                             <option value="editorial" selected>Font Editorial Klasik</option>
                             <option value="script">Font Script Elegan</option>
@@ -2223,6 +2297,8 @@
             insetStyle: 'off',
             scratches: false,
             laceFrame: false,
+            photoBorder: false,
+            photoBorderColor: 'black',
             // Pose Guide Mode (Visual Only)
             poseMode: false,
             // Digicam Effects
@@ -2244,7 +2320,6 @@
             strip4: { count: 4 },
             strip3: { count: 3 },
             grid2x2: { count: 4 },
-            grid2x2Portrait: { count: 4 },
             row3Strip: { count: 3 },
             row4Strip: { count: 4 },
             splitSpotlight2: { count: 2 },
@@ -2254,8 +2329,7 @@
             splitCollage7: { count: 7 },
             duoStudio: { count: 2 },
             grid3x2: { count: 6 },
-            grid3x3: { count: 9 },
-            dualStrip8: { count: 8 }
+            grid3x3: { count: 9 }
         };
 
         const POSE_PROMPTS = [
@@ -2285,17 +2359,18 @@
         };
 
         const FRAMES = {
-            cream: { bg: '#f6eedc', text: '#3a2a20', sub: '#7a6554' },
-            white: { bg: '#ffffff', text: '#1d1d1d', sub: '#666666' },
-            butterSwirl: { bg: '#fdf8d2', text: '#4a2315', sub: '#7b634b', butterSwirl: true },
-            espresso: { bg: '#4b2315', text: '#f6e7d4', sub: '#d8be9e' },
-            polkadot: { bg: '#38221d', dot: '#f5c7d5', text: '#fde5ed', sub: '#ebb8c8', polkadot: true },
-            silver: { bg: '#cfd6dc', text: '#1f2b36', sub: '#4f5e6b', metallic: true },
-            black: { bg: '#121212', text: '#f5f2ec', sub: '#a69e92' },
-            burgundy: { bg: '#5c1113', text: '#f7eadc', sub: '#d9b5ae' },
-            curtain: { bg: '#7c1014', text: '#fff5e6', sub: '#f0c6bc', curtain: true },
-            sage: { bg: '#566654', text: '#f6f2e4', sub: '#d1d8c7' },
-            sprocket: { bg: '#1a1817', text: '#e8b959', sub: '#b39a6d', sprocket: true }
+            cream: { name: 'Krem Kertas Vintage', bg: '#f6eedc', text: '#3a2a20', sub: '#7a6554', vintagePaper: true },
+            white: { name: 'Putih Grid Minimalis', bg: '#ffffff', text: '#1d1d1d', sub: '#666666', minimalGrid: true },
+            butterSwirl: { name: 'Kuning Mentega Swirl', bg: '#fdf8d2', text: '#4a2315', sub: '#7b634b', butterSwirl: true },
+            pastelBubble: { name: 'Pastel Polkadot Pink–Biru', bg: '#fef8a4', text: '#3a2d1d', sub: '#7b684e', pastelBubble: true },
+            espresso: { name: 'Espresso Garis Kafe', bg: '#4b2315', text: '#f6e7d4', sub: '#d8be9e', cafeStripe: true },
+            polkadot: { name: 'Polkadot Cokelat–Pink', bg: '#38221d', dot: '#f5c7d5', text: '#fde5ed', sub: '#ebb8c8', polkadot: true },
+            silver: { name: 'Silver Chrome Y2K', bg: '#cfd6dc', text: '#1f2b36', sub: '#4f5e6b', metallic: true },
+            black: { name: 'Hitam Film Starlight', bg: '#121212', text: '#f5f2ec', sub: '#a69e92', starlight: true },
+            burgundy: { name: 'Maroon Tiket Vintage', bg: '#5c1113', text: '#f7eadc', sub: '#d9b5ae', vintageTicket: true },
+            curtain: { name: 'Tirai Merah Velvet', bg: '#7c1014', text: '#fff5e6', sub: '#f0c6bc', curtain: true },
+            sage: { name: 'Sage Gingham & Daun', bg: '#566654', text: '#f6f2e4', sub: '#d1d8c7', sageGingham: true },
+            sprocket: { name: 'Roll Film 35mm', bg: '#1a1817', text: '#e8b959', sub: '#b39a6d', sprocket: true }
         };
 
         // --- DOM Elements ---
@@ -2398,6 +2473,9 @@
         const captionInput = document.getElementById('captionInput');
         const lyricInput = document.getElementById('lyricInput');
         const captionFontSelect = document.getElementById('captionFontSelect');
+        const frameActiveLabel = document.getElementById('frameActiveLabel');
+        const photoBorderToggle = document.getElementById('photoBorderToggle');
+        const photoBorderColorSelect = document.getElementById('photoBorderColorSelect');
         const fullNoTextToggle = document.getElementById('fullNoTextToggle');
         const textControlsWrap = document.getElementById('textControlsWrap');
         const dateToggle = document.getElementById('dateToggle');
@@ -2790,12 +2868,6 @@
             const now = new Date();
             const months = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
             return `${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
-        }
-
-        function formatLongDate() {
-            const now = new Date();
-            const months = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
-            return `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
         }
 
         function formatLedDate() {
@@ -4250,17 +4322,29 @@
             }
 
             if (state.laceFrame) drawLaceBorder(context, 0, 0, w, h);
+            if (state.photoBorder) drawThinPhotoBorder(context, 0, 0, w, h);
 
             context.restore();
+        }
+
+        function drawThinPhotoBorder(c, x, y, w, h) {
+            const bw = Math.max(3, Math.min(5, Math.round(Math.min(w, h) * 0.01)));
+            c.save();
+            c.strokeStyle = state.photoBorderColor === 'white' ? '#ffffff' : '#161616';
+            c.lineWidth = bw;
+            c.strokeRect(x + bw / 2, y + bw / 2, w - bw, h - bw);
+            c.restore();
         }
 
         function drawPlaceholderSlot(context, x, y, w, h, index, theme, customLabel = null) {
             const darkBg = ['#121212', '#1a1817', '#5c1113', '#4b2315'].includes(theme.bg) || theme.curtain || theme.polkadot;
             context.fillStyle = darkBg ? '#291f1d' : (theme.metallic ? '#b8c1c9' : '#e6d8be');
             context.fillRect(x, y, w, h);
-            context.strokeStyle = 'rgba(180,155,135,0.35)';
-            context.lineWidth = 2;
-            context.strokeRect(x + 1, y + 1, w - 2, h - 2);
+            if (!state.photoBorder) {
+                context.strokeStyle = 'rgba(180,155,135,0.35)';
+                context.lineWidth = 2;
+                context.strokeRect(x + 1, y + 1, w - 2, h - 2);
+            }
 
             context.fillStyle = theme.sub;
             context.font = `700 ${Math.max(15, Math.round(w * 0.065))}px "Courier Prime", monospace`;
@@ -4269,11 +4353,374 @@
             context.fillText(customLabel || `#${index + 1}`, x + w / 2, y + h / 2, w - 16);
 
             if (state.laceFrame) drawLaceBorder(context, x, y, w, h);
+            if (state.photoBorder) drawThinPhotoBorder(context, x, y, w, h);
+        }
+
+        function drawPastelBubbleBackdrop(c, x, y, w, h) {
+            c.save();
+            c.beginPath();
+            c.rect(x, y, w, h);
+            c.clip();
+
+            c.fillStyle = '#fef8a4';
+            c.fillRect(x, y, w, h);
+
+            const minDim = Math.min(w, h);
+            const pink = '#ffc4fc';
+            const blue = '#acedf1';
+
+            // Adapt circle layout gracefully between landscape (e.g. 3-Row / 4-Row Horizontal) and vertical strips
+            const bubbles = w >= h
+                ? [
+                    [0.008, 0.295, 0.082, pink],
+                    [0.570, 0.145, 0.086, pink],
+                    [0.886, 0.072, 0.068, blue],
+                    [0.324, 0.802, 0.084, blue],
+                    [0.258, 0.905, 0.056, pink],
+                    [0.812, 0.945, 0.095, pink],
+                    [0.935, 0.878, 0.058, blue]
+                ]
+                : [
+                    [0.04, 0.07, 0.11, pink],
+                    [0.92, 0.06, 0.10, blue],
+                    [0.96, 0.27, 0.11, pink],
+                    [0.03, 0.36, 0.09, blue],
+                    [0.95, 0.56, 0.10, blue],
+                    [0.05, 0.65, 0.11, pink],
+                    [0.88, 0.84, 0.11, pink],
+                    [0.14, 0.93, 0.10, blue],
+                    [0.72, 0.96, 0.09, blue]
+                ];
+
+            bubbles.forEach(([rx, ry, rr, color]) => {
+                c.fillStyle = color;
+                c.beginPath();
+                c.arc(x + w * rx, y + h * ry, Math.max(12, minDim * rr), 0, Math.PI * 2);
+                c.fill();
+            });
+
+            c.restore();
+        }
+
+        function drawFourPointSparkle(c, cx, cy, r, color, alpha = 0.85) {
+            c.save();
+            c.translate(cx, cy);
+            c.globalAlpha = alpha;
+            c.fillStyle = color;
+            const inner = r * 0.24;
+            c.beginPath();
+            c.moveTo(0, -r);
+            c.quadraticCurveTo(inner, -inner, r, 0);
+            c.quadraticCurveTo(inner, inner, 0, r);
+            c.quadraticCurveTo(-inner, inner, -r, 0);
+            c.quadraticCurveTo(-inner, -inner, 0, -r);
+            c.closePath();
+            c.fill();
+            c.restore();
+        }
+
+        function drawVintagePaperBackdrop(c, W, H) {
+            c.save();
+            const g = c.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0, '#faf3e3');
+            g.addColorStop(0.55, '#f5ebd5');
+            g.addColorStop(1, '#efe1c4');
+            c.fillStyle = g;
+            c.fillRect(0, 0, W, H);
+
+            // Soft organic paper fibers & warm kraft speckles
+            const speckCount = Math.min(260, Math.max(90, Math.round((W * H) / 4800)));
+            for (let i = 0; i < speckCount; i++) {
+                const px = seededRand(i * 19 + 11) * W;
+                const py = seededRand(i * 37 + 23) * H;
+                const sz = 1 + seededRand(i * 7 + 3) * 1.8;
+                c.fillStyle = i % 3 === 0 ? 'rgba(138, 108, 72, 0.16)' : 'rgba(176, 146, 104, 0.13)';
+                c.fillRect(px, py, sz, sz);
+            }
+            c.strokeStyle = 'rgba(165, 134, 92, 0.12)';
+            c.lineWidth = 1;
+            for (let i = 0; i < 38; i++) {
+                const sx = seededRand(i * 53 + 5) * W;
+                const sy = seededRand(i * 61 + 9) * H;
+                const len = 8 + seededRand(i * 13) * 18;
+                const ang = seededRand(i * 29) * Math.PI;
+                c.beginPath();
+                c.moveTo(sx, sy);
+                c.lineTo(sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+                c.stroke();
+            }
+
+            // Delicate vintage editorial double border + corner diamonds
+            const m1 = Math.max(8, Math.round(Math.min(W, H) * 0.015));
+            const m2 = m1 + 5;
+            c.strokeStyle = 'rgba(154, 121, 78, 0.42)';
+            c.lineWidth = 1.4;
+            c.strokeRect(m1, m1, W - m1 * 2, H - m1 * 2);
+
+            c.setLineDash([5, 5]);
+            c.strokeStyle = 'rgba(170, 138, 94, 0.34)';
+            c.lineWidth = 1;
+            c.strokeRect(m2, m2, W - m2 * 2, H - m2 * 2);
+            c.setLineDash([]);
+
+            const starR = Math.max(5, Math.min(9, Math.round(Math.min(W, H) * 0.011)));
+            [[m1, m1], [W - m1, m1], [m1, H - m1], [W - m1, H - m1]].forEach(([cx, cy]) => {
+                drawFourPointSparkle(c, cx, cy, starR, '#a9824f', 0.72);
+            });
+
+            const vg = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.max(W, H) * 0.78);
+            vg.addColorStop(0, 'rgba(255, 252, 244, 0.06)');
+            vg.addColorStop(1, 'rgba(128, 96, 56, 0.14)');
+            c.fillStyle = vg;
+            c.fillRect(0, 0, W, H);
+            c.restore();
+        }
+
+        function drawMinimalGridBackdrop(c, W, H) {
+            c.save();
+            c.fillStyle = '#fcfcfd';
+            c.fillRect(0, 0, W, H);
+
+            const step = Math.max(24, Math.min(40, Math.round(Math.min(W, H) * 0.042)));
+            c.strokeStyle = 'rgba(148, 162, 178, 0.22)';
+            c.lineWidth = 1;
+            c.beginPath();
+            for (let x = step; x < W; x += step) {
+                c.moveTo(x + 0.5, 0);
+                c.lineTo(x + 0.5, H);
+            }
+            for (let y = step; y < H; y += step) {
+                c.moveTo(0, y + 0.5);
+                c.lineTo(W, y + 0.5);
+            }
+            c.stroke();
+
+            // Subtle crosshairs (+) at every 3rd intersection + crisp corner crop marks
+            c.fillStyle = 'rgba(120, 134, 150, 0.36)';
+            for (let x = step; x < W; x += step * 3) {
+                for (let y = step; y < H; y += step * 3) {
+                    c.fillRect(x - 1, y - 1, 2.5, 2.5);
+                }
+            }
+
+            const cm = Math.max(10, Math.round(Math.min(W, H) * 0.018));
+            const arm = Math.max(6, Math.round(Math.min(W, H) * 0.012));
+            c.strokeStyle = 'rgba(80, 92, 108, 0.48)';
+            c.lineWidth = 1.4;
+            [[cm, cm], [W - cm, cm], [cm, H - cm], [W - cm, H - cm]].forEach(([cx, cy]) => {
+                c.beginPath();
+                c.moveTo(cx - arm, cy);
+                c.lineTo(cx + arm, cy);
+                c.moveTo(cx, cy - arm);
+                c.lineTo(cx, cy + arm);
+                c.stroke();
+            });
+            c.restore();
+        }
+
+        function drawCafeStripeBackdrop(c, W, H) {
+            c.save();
+            c.fillStyle = '#4b2315';
+            c.fillRect(0, 0, W, H);
+
+            const stripeW = Math.max(18, Math.round(Math.min(W, H) * 0.036));
+            for (let x = 0; x < W; x += stripeW * 2) {
+                c.fillStyle = 'rgba(118, 66, 42, 0.42)';
+                c.fillRect(x, 0, stripeW, H);
+                c.fillStyle = 'rgba(232, 198, 154, 0.14)';
+                c.fillRect(x + stripeW - 2, 0, 2, H);
+            }
+
+            // Warm stitched cream inner border + corner sparkle accents
+            const m = Math.max(10, Math.round(Math.min(W, H) * 0.018));
+            c.setLineDash([7, 5]);
+            c.strokeStyle = 'rgba(244, 222, 192, 0.46)';
+            c.lineWidth = 1.6;
+            c.strokeRect(m, m, W - m * 2, H - m * 2);
+            c.setLineDash([]);
+
+            const sr = Math.max(5, Math.min(9, Math.round(Math.min(W, H) * 0.011)));
+            [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(([cx, cy]) => {
+                drawFourPointSparkle(c, cx, cy, sr, '#ecd0a8', 0.78);
+            });
+
+            const vg = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.8);
+            vg.addColorStop(0, 'rgba(255, 228, 196, 0.05)');
+            vg.addColorStop(1, 'rgba(20, 7, 3, 0.36)');
+            c.fillStyle = vg;
+            c.fillRect(0, 0, W, H);
+            c.restore();
+        }
+
+        function drawStarlightBlackBackdrop(c, W, H) {
+            c.save();
+            const g = c.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.08, W * 0.5, H * 0.5, Math.max(W, H) * 0.82);
+            g.addColorStop(0, '#1e1c21');
+            g.addColorStop(0.65, '#131216');
+            g.addColorStop(1, '#09090b');
+            c.fillStyle = g;
+            c.fillRect(0, 0, W, H);
+
+            // Fine subtle stardust speckles
+            const dustCount = Math.min(180, Math.max(70, Math.round((W * H) / 6800)));
+            for (let i = 0; i < dustCount; i++) {
+                const px = seededRand(i * 29 + 7) * W;
+                const py = seededRand(i * 47 + 13) * H;
+                const r = 0.8 + seededRand(i * 11) * 1.4;
+                c.fillStyle = i % 4 === 0 ? 'rgba(244, 217, 152, 0.52)' : 'rgba(255, 255, 255, 0.42)';
+                c.beginPath();
+                c.arc(px, py, r, 0, Math.PI * 2);
+                c.fill();
+            }
+
+            // Y2K 4-point sparkles along outer margins so they remain visible around photos
+            const minDim = Math.min(W, H);
+            const spots = [
+                [0.032, 0.045, 0.017, '#ffffff'],
+                [0.075, 0.024, 0.010, '#f3d999'],
+                [0.955, 0.052, 0.018, '#f3d999'],
+                [0.915, 0.026, 0.010, '#ffffff'],
+                [0.028, 0.48, 0.014, '#dfe8ff'],
+                [0.972, 0.52, 0.015, '#ffffff'],
+                [0.036, 0.945, 0.017, '#f3d999'],
+                [0.088, 0.968, 0.010, '#ffffff'],
+                [0.952, 0.94, 0.018, '#ffffff'],
+                [0.902, 0.968, 0.011, '#f3d999'],
+                [0.50, 0.022, 0.012, '#ffffff'],
+                [0.50, 0.974, 0.013, '#f3d999']
+            ];
+            spots.forEach(([rx, ry, rr, col]) => {
+                drawFourPointSparkle(c, W * rx, H * ry, Math.max(5, minDim * rr), col, 0.84);
+            });
+
+            const m = Math.max(8, Math.round(minDim * 0.014));
+            c.strokeStyle = 'rgba(232, 224, 210, 0.28)';
+            c.lineWidth = 1.2;
+            c.strokeRect(m, m, W - m * 2, H - m * 2);
+            c.restore();
+        }
+
+        function drawVintageTicketBackdrop(c, W, H) {
+            c.save();
+            const g = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.1, W / 2, H / 2, Math.max(W, H) * 0.8);
+            g.addColorStop(0, '#6e171b');
+            g.addColorStop(0.65, '#591013');
+            g.addColorStop(1, '#3d090b');
+            c.fillStyle = g;
+            c.fillRect(0, 0, W, H);
+
+            // Subtle antique-gold diamond lattice dots
+            const step = Math.max(26, Math.round(Math.min(W, H) * 0.044));
+            c.fillStyle = 'rgba(224, 185, 114, 0.16)';
+            let row = 0;
+            for (let y = step / 2; y < H; y += step) {
+                const off = (row % 2 === 1) ? step / 2 : 0;
+                for (let x = off; x < W; x += step) {
+                    c.beginPath();
+                    c.moveTo(x, y - 3);
+                    c.lineTo(x + 3, y);
+                    c.lineTo(x, y + 3);
+                    c.lineTo(x - 3, y);
+                    c.closePath();
+                    c.fill();
+                }
+                row++;
+            }
+
+            // Antique-gold double ticket border with notched corners
+            const m = Math.max(10, Math.round(Math.min(W, H) * 0.018));
+            const notch = Math.max(10, Math.round(Math.min(W, H) * 0.02));
+            const strokeTicketFrame = (inset, rNotch, lw, color, dashed = false) => {
+                c.save();
+                c.strokeStyle = color;
+                c.lineWidth = lw;
+                if (dashed) c.setLineDash([5, 4]);
+                c.beginPath();
+                c.moveTo(inset + rNotch, inset);
+                c.lineTo(W - inset - rNotch, inset);
+                c.arc(W - inset, inset, rNotch, Math.PI, Math.PI / 2, true);
+                c.lineTo(W - inset, H - inset - rNotch);
+                c.arc(W - inset, H - inset, rNotch, -Math.PI / 2, Math.PI, true);
+                c.lineTo(inset + rNotch, H - inset);
+                c.arc(inset, H - inset, rNotch, 0, -Math.PI / 2, true);
+                c.lineTo(inset, inset + rNotch);
+                c.arc(inset, inset, rNotch, Math.PI / 2, 0, true);
+                c.closePath();
+                c.stroke();
+                c.restore();
+            };
+
+            strokeTicketFrame(m, notch, 1.8, 'rgba(224, 185, 114, 0.72)');
+            strokeTicketFrame(m + 5, Math.max(6, notch - 3), 1, 'rgba(224, 185, 114, 0.42)', true);
+
+            const sr = Math.max(5, Math.min(8, Math.round(Math.min(W, H) * 0.01)));
+            [[m + notch + 4, m], [W - m - notch - 4, m], [m + notch + 4, H - m], [W - m - notch - 4, H - m]].forEach(([cx, cy]) => {
+                drawFourPointSparkle(c, cx, cy, sr, '#e5c17b', 0.8);
+            });
+            c.restore();
+        }
+
+        function drawSageGinghamBackdrop(c, W, H) {
+            c.save();
+            c.fillStyle = '#5a6b57';
+            c.fillRect(0, 0, W, H);
+
+            const cell = Math.max(24, Math.min(44, Math.round(Math.min(W, H) * 0.052)));
+            // Vertical soft lighter sage bands
+            c.fillStyle = 'rgba(232, 240, 224, 0.14)';
+            for (let x = 0; x < W; x += cell * 2) {
+                c.fillRect(x, 0, cell, H);
+            }
+            // Horizontal soft darker olive bands (overlap creates classic gingham check)
+            c.fillStyle = 'rgba(34, 48, 32, 0.18)';
+            for (let y = 0; y < H; y += cell * 2) {
+                c.fillRect(0, y, W, cell);
+            }
+
+            // Delicate cream stitched border + tiny corner botanical leaf sprigs
+            const m = Math.max(10, Math.round(Math.min(W, H) * 0.018));
+            c.setLineDash([6, 5]);
+            c.strokeStyle = 'rgba(246, 242, 228, 0.5)';
+            c.lineWidth = 1.5;
+            c.strokeRect(m, m, W - m * 2, H - m * 2);
+            c.setLineDash([]);
+
+            const drawCornerLeaf = (cx, cy, ang) => {
+                c.save();
+                c.translate(cx, cy);
+                c.rotate(ang);
+                c.fillStyle = 'rgba(246, 242, 228, 0.68)';
+                const lr = Math.max(5, Math.min(9, Math.round(Math.min(W, H) * 0.011)));
+                c.beginPath();
+                c.ellipse(-lr * 0.45, 0, lr * 0.72, lr * 0.34, -0.5, 0, Math.PI * 2);
+                c.ellipse(lr * 0.45, 0, lr * 0.72, lr * 0.34, 0.5, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            };
+            drawCornerLeaf(m + 2, m + 2, -Math.PI / 4);
+            drawCornerLeaf(W - m - 2, m + 2, Math.PI / 4);
+            drawCornerLeaf(m + 2, H - m - 2, Math.PI / 4);
+            drawCornerLeaf(W - m - 2, H - m - 2, -Math.PI / 4);
+            c.restore();
         }
 
         function fillFrameBackground(c, W, H, theme) {
             if (theme.butterSwirl) {
                 drawButterSwirlBackdrop(c, 0, 0, W, H);
+            } else if (theme.pastelBubble) {
+                drawPastelBubbleBackdrop(c, 0, 0, W, H);
+            } else if (theme.vintagePaper) {
+                drawVintagePaperBackdrop(c, W, H);
+            } else if (theme.minimalGrid) {
+                drawMinimalGridBackdrop(c, W, H);
+            } else if (theme.cafeStripe) {
+                drawCafeStripeBackdrop(c, W, H);
+            } else if (theme.starlight) {
+                drawStarlightBlackBackdrop(c, W, H);
+            } else if (theme.vintageTicket) {
+                drawVintageTicketBackdrop(c, W, H);
+            } else if (theme.sageGingham) {
+                drawSageGinghamBackdrop(c, W, H);
             } else if (theme.polkadot) {
                 c.fillStyle = theme.bg;
                 c.fillRect(0, 0, W, H);
@@ -4318,12 +4765,33 @@
                 c.fillRect(0, 0, W, H);
             } else if (theme.metallic) {
                 const mGrad = c.createLinearGradient(0, 0, W, H);
-                mGrad.addColorStop(0, '#e3e8ec');
-                mGrad.addColorStop(0.45, '#bfc8d1');
-                mGrad.addColorStop(0.75, '#dce2e8');
-                mGrad.addColorStop(1, '#aeb8c2');
+                mGrad.addColorStop(0, '#e5eaee');
+                mGrad.addColorStop(0.42, '#bec7d0');
+                mGrad.addColorStop(0.72, '#e1e7ec');
+                mGrad.addColorStop(1, '#a9b4bf');
                 c.fillStyle = mGrad;
                 c.fillRect(0, 0, W, H);
+
+                // Subtle brushed-aluminum diagonal sheen lines
+                c.save();
+                c.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+                c.lineWidth = 1;
+                const step = Math.max(6, Math.round(Math.min(W, H) * 0.01));
+                for (let d = -H; d < W + H; d += step) {
+                    c.beginPath();
+                    c.moveTo(d, 0);
+                    c.lineTo(d + H * 0.35, H);
+                    c.stroke();
+                }
+                // Sleek chrome hairline bevel & Y2K star glints near corners
+                const m = Math.max(8, Math.round(Math.min(W, H) * 0.014));
+                c.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+                c.lineWidth = 1.6;
+                c.strokeRect(m, m, W - m * 2, H - m * 2);
+                const gr = Math.max(7, Math.min(13, Math.round(Math.min(W, H) * 0.016)));
+                drawFourPointSparkle(c, W - m - gr, m + gr, gr, '#ffffff', 0.9);
+                drawFourPointSparkle(c, m + gr, H - m - gr, gr * 0.85, '#ffffff', 0.85);
+                c.restore();
             } else {
                 c.fillStyle = theme.bg;
                 c.fillRect(0, 0, W, H);
@@ -4566,49 +5034,33 @@
                 targetCanvas.width = W;
                 targetCanvas.height = H;
 
-                const isDefaultCream = state.frame === 'cream';
-                const rowTheme = isDefaultCream
-                    ? { bg: '#785a82', text: '#f6eef9', sub: '#e2d0ea' }
-                    : theme;
-                fillFrameBackground(bctx, W, H, rowTheme);
+                fillFrameBackground(bctx, W, H, theme);
 
-                const padX = Math.round(W * (count === 3 ? 0.05 : 0.042));
-                const gapX = Math.round(W * (count === 3 ? 0.022 : 0.016));
-                const borderPx = Math.max(5, Math.round(Math.min(W, H) * 0.007));
+                const padX = Math.round(W * (count === 3 ? 0.048 : 0.040));
+                const gapX = Math.round(W * (count === 3 ? 0.028 : 0.020));
                 const maxCardW = Math.floor((W - padX * 2 - gapX * (count - 1)) / count);
                 const maxCardH = Math.floor(H * (noText ? 0.84 : 0.72));
-                const { w: pw, h: ph } = fitRectToRatio(maxCardW - borderPx * 2, maxCardH - borderPx * 2, slotRatio);
-                const cardW = pw + borderPx * 2;
-                const cardH = ph + borderPx * 2;
-                const totalRowW = cardW * count + gapX * (count - 1);
+                const { w: pw, h: ph } = fitRectToRatio(maxCardW, maxCardH, slotRatio);
+                const totalRowW = pw * count + gapX * (count - 1);
                 const startX = Math.round((W - totalRowW) / 2);
-                const startY = Math.round((H - cardH) / 2) - (noText ? 0 : 18);
+                const startY = Math.round((H - ph) / 2) - (noText ? 0 : 18);
 
                 for (let i = 0; i < count; i++) {
-                    const cx = startX + i * (cardW + gapX);
-                    bctx.save();
-                    bctx.shadowColor = 'rgba(20, 12, 24, 0.2)';
-                    bctx.shadowBlur = 14;
-                    bctx.shadowOffsetY = 4;
-                    bctx.fillStyle = '#ffffff';
-                    bctx.fillRect(cx, startY, cardW, cardH);
-                    bctx.restore();
-
-                    const px = cx + borderPx;
-                    const py = startY + borderPx;
+                    const px = startX + i * (pw + gapX);
+                    const py = startY;
                     if (state.photos[i]) {
                         drawImageCover(bctx, state.photos[i], px, py, pw, ph);
                     } else {
-                        drawPlaceholderSlot(bctx, px, py, pw, ph, i, FRAMES.white, `#${i + 1}`);
+                        drawPlaceholderSlot(bctx, px, py, pw, ph, i, theme, `#${i + 1}`);
                     }
 
                     if (!noText) {
                         bctx.save();
-                        bctx.fillStyle = rowTheme.sub;
+                        bctx.fillStyle = theme.sub;
                         bctx.font = '600 18px "Courier Prime", monospace';
                         bctx.textAlign = 'center';
                         bctx.textBaseline = 'top';
-                        bctx.fillText(`[${i + 1}]`, cx + cardW / 2, startY + cardH + 14);
+                        bctx.fillText(`[${i + 1}]`, px + pw / 2, py + ph + 14);
                         bctx.restore();
                     }
                 }
@@ -4617,10 +5069,10 @@
                     bctx.save();
                     bctx.textAlign = 'center';
                     bctx.textBaseline = 'middle';
-                    bctx.fillStyle = rowTheme.text;
+                    bctx.fillStyle = theme.text;
                     const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
                     bctx.font = getCaptionFontCSS(26);
-                    const footY = Math.min(H - 38, startY + cardH + 68);
+                    const footY = Math.min(H - 38, startY + ph + 68);
                     bctx.fillText(foot, W / 2, footY, W - padX * 2);
                     bctx.restore();
                 }
@@ -4634,9 +5086,8 @@
                 targetCanvas.width = W;
                 targetCanvas.height = H;
 
-                const isPlain = ['cream', 'white'].includes(state.frame);
-                const pad = isPlain ? 0 : 18;
-                const gap = isPlain ? 8 : 10;
+                const pad = 18;
+                const gap = 10;
                 fillFrameBackground(bctx, W, H, theme);
 
                 const innerW = W - pad * 2;
@@ -4653,7 +5104,7 @@
                 }
 
                 // Slots #2..#5: 2x2 Grid on the right with exact slotRatio
-                const rightPad = isPlain ? 14 : 8;
+                const rightPad = 8;
                 const availRightW = Math.max(40, rightW - rightPad * 2 - gap);
                 const availRightH = Math.max(40, innerH - rightPad * 2 - gap);
                 const { w: cellW, h: cellH } = fitRectToRatio(availRightW / 2, availRightH / 2, slotRatio);
@@ -4685,44 +5136,6 @@
                     const foot = [caption, showDate ? formatVintageDate() : ''].filter(Boolean).join(' · ');
                     bctx.fillText(foot, W / 2, fy, W - 64);
                     bctx.restore();
-                }
-                return true;
-            }
-
-            // --- LAYOUT: Grid 2x2 Potret (IG Clean 4-Foto Collage mengikuti rasio) ---
-            if (state.layout === 'grid2x2Portrait') {
-                const pad = 22;
-                const gap = 20;
-                const isDefaultCream = state.frame === 'cream';
-                const portraitTheme = isDefaultCream ? FRAMES.white : theme;
-
-                let W, H, photoW, photoH, startX, startY;
-                if (hasCustomDims) {
-                    W = targetDims.w;
-                    H = targetDims.h;
-                    const g = fitGridToCanvas(W, H, 2, 2, pad, pad, gap, gap, pad, slotRatio);
-                    photoW = g.photoW; photoH = g.photoH; startX = g.startX; startY = g.startY;
-                } else {
-                    const baseArea = 476 * 560;
-                    photoW = Math.round(Math.sqrt(baseArea * slotRatio));
-                    photoH = Math.round(photoW / slotRatio);
-                    W = pad * 2 + photoW * 2 + gap;
-                    H = pad * 2 + photoH * 2 + gap;
-                    startX = pad;
-                    startY = pad;
-                }
-                targetCanvas.width = W;
-                targetCanvas.height = H;
-                fillFrameBackground(bctx, W, H, portraitTheme);
-
-                for (let r = 0; r < 2; r++) {
-                    for (let c = 0; c < 2; c++) {
-                        const idx = r * 2 + c;
-                        const bx = startX + c * (photoW + gap);
-                        const by = startY + r * (photoH + gap);
-                        if (state.photos[idx]) drawImageCover(bctx, state.photos[idx], bx, by, photoW, photoH);
-                        else drawPlaceholderSlot(bctx, bx, by, photoW, photoH, idx, portraitTheme);
-                    }
                 }
                 return true;
             }
@@ -5101,15 +5514,13 @@
                 bctx.fillRect(stripX, stripY, stripW, stripH);
                 bctx.shadowColor = 'transparent';
 
-                if (stripTheme.polkadot || stripTheme.curtain || stripTheme.metallic) {
-                    bctx.save();
-                    bctx.beginPath();
-                    bctx.rect(stripX, stripY, stripW, stripH);
-                    bctx.clip();
-                    bctx.translate(stripX, stripY);
-                    fillFrameBackground(bctx, stripW, stripH, stripTheme);
-                    bctx.restore();
-                }
+                bctx.save();
+                bctx.beginPath();
+                bctx.rect(stripX, stripY, stripW, stripH);
+                bctx.clip();
+                bctx.translate(stripX, stripY);
+                fillFrameBackground(bctx, stripW, stripH, stripTheme);
+                bctx.restore();
                 bctx.restore();
 
                 for (let i = 0; i < 3; i++) {
@@ -5140,83 +5551,6 @@
                         bctx.font = '400 11px "Courier Prime", monospace';
                         bctx.fillText(formatVintageDate(), stripX + stripW - stripPad - 4, stripY + stripH - 14, cellW - 8);
                     }
-                    bctx.restore();
-                }
-                return true;
-            }
-
-            // --- LAYOUT: Dual Strip (8 Pose — Dua Strip Mini Simetris mengikuti rasio) ---
-            if (state.layout === 'dualStrip8') {
-                const W = hasCustomDims ? targetDims.w : 900;
-                const H = hasCustomDims ? targetDims.h : (noText ? 1060 : 1220);
-                targetCanvas.width = W; targetCanvas.height = H;
-                fillFrameBackground(bctx, W, H, theme);
-
-                if (!noText) {
-                    bctx.save();
-                    if (theme.polkadot) { bctx.shadowColor = 'rgba(28,12,8,0.9)'; bctx.shadowBlur = 12; }
-                    bctx.fillStyle = theme.text;
-                    bctx.textAlign = 'left';
-                    bctx.textBaseline = 'top';
-                    bctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
-                    bctx.fillText('★', 64, 48);
-                    bctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
-                    const titleWords = (caption || 'YOUR STRIPS').toUpperCase().split(/\s+/);
-                    const line1 = titleWords[0] || 'YOUR';
-                    const line2 = titleWords.slice(1).join(' ') || 'STRIPS';
-                    bctx.fillText(line1, 64, 98, W - 128);
-                    bctx.fillText(line2, 64, 148, W - 128);
-                    bctx.restore();
-                }
-
-                const pad = 14;
-                const gap = 10;
-                const bottomExtra = noText ? 0 : 20;
-                const maxSW = W * 0.42;
-                const maxSH = H * (noText ? 0.86 : 0.69);
-                const maxPW = maxSW - pad * 2;
-                const maxPH = (maxSH - pad * 2 - gap * 3 - bottomExtra) / 4;
-                const { w: pw, h: ph } = fitRectToRatio(maxPW, maxPH, slotRatio);
-                const sw = pw + pad * 2;
-                const sh = pad * 2 + ph * 4 + gap * 3 + bottomExtra;
-                const spreadX = Math.min(W * 0.24, sw * 0.62 + 16);
-                const centerY = noText ? H * 0.5 : H * 0.575;
-
-                const drawSingleMiniStrip = (cx, cy, angle, startIdx) => {
-                    bctx.save();
-                    bctx.translate(cx, cy);
-                    bctx.rotate(angle);
-
-                    bctx.shadowColor = 'rgba(0,0,0,0.28)';
-                    bctx.shadowBlur = 22;
-                    bctx.shadowOffsetY = 8;
-                    bctx.fillStyle = '#fcfbf8';
-                    bctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-                    bctx.shadowColor = 'transparent';
-
-                    for (let i = 0; i < 4; i++) {
-                        const idx = startIdx + i;
-                        const bx = -sw / 2 + pad;
-                        const by = -sh / 2 + pad + i * (ph + gap);
-                        if (state.photos[idx]) drawImageCover(bctx, state.photos[idx], bx, by, pw, ph);
-                        else drawPlaceholderSlot(bctx, bx, by, pw, ph, idx, FRAMES.white);
-                    }
-                    bctx.restore();
-                };
-
-                drawSingleMiniStrip(W / 2 - spreadX, centerY + 4, -0.028, 0);
-                drawSingleMiniStrip(W / 2 + spreadX, centerY - 4, 0.032, 4);
-
-                if (!noText) {
-                    bctx.save();
-                    if (theme.polkadot) { bctx.shadowColor = 'rgba(28,12,8,0.9)'; bctx.shadowBlur = 8; }
-                    bctx.fillStyle = theme.sub;
-                    bctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-                    bctx.textAlign = 'center';
-                    const footerLine = showDate
-                        ? `${(lyric || 'kabin foto klasik').toLowerCase()} · ${formatLongDate()}`
-                        : (lyric || 'kabin foto klasik').toLowerCase();
-                    bctx.fillText(footerLine, W / 2, H - 46, W - 80);
                     bctx.restore();
                 }
                 return true;
@@ -5562,8 +5896,15 @@
             });
         }
 
+        function syncFrameLabel() {
+            if (!frameActiveLabel) return;
+            const info = FRAMES[state.frame];
+            frameActiveLabel.textContent = info && info.name ? `· ${info.name}` : '';
+        }
+
         function updateUI(deferCanvas = false) {
             syncRatioIndicators();
+            syncFrameLabel();
             applyLivePreviewStyles();
             renderThumbnails();
             updateSessionButtonLabel();
@@ -5833,6 +6174,18 @@
             applyLivePreviewStyles();
         });
         grainToggle.addEventListener('change', e => { state.grain = e.target.checked; applyLivePreviewStyles(); scheduleStripRender(); });
+        photoBorderToggle.addEventListener('change', e => {
+            state.photoBorder = e.target.checked;
+            scheduleStripRender();
+        });
+        photoBorderColorSelect.addEventListener('change', e => {
+            state.photoBorderColor = e.target.value;
+            if (!state.photoBorder) {
+                state.photoBorder = true;
+                photoBorderToggle.checked = true;
+            }
+            scheduleStripRender();
+        });
         fullNoTextToggle.addEventListener('change', e => {
             state.fullNoText = e.target.checked;
             textControlsWrap.style.display = state.fullNoText ? 'none' : 'block';
@@ -5931,6 +6284,7 @@
             document.querySelectorAll('#frameSwatches .swatch').forEach(s => s.classList.remove('active'));
             btn.classList.add('active');
             state.frame = btn.dataset.frame;
+            syncFrameLabel();
             if (state.frame === 'silver') ensureExtraFontsLoaded();
             scheduleStripRender();
         });
